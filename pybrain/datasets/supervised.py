@@ -52,7 +52,7 @@ class SupervisedDataSet(DataSet):
         return self.getLinked(index)
 
     def setField(self, label, arr, **kwargs):
-        """Set the given array `arr` as the new array of the field specfied by
+        """Set the given array `arr` as the new array of the field specified by
         `label`."""
         DataSet.setField(self, label, arr, **kwargs)
         # refresh dimensions, in case any of these fields were modified
