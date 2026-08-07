@@ -56,7 +56,7 @@ iterate over the linked fields and may fail if their number has changed::
   DS.setField('myfield', myarray)
   DS.linkFields('input','target','myfield') # must provide complete list here
 
-A useful utility method for quick generation of randomly picked training and testing data is also provided::
+A useful utility method for quick generation of randomly picked training and testing data is also provided:
 
     >>> len(DS)
     100
@@ -70,7 +70,7 @@ A useful utility method for quick generation of randomly picked training and tes
 
 As the name says, this simplest form of a dataset is meant to be used with
 supervised learning tasks. It is comprised of the fields 'input' and 'target', the pattern
-size of which must be set upon creation::
+size of which must be set upon creation:
 
     >>> from pybrain.datasets import SupervisedDataSet
     >>> DS = SupervisedDataSet( 3, 2 )
@@ -122,8 +122,9 @@ you don't have to bother with it. Initialization requires something like::
 The labels are optional, and mainly used for documentation. Target dimension is supposed to be 1. The targets
 are class labels starting from zero. If for some reason you don't know beforehand how many you have, or you
 fiddled around with the :meth:`setField` method, it is possible to regenerate the class information using
-:meth:`assignClasses`, or :meth:`calculateStatistics`::
+:meth:`assignClasses`, or :meth:`calculateStatistics`:
 
+    >>> from pybrain.datasets import ClassificationDataSet
     >>> DS = ClassificationDataSet(2, class_labels=['Urd', 'Verdandi', 'Skuld'])
     >>> DS.appendLinked([ 0.1, 0.5 ]   , [0])
     >>> DS.appendLinked([ 1.2, 1.2 ]   , [1])
@@ -134,31 +135,31 @@ fiddled around with the :meth:`setField` method, it is possible to regenerate th
 
     >>> DS.calculateStatistics()
     {0: 1, 1: 3, 2: 2}
-    >>> print DS.classHist
+    >>> print(DS.classHist)
     {0: 1, 1: 3, 2: 2}
-    >>> print DS.nClasses
+    >>> print(DS.nClasses)
     3
-    >>> print DS.getClass(1)
+    >>> print(DS.getClass(1))
     Verdandi
-    >>> print DS.getField('target').transpose()
+    >>> print(DS.getField('target').transpose())
     [[0 1 1 1 2 2]]
 
 When doing classification, many algorithms work better if classes are encoded into one output unit per class,
 that takes on a certain value if the class is present. As an advanced feature, :class:`ClassificationDataSet`
-does this conversion automatically::
+does this conversion automatically:
 
     >>> DS._convertToOneOfMany(bounds=[0, 1])
-    >>> print DS.getField('target')
+    >>> print(DS.getField('target'))
     [[1 0 0]
      [0 1 0]
      [0 1 0]
      [0 1 0]
      [0 0 1]
      [0 0 1]]
-    >>> print DS.getField('class').transpose()
+    >>> print(DS.getField('class').transpose())
     [[0 1 1 1 2 2]]
     >>> DS._convertToClassNb()
-    >>> print DS.getField('target').transpose()
+    >>> print(DS.getField('target').transpose())
     [[0 1 1 1 2 2]]
 
 In case you want to do sequence classification, there is also a :class:`SequenceClassificationDataSet`, which combines

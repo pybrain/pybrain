@@ -15,12 +15,12 @@ Feed Forward Networks
 
 We will start with a simple example, building a multi layer perceptron.
 
-First we make a new :class:`FeedForwardNetwork` object::
+First we make a new :class:`FeedForwardNetwork` object:
 
    >>> from pybrain.structure import FeedForwardNetwork
    >>> n = FeedForwardNetwork()
 
-Next, we're constructing the input, hidden and output layers::
+Next, we're constructing the input, hidden and output layers:
 
    >>> from pybrain.structure import LinearLayer, SigmoidLayer
    >>> inLayer = LinearLayer(2)
@@ -30,7 +30,7 @@ Next, we're constructing the input, hidden and output layers::
 There are a couple of different classes of layers. For a complete list check out
 the :mod:`modules` package.
 
-In order to use them, we have to add them to the network::
+In order to use them, we have to add them to the network:
 
    >>> n.addInputModule(inLayer)
    >>> n.addModule(hiddenLayer)
@@ -43,19 +43,19 @@ input and to back propagate errors.
 It still needs to be explicitly determined how they should be connected. For
 this we use the most common connection type, which produces a full connectivity
 between layers, by connecting each neuron of one layer with each neuron of the
-other. This is implemented by the :class:`FullConnection` class::
+other. This is implemented by the :class:`FullConnection` class:
 
    >>> from pybrain.structure import FullConnection
    >>> in_to_hidden = FullConnection(inLayer, hiddenLayer)
    >>> hidden_to_out = FullConnection(hiddenLayer, outLayer)
 
-As with modules, we have to explicitly add them to the network::
+As with modules, we have to explicitly add them to the network:
 
    >>> n.addConnection(in_to_hidden)
    >>> n.addConnection(hidden_to_out)
  	
 All the elements are in place now, so we can do the final step that makes our
-MLP usable,	which is to call the ``.sortModules()`` method::
+MLP usable,	which is to call the ``.sortModules()`` method:
 
    >>> n.sortModules()
 
@@ -66,9 +66,9 @@ can finally be used: for example, the modules are sorted topologically.
 Examining a Network
 -------------------
 	
-We can actually print networks and examine their structure::
+We can actually print networks and examine their structure:
 
-   >>> print n
+   >>> print(n)
    FeedForwardNetwork-6
    Modules:
     [<LinearLayer 'LinearLayer-3'>, <SigmoidLayer 'SigmoidLayer-7'>, <LinearLayer 'LinearLayer-8'>]
@@ -78,7 +78,7 @@ We can actually print networks and examine their structure::
 Note that the output on your machine will not necessarily be the same.
 
 One way of using the network is to call its 'activate()' method with an input to
-be transformed::
+be transformed:
 
    >>> n.activate([1, 2])
    array([-0.11302355])
@@ -88,7 +88,7 @@ connections have already been initialized randomly. To have a look at those
 parameters, just check the ``.params`` field of the connections:
 	
 We can access the trainable parameters (weights) of a connection directly, or
-read all weights of the network at once::
+read all weights of the network at once:
 
    >>> in_to_hidden.params
    array([ 1.37751406,  1.39320901, -0.24052686, -0.67970042, -0.5999425 , -1.27774679])
@@ -96,7 +96,7 @@ read all weights of the network at once::
    array([-0.32156782,  1.09338421,  0.48784924])
 
 The network encapsulating the modules actually holds the parameters too. You can
-check them out here::
+check them out here:
 
   >>> n.params
   array([ 1.37751406,  1.39320901, -0.24052686, -0.67970042, -0.5999425 ,
@@ -114,7 +114,7 @@ identifiers. The structural components are derive from the :class:`Named`
 class, which means that they have an attribute `.name` by which you can
 identify it by. If no name is given, a new name will be generated automatically.
 
-Subclasses can also be named by passing the `name` argument on initialization::
+Subclasses can also be named by passing the `name` argument on initialization:
 
    >>> LinearLayer(2)
    <LinearLayer 'LinearLayer-11'>
@@ -141,7 +141,7 @@ history is saved. This is actually memory consuming, but necessary for some
 learning algorithms.
 
 To create a recurrent network, just do as with feedforward networks but use the
-appropriate class::
+appropriate class:
 
    >>> from pybrain.structure import RecurrentNetwork
    >>> n = RecurrentNetwork()
@@ -156,11 +156,11 @@ We will quickly build up a network that is the same as in the example above:
 
 The :class:`RecurrentNetwork` class has one additional method,
 ``.addRecurrentConnection()``, which looks back in time one timestep. We can
-add one from the hidden to the hidden layer::
+add one from the hidden to the hidden layer:
 
    >>> n.addRecurrentConnection(FullConnection(n['hidden'], n['hidden'], name='c3'))
 
-If we now activate the network, we will get different outputs each time::
+If we now activate the network, we will get different outputs each time:
 
    >>> n.sortModules()
    >>> n.activate((2, 2))
@@ -171,7 +171,7 @@ If we now activate the network, we will get different outputs each time::
    array([-0.19675801])
 
 Of course, we can clear the history of the network. This can be done by calling
-the `reset` method::
+the `reset` method:
 
    >>> n.reset()
    >>> n.activate((2, 2))

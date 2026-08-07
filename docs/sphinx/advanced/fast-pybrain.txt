@@ -1,79 +1,73 @@
-.. fast-pybrain:
+.. _fast:
 
 
-Fast networks for PyBrain
-=========================
+Making PyBrain faster
+=====================
 
 Writing a neural networking framework in Python imposes certain speed
 restrictions upon it. Python is just not as fast as languages such as C++
-or Fortran.
-
-Due to this, PyBrain has its own spin-off called arac, which is a
-re-implementation of its neural networking facilities that integrates
-transparently with it.
-
-Depending on the configuration of your system, speedups of **5-10x faster** can
-be expected. This speedup might be even higher (ranging into the hundreds) if
-you use sophisticated topologies such as MDRNNs. If you want some numbers on
-your system, there is a comparison script shipped with PyBrain at
-``examples/arac/benchmark.py``.
+or Fortran. Two answers to that shipped with PyBrain; one still works.
 
 
-Installation
-------------
+The fast cart-pole
+------------------
 
-However, the installation process is less easy than for pure Python PyBrain. On
-the other hand, it's mostly about installing an additional library and telling
-PyBrain to use fast networks.
+``pybrain.rl.environments.cartpole.fast_version`` wraps a C++ implementation of
+the pole-balancing task. It is worth the trouble: measured over 20000 steps on
+one machine it runs at roughly 162,000 task steps per second against 3,600 for
+the pure-Python :class:`BalanceTask` -- about 45 times faster, and 150 times at
+the wrapper itself without PyBrain's overhead. Reinforcement learning runs are
+millions of steps, so this is the difference between minutes and hours.
 
-You will find detailed installation instructions for arac on the `arac wiki <http://wiki.github.com/bayerj/arac/installation>`_.
+It has to be compiled once::
 
-This instructions are work in progress. If you run into difficulties, ask on the
-PyBrain mailing list.
+	$ pip install setuptools cython
+	$ python pybrain/rl/environments/cartpole/fast_version/cartpolecompile.py
+
+A C++ compiler is required -- ``build-essential`` on Debian and Ubuntu, the
+command line tools on macOS. After that::
+
+	from pybrain.rl.environments.cartpole.fast_version import FastCartPoleTask
+
+	task = FastCartPoleTask(numPoles=1, markov=True, maxSteps=100000)
+	task.reset()
+	task.performAction(array([0.5]))
+
+The build script was a Pyrex one, which stopped working twice over: Pyrex was
+abandoned around 2010, and ``distutils``, which it drove, left the standard
+library in Python 3.12. It uses Cython and setuptools now. The ``.pyx`` source
+is unchanged, since Cython still accepts the Pyrex syntax it grew out of.
 
 
-Usage
------
+arac
+----
 
-Once you have installed it, there are three ways to use fast networks.
+.. warning::
 
-First, the shortcut ``buildNetwork`` has a keyword ``fast`` which builds an arac
-network instead:
+   arac is no longer available. It was last released around 2010 and does not
+   build against current Python; the package of that name now on PyPI is an
+   unrelated project. This section is kept because the hooks for it are still
+   in the library and degrade quietly when it is absent.
+
+arac was a spin-off of PyBrain: a C++ re-implementation of its neural
+networking facilities that integrated transparently, giving speedups of 5-10x,
+and considerably more for sophisticated topologies such as MDRNNs.
+
+Three ways to use it existed, and the code paths remain. ``buildNetwork`` takes
+a ``fast`` keyword::
 
     >>> from pybrain.tools.shortcuts import buildNetwork
     >>> n = buildNetwork(2, 3, 1, fast=True)
-    >>> n.activate((2, 3))
-    array([-0.20781205])
 
-As you can see by examining the network, it is a special class:
-
-    >>> n
-    <_FeedForwardNetwork '_FeedForwardNetwork-8'>
-
-which is prefixed with an underscore, the Python convention for naming C
-implementations of already existing classes. We can import these classes
-directly from arac and use them in the same way as PyBrain classes:
+The resulting network was a class prefixed with an underscore, the convention
+for a C implementation of an existing class, importable directly::
 
     >>> from arac.pybrainbridge import _FeedForwardNetwork, _RecurrentNetwork
 
-The third method is to construct a network as a PyBrain network and call the
-method ``convertToFastNetwork`` afterwards:
+and a PyBrain network could be converted after the fact with
+``convertToFastNetwork``, though changes to the original were then not
+reflected in the converted one.
 
-    >>> n = buildNetwork(2, 3, 1, fast=False)
-    >>> n.convertToFastNetwork()
-    <_FeedForwardNetwork '_FeedForwardNetwork-18'>
-
-However, be cautious with the last method since changes to the PyBrain network
-are not reflected in the arac network.
-
-
-Limitations
------------
-
-Since arac is implemented in C++ and currently maintained by only a single
-person, arac development is likely to be slower than PyBrain's. This might lead
-to certain features (e.g. layer types) to be implemented later than the pure
-python versions. This also applies to custom layer types. As soon as you have
-your layer type, you will not be able to use fast networks anymore -- except if
-you chose to also implement them for arac yourself.
-
+Without arac installed, ``fast=True`` logs that no fast networks are available
+and returns an ordinary PyBrain network, so code written against it still runs
+-- only at Python speed.

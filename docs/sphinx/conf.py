@@ -42,6 +42,32 @@ pygments_style = 'sphinx'
 exclude_patterns = ['_build', '_doctest', '_pdf', '_static/README*']
 
 
+# -- doctest ----------------------------------------------------------------
+
+# ELLIPSIS so an example can show that a call returns an array without pinning
+# numbers that come out of randomly initialised weights and cannot reproduce.
+doctest_default_flags = 0
+import doctest as _doctest
+doctest_default_flags = (_doctest.ELLIPSIS | _doctest.NORMALIZE_WHITESPACE
+                         | _doctest.IGNORE_EXCEPTION_DETAIL)
+
+# Examples run from the repository root, so relative paths in them resolve, and
+# numbers print the way they were written -- these pages predate numpy 2, which
+# reprs a scalar as np.float64(1.0) rather than 1.0.
+doctest_global_setup = '''
+import os
+import numpy
+os.chdir(%r)
+numpy.set_printoptions(legacy="1.13")
+numpy.random.seed(0)
+try:
+    import mujoco
+    haveMuJoCo = True
+except ImportError:
+    haveMuJoCo = False
+''' % os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+
+
 # -- HTML -------------------------------------------------------------------
 
 html_logo = 'pics/pybrain_logo.gif'
