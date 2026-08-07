@@ -1,12 +1,13 @@
 """
     >>> from pybrain.utilities import dictCombinations, subDict, matchingDict
+    >>> from pybrain.utilities import _sortedMixed as sortedMixed
     >>> d1 = {'ones':[1,1,1,'one'], 2:[2,4,6,8], 4:4, 8:['eight']}
     >>> d2 = {1:1, 2:2, 4:4, 8:8}
 
 subDict produces a sub-dictionary, by removing some keys.
 
     >>> d3 = subDict(d1, ['ones', 2, 4])
-    >>> print(sorted(d3.items()))
+    >>> print(sortedMixed(d3.items(), key=lambda kv: kv[0]))
     [(2, [2, 4, 6, 8]), (4, 4), ('ones', [1, 1, 1, 'one'])]
 
 We can also flip the selection, and limit the keys to the ones NOT in the list:
@@ -38,7 +39,7 @@ dictCombinations will produce all the combinations of the elements in lists
 with their keys, not allowing for identical items,
 but dealing with non-lists, and any types of keys and values.
 
-    >>> for x in dictCombinations(d1): print(sorted(x.items()))
+    >>> for x in dictCombinations(d1): print(sortedMixed(x.items(), key=lambda kv: kv[0]))
     [(2, 2), (4, 4), (8, 'eight'), ('ones', 1)]
     [(2, 4), (4, 4), (8, 'eight'), ('ones', 1)]
     [(2, 6), (4, 4), (8, 'eight'), ('ones', 1)]

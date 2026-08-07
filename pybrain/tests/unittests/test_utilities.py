@@ -19,12 +19,12 @@
 Tests for Serializable
 ======================
 
-    >>> from cStringIO import StringIO
-    >>> s = StringIO()
+    >>> from io import BytesIO
+    >>> s = BytesIO()
     >>> p = P()
     >>> p.x = 2
     >>> p.saveToFileLike(s)
-    >>> s.seek(0)
+    >>> _ = s.seek(0)
     >>> q = P.loadFromFileLike(s)
     >>> q.x
     2
