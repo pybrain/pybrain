@@ -4,7 +4,7 @@ from __future__ import print_function
 """ A simple example on how to use the GaussianProcess class
 in pybrain, for one and two dimensions. """
 
-__author__ = "Thomas Rueckstiess, ruecksti@in.tum.de"
+__author__ = "Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum"
 
 from pybrain.auxiliary import GaussianProcess
 from pybrain.datasets import SupervisedDataSet

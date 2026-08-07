@@ -4,7 +4,7 @@
 # Author: Thomas Rueckstiess, ruecksti@in.tum.de
 ############################################################################
 
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum'
 
 """
 A reinforcement learning (RL) task in pybrain always consists of a few

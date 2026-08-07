@@ -9,7 +9,7 @@ code mutated joint by joint; MuJoCo compiles a scene once into an MjModel and
 then advances an MjData. Collision handling, contact joints and the passpairs
 bookkeeping all disappear into that compilation -- see xodeconvert.
 """
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum'
 
 import warnings
 

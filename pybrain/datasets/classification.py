@@ -1,6 +1,6 @@
 from __future__ import print_function
 
-__author__ = "Martin Felder, felder@in.tum.de"
+__author__ = "Martin Felder, felder@in.tum.de and Marcus Grum"
 
 from numpy import zeros, where, ravel, r_, single
 from numpy.random import permutation

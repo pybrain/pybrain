@@ -1,5 +1,6 @@
 __author__ = ('Julian Togelius, julian@idsia.ch',
-              'Justin S Bayer, bayer.justin@googlemail.com')
+              'Justin S Bayer, bayer.justin@googlemail.com',
+              'Marcus Grum')
 
 import numpy
 import logging

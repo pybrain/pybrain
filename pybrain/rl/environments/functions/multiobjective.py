@@ -6,7 +6,7 @@ from pybrain.rl.environments.functions.function import FunctionEnvironment
 from pybrain.structure.parametercontainer import ParameterContainer
 
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 
 class MultiObjectiveFunction(FunctionEnvironment):

@@ -9,7 +9,7 @@ value through JointSensor but consumes none of the action vector, because the
 ODE code counted it as zero ("slider joints are currently only used for touch
 sensors"). Changing that would shift every action index behind it.
 """
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum'
 
 import warnings
 

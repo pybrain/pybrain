@@ -1,6 +1,6 @@
 from __future__ import print_function
 
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum'
 
 import sys
 from .xmltools import XMLstruct

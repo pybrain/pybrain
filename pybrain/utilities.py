@@ -1,6 +1,6 @@
 from __future__ import print_function
 
-__author__ = 'Tom Schaul, tom@idsia.ch; Justin Bayer, bayerj@in.tum.de'
+__author__ = 'Tom Schaul, tom@idsia.ch; Justin Bayer, bayerj@in.tum.de and Marcus Grum'
 
 import gc
 import pickle

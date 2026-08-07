@@ -1,6 +1,6 @@
 from __future__ import print_function
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from pybrain.optimization.populationbased.coevolution.coevolution import Coevolution
 

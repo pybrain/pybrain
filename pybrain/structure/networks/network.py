@@ -1,6 +1,6 @@
 from __future__ import print_function
 
-__author__ = 'Daan Wierstra and Tom Schaul'
+__author__ = 'Daan Wierstra and Tom Schaul and Marcus Grum'
 
 import numpy
 

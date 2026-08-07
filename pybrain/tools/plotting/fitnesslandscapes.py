@@ -1,6 +1,6 @@
 # some utility code for nicely plotting 3D images of function fitness landscapes.
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from numpy import zeros, r_, cos, sin, pi, array, dot, sqrt, diag
 from scipy.linalg import svd

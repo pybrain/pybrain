@@ -1,4 +1,4 @@
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from xml.dom.minidom import parse, getDOMImplementation
 from pybrain.utilities import fListToString

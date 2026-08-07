@@ -18,6 +18,8 @@ XODE body may declare a <mass_shape> that differs from its collision <geom>
 -- models/acrobot.xode does exactly that -- and deriving the inertia from the
 geom instead would silently change the physics.
 """
+
+__author__ = 'Marcus Grum'
 import math
 import xml.etree.ElementTree as ET
 from collections import defaultdict, deque

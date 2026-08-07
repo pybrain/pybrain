@@ -41,7 +41,7 @@ Tests for Training and Applying
 
 
 
-__author__ = 'Michael Isik, isikmichael@gmx.net'
+__author__ = 'Michael Isik, isikmichael@gmx.net and Marcus Grum'
 
 from pybrain.tests import runModuleTestSuite
 

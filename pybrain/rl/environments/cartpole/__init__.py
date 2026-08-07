@@ -1,5 +1,7 @@
 # try importing the external dependencies
 # (the renderer imported below draws via pylab)
+
+__author__ = 'Marcus Grum'
 try:
     import pylab #@UnusedImport
 except ImportError:

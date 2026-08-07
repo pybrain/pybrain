@@ -138,7 +138,7 @@ ReinforcementDataSet
 """
 
 
-__author__ = 'Justin Bayer, bayerj@in.tum.de'
+__author__ = 'Justin Bayer, bayerj@in.tum.de and Marcus Grum'
 
 
 from io import BytesIO

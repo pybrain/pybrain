@@ -1,6 +1,6 @@
 from __future__ import print_function
 
-__author__ = 'Martin Felder, felder@in.tum.de'
+__author__ = 'Martin Felder, felder@in.tum.de and Marcus Grum'
 
 from OpenGL.GL import * #@UnusedWildImport
 from OpenGL.GLU import * #@UnusedWildImport

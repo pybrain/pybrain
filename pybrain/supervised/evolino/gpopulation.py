@@ -1,4 +1,4 @@
-__author__ = 'Michael Isik'
+__author__ = 'Michael Isik and Marcus Grum'
 
 from numpy import inf
 

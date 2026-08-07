@@ -21,7 +21,7 @@ second towards the first:
 
 """
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 
 from pybrain.structure.networks.feedforward import FeedForwardNetwork

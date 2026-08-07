@@ -52,7 +52,7 @@ but dealing with non-lists, and any types of keys and values.
 
 """
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from pybrain.tests import runModuleTestSuite
 

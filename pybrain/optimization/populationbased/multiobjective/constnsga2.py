@@ -1,4 +1,4 @@
-__author__ = 'proposed by Jean Pierre Queau , jeanpierre.queau"sbmoffshore.com'
+__author__ = 'proposed by Jean Pierre Queau , jeanpierre.queau"sbmoffshore.com and Marcus Grum'
 
 
 from numpy import array

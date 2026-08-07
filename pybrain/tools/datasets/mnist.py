@@ -1,3 +1,4 @@
+__author__ = 'Marcus Grum'
 import itertools
 import os
 import numpy

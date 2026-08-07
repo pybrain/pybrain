@@ -2,7 +2,7 @@ from __future__ import print_function
 
 """ a type of plots used so frequently that I think they merit their own utility """
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 
 import pylab

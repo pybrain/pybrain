@@ -79,6 +79,8 @@ Let's make a hash that returns nothing
 
 """
 
+__author__ = 'Marcus Grum'
+
 from pybrain.tests import runModuleTestSuite
 
 if __name__ == "__main__":

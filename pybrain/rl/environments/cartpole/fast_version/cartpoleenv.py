@@ -1,6 +1,6 @@
 #@Pydev CodeAnalysisIgnore
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from numpy import array, sin, cos
 from numpy.random import randn

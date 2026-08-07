@@ -1,5 +1,5 @@
 # $Id$
-__author__ = 'Martin Felder and Frank Sehnke'
+__author__ = 'Martin Felder and Frank Sehnke and Marcus Grum'
 
 import math, os.path
 from matplotlib.lines import Line2D

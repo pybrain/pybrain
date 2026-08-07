@@ -1,6 +1,6 @@
 from __future__ import print_function
 
-__author__ = 'Tom Schaul, Tobias Glasmachers'
+__author__ = 'Tom Schaul, Tobias Glasmachers and Marcus Grum'
 
 from numpy import dot, array, exp, floor, log, sqrt, ones, multiply, log2
 from numpy.random import randn

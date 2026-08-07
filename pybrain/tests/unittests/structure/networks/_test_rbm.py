@@ -14,7 +14,7 @@
 
 """
 
-__author__ = 'Justin S Bayer, bayer.justin@googlemail.com'
+__author__ = 'Justin S Bayer, bayer.justin@googlemail.com and Marcus Grum'
 __version__ = '$Id$'
 
 

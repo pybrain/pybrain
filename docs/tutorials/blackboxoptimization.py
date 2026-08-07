@@ -6,7 +6,7 @@ from __future__ import print_function
 # Author: Tom Schaul, tom@idsia.ch
 ############################################################################
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 """ A script that attempts to illustrate a large variety of 
 use-cases for different kinds of black-box learning algorithms. 

@@ -1,4 +1,4 @@
-__author__ = 'Thomas Rueckstiess and Tom Schaul'
+__author__ = 'Thomas Rueckstiess and Tom Schaul and Marcus Grum'
 
 from numpy import pi, dot, array, ones, exp
 from scipy.linalg import norm

@@ -1,4 +1,4 @@
-__author__ = 'Tom Schaul, tom@idsia.ch, and Daan Wierstra'
+__author__ = 'Tom Schaul, tom@idsia.ch, and Daan Wierstra and Marcus Grum'
 
 
 from pybrain.rl.environments.functions.multimodal import MultiModalFunction

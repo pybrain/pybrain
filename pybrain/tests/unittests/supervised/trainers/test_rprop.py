@@ -41,7 +41,7 @@ Now the same for RPROP
 
 """
 
-__author__ = 'Martin Felder, felder@in.tum.de'
+__author__ = 'Martin Felder, felder@in.tum.de and Marcus Grum'
 
 
 from pybrain.tests import runModuleTestSuite

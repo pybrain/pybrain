@@ -1,7 +1,7 @@
 # Neural network data analysis tool collection. Makes heavy use of the logging module.
 # Can generate training curves during the run (from properly setup IPython and/or with
 # TkAgg backend and interactive mode - see matplotlib documentation).
-__author__ = "Martin Felder"
+__author__ = "Martin Felder and Marcus Grum"
 __version__ = "$Id$"
 
 from pylab import ion, figure, draw

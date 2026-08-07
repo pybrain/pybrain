@@ -39,7 +39,7 @@ Set all the weights to one, and the recurrent one to 0.5, and then do some check
     0.0
 
 """
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from numpy import ones #@UnusedImport
 from pybrain import FullConnection

@@ -1,4 +1,4 @@
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de, Tom Schaul'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de, Tom Schaul and Marcus Grum'
 
 from numpy import ones, zeros, dot, ravel
 from numpy import random

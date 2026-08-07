@@ -5,7 +5,7 @@
 of a dataset."""
 
 
-__author__ = 'Justin S Bayer, bayerj@in.tum.de'
+__author__ = 'Justin S Bayer, bayerj@in.tum.de and Marcus Grum'
 
 
 from numpy import asmatrix, cov

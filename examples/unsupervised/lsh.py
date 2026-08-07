@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 
 
-__author__ = 'Justin Bayer, bayer.justin@googlemail.com'
+__author__ = 'Justin Bayer, bayer.justin@googlemail.com and Marcus Grum'
 
 
 import logging

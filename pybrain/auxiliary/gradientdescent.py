@@ -1,5 +1,6 @@
 __author__ = ('Thomas Rueckstiess, ruecksti@in.tum.de'
-              'Justin Bayer, bayer.justin@googlemail.com')
+              'Justin Bayer, bayer.justin@googlemail.com'
+              ' and Marcus Grum')
 
 
 from numpy import zeros, asarray, sign, array, cov, dot, clip, ndarray

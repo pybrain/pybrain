@@ -1,6 +1,6 @@
 from __future__ import print_function
 
-__author__ = 'Daan Wierstra and Tom Schaul'
+__author__ = 'Daan Wierstra and Tom Schaul and Marcus Grum'
 
 from numpy import dot, argmax
 from random import shuffle

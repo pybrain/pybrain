@@ -1,6 +1,6 @@
 from __future__ import print_function
 
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de; Christian Osendorfer, osendorf@in.tum.de'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de; Christian Osendorfer, osendorf@in.tum.de and Marcus Grum'
 
 
 from numpy import r_, exp, zeros, eye, array, asarray, ravel, diag, sqrt, sin, cos, sort, mgrid, dot, floor

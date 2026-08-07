@@ -7,7 +7,7 @@ It is based on the work of Andoni and Indyk, 'Near-Optimal Hashing Algorithms
 for Approximate Nearest Neighbor in High Dimensions'."""
 
 
-__author__ = 'Justin Bayer, bayer.justin@googlemail.com'
+__author__ = 'Justin Bayer, bayer.justin@googlemail.com and Marcus Grum'
 
 
 import logging

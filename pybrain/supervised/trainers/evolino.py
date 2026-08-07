@@ -1,6 +1,6 @@
 from __future__ import print_function
 
-__author__ = 'Michael Isik'
+__author__ = 'Michael Isik and Marcus Grum'
 
 from numpy import inf
 

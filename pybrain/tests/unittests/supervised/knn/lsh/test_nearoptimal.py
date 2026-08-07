@@ -115,6 +115,8 @@ Example Usage:
 
 """
 
+__author__ = 'Marcus Grum'
+
 from pybrain.tests import runModuleTestSuite
 from pybrain.supervised.knn.lsh import nearoptimal
 

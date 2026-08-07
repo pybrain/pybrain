@@ -12,7 +12,7 @@ results do not match those obtained by Randlov and Alstrom.
 
 """
 
-__author__ = 'Chris Dembia, Bruce Cam, Johnny Israeli'
+__author__ = 'Chris Dembia, Bruce Cam, Johnny Israeli and Marcus Grum'
 
 import numpy as np
 from numpy import asarray

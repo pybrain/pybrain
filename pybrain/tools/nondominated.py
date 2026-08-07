@@ -1,4 +1,4 @@
-__author__ = 'Justin Bayer, Tom Schaul, {justin,tom}@idsia.ch'
+__author__ = 'Justin Bayer, Tom Schaul, {justin,tom}@idsia.ch and Marcus Grum'
 
 
 import collections

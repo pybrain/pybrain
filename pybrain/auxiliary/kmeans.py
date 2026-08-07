@@ -10,7 +10,7 @@
 # http://blogs.sun.com/yongsun/entry/k_means_and_k_means
 #######################################################################
 
-__author__ = "Thomas Rueckstiess, ruecksti@in.tum.de"
+__author__ = "Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum"
 
 from scipy.cluster.vq import kmeans2
 from numpy import array

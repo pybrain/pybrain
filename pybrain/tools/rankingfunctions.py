@@ -1,6 +1,6 @@
 """ Ranking functions that are used in Black-box optimization, or for selection. """
 
-__author__ = 'Daan Wierstra and Tom Schaul'
+__author__ = 'Daan Wierstra and Tom Schaul and Marcus Grum'
 
 from pybrain.utilities import Named
 from random import randint

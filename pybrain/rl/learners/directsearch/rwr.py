@@ -1,6 +1,6 @@
 from __future__ import print_function
 
-__author__ = 'Tom Schaul, tom@idsia.ch and Daan Wiertra, daan@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Daan Wiertra, daan@idsia.ch and Marcus Grum'
 
 from numpy import zeros, array, mean, exp, dot, argmax
 from numpy.random import randn

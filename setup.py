@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 
-__author__ = 'Justin S Bayer, bayer.justin@googlemail.com'
+__author__ = 'Justin S Bayer, bayer.justin@googlemail.com and Marcus Grum'
 
 
 from setuptools import setup, find_packages

@@ -1,3 +1,4 @@
+__author__ = 'Marcus Grum'
 try:
     import ode, xode.parser, xode.body, xode.geom #@Reimport
 except ImportError:

@@ -1,3 +1,4 @@
+__author__ = 'Marcus Grum'
 from __future__ import print_function
 
 #########################################################################

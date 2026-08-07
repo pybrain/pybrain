@@ -1,6 +1,7 @@
 __author__ = ('Christian Osendorfer, osendorf@in.tum.de;'
               'Justin S Bayer, bayerj@in.tum.de'
-              'SUN Yi, yi@idsia.ch')
+              'SUN Yi, yi@idsia.ch'
+              ' and Marcus Grum')
 
 from numpy import outer, zeros, ones
 from numpy import random

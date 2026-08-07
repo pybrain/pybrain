@@ -7,7 +7,7 @@ from pybrain.structure.networks.feedforward import FeedForwardNetwork
 from pybrain.structure.connections.shared import MotherConnection, SharedFullConnection
 from pybrain.structure.modules.sigmoidlayer import SigmoidLayer
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 # TODO: code up a more general version
 # TODO: use modulemash.viewonflatlayer()

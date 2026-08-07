@@ -1,4 +1,4 @@
-__author__ = 'Frank Sehnke, sehnke@in.tum.de'
+__author__ = 'Frank Sehnke, sehnke@in.tum.de and Marcus Grum'
 
 
 from numpy import zeros, ones, sqrt, exp, sin, cos, log

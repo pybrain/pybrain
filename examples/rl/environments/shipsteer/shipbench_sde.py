@@ -10,7 +10,7 @@ from __future__ import print_function
 #   shipbenchm.py [<True|False> [logfile]]
 #       (first argument is graphics flag)
 #########################################################################
-__author__ = "Martin Felder, Thomas Rueckstiess"
+__author__ = "Martin Felder, Thomas Rueckstiess and Marcus Grum"
 __version__ = '$Id$'
 
 #---

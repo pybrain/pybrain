@@ -49,7 +49,7 @@ Try writing it to an xml file, reread it and determine if it looks the same:
 
 """
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from numpy import ones
 

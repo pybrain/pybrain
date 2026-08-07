@@ -9,6 +9,8 @@ and keeps the suite runnable on both the old and the new stack.
 "1.13" rather than a later mode because these doctests were written in that
 era; measured against the suite it passes 32 tests where "1.25" passes 25.
 """
+
+__author__ = 'Marcus Grum'
 import importlib.util
 import random
 

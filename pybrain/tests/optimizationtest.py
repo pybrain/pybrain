@@ -19,7 +19,7 @@ Tests to be added:
  - reasonable results on the linear function
 """
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from inspect import isclass
 from numpy import sum, array, ndarray, log10

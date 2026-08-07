@@ -10,7 +10,7 @@ removed from the standard library in Python 3.12, so this uses Cython and
 setuptools instead. The .pyx source is unchanged: Cython still accepts the
 Pyrex syntax it grew out of.
 """
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 import os
 import sys

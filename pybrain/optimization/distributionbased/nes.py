@@ -1,4 +1,4 @@
-__author__ = 'Daan Wierstra, Tom Schaul and Sun Yi'
+__author__ = 'Daan Wierstra, Tom Schaul and Sun Yi and Marcus Grum'
 
 
 from .ves import VanillaGradientEvolutionStrategies

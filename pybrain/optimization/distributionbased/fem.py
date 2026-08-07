@@ -1,6 +1,6 @@
 from __future__ import print_function
 
-__author__ = 'Daan Wierstra and Tom Schaul'
+__author__ = 'Daan Wierstra and Tom Schaul and Marcus Grum'
 
 from numpy import dot, ones, eye, zeros, outer, isnan, multiply, argmax, prod, log
 from numpy.random import rand

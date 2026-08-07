@@ -58,6 +58,8 @@ Tests for permuteToBlocks
 
 """
 
+__author__ = 'Marcus Grum'
+
 
 from numpy import array #@UnusedImport
 from pybrain.utilities import Serializable

@@ -1,4 +1,4 @@
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from numpy import array, exp, tanh, clip, log, dot, sqrt, power, pi, tan, diag, real_if_close
 from numpy.random import rand

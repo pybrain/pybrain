@@ -49,7 +49,7 @@ List all the states again, explicitly (buffer size is 8 by now).
 
 """
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from pybrain.tests import runModuleTestSuite
 from pybrain.structure import LinearLayer, IdentityConnection, LSTMLayer, RecurrentNetwork

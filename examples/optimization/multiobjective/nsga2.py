@@ -2,7 +2,7 @@
 """ An illustration of using the NSGA-II multi-objective optimization algorithm
 on a simple standard benchmark function. """
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from pybrain.optimization import MultiObjectiveGA
 from pybrain.rl.environments.functions.multiobjective import KurBenchmark

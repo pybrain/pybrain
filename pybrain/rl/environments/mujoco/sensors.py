@@ -6,7 +6,7 @@ the ODE code walked the XODE tree and switched on the joint class to flatten
 degrees of freedom into a vector, MuJoCo already stores exactly that layout in
 qpos and qvel.
 """
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum'
 
 import warnings
 

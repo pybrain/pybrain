@@ -2,7 +2,7 @@
 
 """ WARNING: this file is a construction site. The classes are currently placeholders for stuff to come. """
 
-__author__ = 'Justin S Bayer, bayer.justin@googlemail.com'
+__author__ = 'Justin S Bayer, bayer.justin@googlemail.com and Marcus Grum'
 __version__ = '$Id$'
 
 import operator

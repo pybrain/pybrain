@@ -1,7 +1,7 @@
 """
 matplotlib helpers for ClassificationDataSet and classifiers in general.
 """
-__author__ = 'Werner Beroux <werner@beroux.com>'
+__author__ = 'Werner Beroux <werner@beroux.com> and Marcus Grum'
 
 import numpy as np
 import matplotlib.pyplot as plt

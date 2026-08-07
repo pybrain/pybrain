@@ -1,4 +1,4 @@
-__author__ = 'Frank Sehnke, sehnke@in.tum.de'
+__author__ = 'Frank Sehnke, sehnke@in.tum.de and Marcus Grum'
 
 from pybrain.rl.environments.ode import ODEEnvironment, sensors, actuators
 import imp

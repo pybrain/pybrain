@@ -1,6 +1,6 @@
 """ The functions implemented here are standard benchmarks from literature. """
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from numpy import ones, sqrt, dot, sign, power, floor, array
 from numpy.random import randn, rand

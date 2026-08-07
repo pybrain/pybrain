@@ -1,6 +1,6 @@
 from __future__ import print_function
 
-__author__ = 'Tom Schaul, Sun Yi, Tobias Glasmachers'
+__author__ = 'Tom Schaul, Sun Yi, Tobias Glasmachers and Marcus Grum'
 
 from pybrain.tools.rankingfunctions import HansenRanking
 from pybrain.optimization.distributionbased.distributionbased import DistributionBasedOptimizer

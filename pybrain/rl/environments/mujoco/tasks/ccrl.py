@@ -1,6 +1,6 @@
 from __future__ import print_function
 
-__author__ = 'Frank Sehnke, sehnke@in.tum.de'
+__author__ = 'Frank Sehnke, sehnke@in.tum.de and Marcus Grum'
 
 from pybrain.rl.environments import EpisodicTask
 from pybrain.rl.environments.mujoco.sensors import SpecificBodyPositionSensor

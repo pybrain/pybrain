@@ -1,4 +1,4 @@
-__author__ = 'Frank Sehnke, sehnke@in.tum.de'
+__author__ = 'Frank Sehnke, sehnke@in.tum.de and Marcus Grum'
 
 #########################################################################
 # The tasks availabele in the FlexCube Environment

@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # generates some simple example data sets
-__author__ = "Martin Felder"
+__author__ = "Martin Felder and Marcus Grum"
 __version__ = '$Id$'
 
 import numpy as np
