@@ -9,3 +9,5 @@ __author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
 
 from pybrain.rl.environments.mujoco.xodeconvert import (
     convert, convertFile, ConversionError)
+from pybrain.rl.environments.mujoco.environment import MuJoCoEnvironment
+from pybrain.rl.environments.mujoco import sensors, actuators
