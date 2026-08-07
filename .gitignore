@@ -9,7 +9,7 @@ __pycache__/
 build
 dist
 .venv
-.venv-legacy
+.venv-*
 .pytest_cache
 docs/sphinx/.build
 .DS_Store
