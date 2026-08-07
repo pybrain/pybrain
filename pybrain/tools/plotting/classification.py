@@ -46,7 +46,8 @@ class ClassificationDataSetPlot(object):
         """
         # Outputs and detected category error for each sequence.
         for i in range(dataset.getNumSequences()):
-            plt.subplot(ceil(dataset.getNumSequences() / float(cols)), cols, i)
+            # ceil was never imported, and subplot indices are 1-based
+            plt.subplot(int(np.ceil(dataset.getNumSequences() / float(cols))), cols, i + 1)
             ClassificationDataSetPlot.plot_module_classification_sequence_performance(module, dataset, i, bounds)
 
     @staticmethod

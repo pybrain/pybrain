@@ -71,8 +71,10 @@ def tanhPrime(x):
 
 def ranking(R):
     """ Produces a linear ranking of the values in R. """
-    l = sorted(list(enumerate(R)), cmp=lambda a, b: cmp(a[1], b[1]))
-    l = sorted(list(enumerate(l)), cmp=lambda a, b: cmp(a[1], b[1]))
+    # Python 3 dropped both the cmp= argument and the cmp builtin; sorting by
+    # the second element is the same ordering
+    l = sorted(list(enumerate(R)), key=lambda kv: kv[1])
+    l = sorted(list(enumerate(l)), key=lambda kv: kv[1])
     return array([kv[0] for kv in l])
 
 

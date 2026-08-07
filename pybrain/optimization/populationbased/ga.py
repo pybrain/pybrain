@@ -1,6 +1,7 @@
 __author__ = 'Tom Schaul, tom@idsia.ch'
 
 from numpy import zeros
+from numpy import random as rd
 from numpy.random import randn
 from numpy import array
 from random import choice, random, gauss, shuffle, sample

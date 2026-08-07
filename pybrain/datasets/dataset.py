@@ -297,8 +297,9 @@ class DataSet(Serializable):
         """Read an incomplete data set (option arraysonly) into the given one. """
         # FIXME: Obsolete! Kept here because of some old files...
         obj = cls(1, 1)
-        for key, val in pickle.load(file(filename)).items():
-            obj.setField(key, val)
+        with open(filename, 'rb') as fp:
+            for key, val in pickle.load(fp).items():
+                obj.setField(key, val)
         return obj
 
     def save_pickle(self, flo, protocol=0, compact=False):
