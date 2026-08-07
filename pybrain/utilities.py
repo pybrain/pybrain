@@ -13,7 +13,7 @@ from itertools import count
 from math import sqrt
 from random import random, choice
 
-from numpy import where, array, exp, zeros, size, median
+from numpy import where, array, asarray, asmatrix, exp, zeros, size, median
 from functools import reduce
 
 # file extension for load/save protocol mapping
@@ -595,7 +595,7 @@ def blockList2Matrix(l):
 
 def blockCombine(l):
     """ Produce a matrix from a list of lists of its components. """
-    l = [list(map(mat, row)) for row in l]
+    l = [list(map(asmatrix, row)) for row in l]
     hdims = [m.shape[1] for m in l[0]]
     hs = sum(hdims)
     vdims = [row[0].shape[0] for row in l]
@@ -669,6 +669,18 @@ def subDict(d, allowedkeys, flip=False):
         if (k in allowedkeys) ^ flip:
             res[k] = v
     return res
+
+
+def asScalar(x):
+    """ Return x as a plain Python scalar.
+
+    PyBrain passes states, actions and rewards around as one-element arrays or
+    lists -- Task.denormalize returns a list, ReinforcementDataSet yields
+    arrays. numpy 2 no longer converts those to a scalar implicitly, so int(x)
+    and "%g" % x raise TypeError where they used to work. Going through asarray
+    covers array, list, tuple and scalar alike, and raises for more than one
+    element, which would be a bug at the call site. """
+    return asarray(x).item()
 
 
 def _sortedMixed(values, key=None):

@@ -6,7 +6,7 @@ from pybrain.structure.connections import FullConnection
 from pybrain.structure.networks import FeedForwardNetwork
 from pybrain.structure.parametercontainer import ParameterContainer
 from pybrain.tools.shortcuts import buildNetwork
-from pybrain.utilities import one_to_n
+from pybrain.utilities import one_to_n, asScalar
 
 from numpy import argmax, array, r_, asarray, where
 from random import choice
@@ -50,7 +50,7 @@ class ActionValueTable(Table, ActionValueInterface):
 
     def getMaxAction(self, state):
         """ Return the action with the maximal value for the given state. """
-        values = self.params.reshape(self.numRows, self.numColumns)[int(state), :].flatten()
+        values = self.params.reshape(self.numRows, self.numColumns)[int(asScalar(state)), :].flatten()
         action = where(values == max(values))[0]
         action = choice(action)
         return action

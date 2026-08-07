@@ -139,9 +139,11 @@ class ClassificationDataSet(SupervisedDataSet):
         if self.nClasses <= 0:
             self.calculateStatistics()
         oldtarg = self.getField('target')
-        newtarg = zeros([len(self), self.nClasses], dtype='Int32') + bounds[0]
+        newtarg = zeros([len(self), self.nClasses], dtype='int32') + bounds[0]
         for i in range(len(self)):
-            newtarg[i, int(oldtarg[i])] = bounds[1]
+            # .item(): the target column holds one-element arrays, and numpy 2
+            # no longer converts those to a Python scalar implicitly
+            newtarg[i, int(oldtarg[i].item())] = bounds[1]
         self.setField('target', newtarg)
         self.setField('class', oldtarg)
         # probably better not to link field, otherwise there may be confusion
