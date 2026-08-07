@@ -10,7 +10,8 @@ from pybrain.rl.environments.episodic import EpisodicTask
 
 
 try:
-    import cartpolewrap as impl
+    # from the package, not bare: Python 3 dropped implicit relative imports
+    from . import cartpolewrap as impl
 except ImportError as e:
     logging.error("FastCartPoleTask is wrapping C code that needs to be compiled - it's simple: run .../cartpolecompile.py")
     raise e
