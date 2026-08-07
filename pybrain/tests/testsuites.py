@@ -5,7 +5,7 @@ __version__ = '$Id$'
 
 
 from doctest import DocTestSuite, ELLIPSIS, REPORT_ONLY_FIRST_FAILURE, \
-NORMALIZE_WHITESPACE
+NORMALIZE_WHITESPACE, IGNORE_EXCEPTION_DETAIL
 from unittest import TestSuite, TestLoader, TextTestRunner
 
 
@@ -17,7 +17,8 @@ def runModuleTestSuite(module):
     optionflags = ELLIPSIS | NORMALIZE_WHITESPACE | REPORT_ONLY_FIRST_FAILURE | IGNORE_EXCEPTION_DETAIL
 
     try:
-        suite.addTest(DocTestSuite(module), optionflags=optionflags)
+        # the flags belong to DocTestSuite; TestSuite.addTest takes no options
+        suite.addTest(DocTestSuite(module, optionflags=optionflags))
     except ValueError:
         # No tests have been found in that module.
         pass
