@@ -234,9 +234,11 @@ class Named(XMLBuildable):
 
 def fListToString(a_list, a_precision=3):
     """ Returns a string representing a list of floats with a given precision """
-    from numpy import around
+    from numpy import around, ravel
+    # ravel because callers pass column vectors such as an LSTM state: numpy 2
+    # no longer converts a one-element array to a scalar for "%g".
     s_list = ", ".join(("%g" % around(x, a_precision)).ljust(a_precision+3)
-                      for x in a_list)
+                      for x in ravel(a_list))
     return "[%s]" % s_list
 
 def tupleRemoveItem(tup, index):
@@ -542,12 +544,14 @@ def permuteToBlocks2d(arr, blockheight, blockwidth):
     arr = arr.flatten()
     new = zeros(size(arr))
     for i in range(size(arr)):
-        blockx = (i % width) / blockwidth
-        blocky = i / width / blockheight
-        blockoffset = blocky * width / blockwidth + blockx
+        # all of these were integer divisions under Python 2; the results are
+        # block coordinates and feed the index j below
+        blockx = (i % width) // blockwidth
+        blocky = i // width // blockheight
+        blockoffset = blocky * width // blockwidth + blockx
         blockoffset *= blockwidth * blockheight
         inblockx = i % blockwidth
-        inblocky = (i / width) % blockheight
+        inblocky = (i // width) % blockheight
         j = blockoffset + inblocky * blockwidth + inblockx
         new[j] = arr[i]
     return new
@@ -667,6 +671,20 @@ def subDict(d, allowedkeys, flip=False):
     return res
 
 
+def _sortedMixed(values, key=None):
+    """ Sort values that need not share a type.
+
+    Python 2 could order anything, Python 3 raises TypeError for mixed types.
+    Sort normally where that still works, so numbers keep their numeric order,
+    and only fall back to grouping by type name for genuinely mixed input --
+    which reproduces the Python 2 ordering for the int/str case. """
+    try:
+        return sorted(values, key=key)
+    except TypeError:
+        k = key if key is not None else (lambda v: v)
+        return sorted(values, key=lambda v: (type(k(v)).__name__, str(k(v))))
+
+
 def dictCombinations(listdict):
     """ Iterates over dictionaries that go through every possible combination
     of key-value pairs as specified in the lists of values for each key in listdict."""
@@ -675,10 +693,12 @@ def dictCombinations(listdict):
         return [{}]
     k, vs = listdict.popitem()
     res = dictCombinations(listdict)
+    # {**d, k: v} rather than dict(d, **{k: v}): the keys here are not
+    # necessarily strings, which ** requires in Python 3
     if isinstance(vs, list) or isinstance(vs, tuple):
-        res = [dict(d, **{k:v}) for d in res for v in sorted(set(vs))]
+        res = [{**d, k:v} for d in res for v in _sortedMixed(set(vs))]
     else:
-        res = [dict(d, **{k:vs}) for d in res]
+        res = [{**d, k:vs} for d in res]
     return res
 
 
