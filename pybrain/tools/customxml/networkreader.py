@@ -7,6 +7,7 @@ from .handling import XMLHandling
 
 # those imports are necessary for the eval() commands to find the right classes
 import pybrain #@UnusedImport
+import numpy as np #@UnusedImport
 from numpy import array #@UnusedImport
 
 
