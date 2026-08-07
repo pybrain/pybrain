@@ -8,8 +8,9 @@ In part inspired by pseudo-code from Szepesvari's 'Algorithms for RL' (2010)
 """
 
 from pybrain.rl.learners.valuebased.valuebased import ValueBasedLearner
-from scipy import zeros, dot, outer, exp, clip, ravel, ones, rand, array, randn
-from scipy.linalg import pinv2
+from numpy import zeros, dot, outer, exp, clip, ravel, ones, array
+from numpy.random import rand, randn
+from scipy.linalg import pinv
 from pybrain.utilities import r_argmax, fListToString, setAllArgs
 import unittest
 from random import choice, randint
@@ -163,7 +164,7 @@ class LSTDQLambda(QLambda_LinFA):
         self._A += outer(ravel(self._etraces), ravel(phi - self.rewardDiscount * phi_n))
         self._b += reward * ravel(self._etraces)       
         
-        self._theta = dot(pinv2(self._A), self._b).reshape(self.num_actions, self.num_features)
+        self._theta = dot(pinv(self._A), self._b).reshape(self.num_actions, self.num_features)
         
         
 class LSPILambda(LSTDQLambda):
@@ -209,9 +210,9 @@ class LSPI(LinearFALearner):
             if self.exploring:
                 # add something to all the entries that are untouched
                 self._untouched &= (phi == 0)
-                res = dot(pinv2(self._A), self._b + self.explorationReward * self._untouched)
+                res = dot(pinv(self._A), self._b + self.explorationReward * self._untouched)
             else:
-                res = dot(pinv2(self._A), self._b)
+                res = dot(pinv(self._A), self._b)
             self._theta = res.reshape(self.num_actions, self.num_features)    
             
         self._count += 1

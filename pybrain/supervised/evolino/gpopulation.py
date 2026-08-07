@@ -1,6 +1,6 @@
 __author__ = 'Michael Isik'
 
-from numpy import Infinity
+from numpy import inf
 
 
 class Population:
@@ -56,7 +56,7 @@ class SimplePopulation(Population):
     def __init__(self):
         self._individuals = set()
 #        self._fitness = collections.defaultdict( lambda: 0. )
-#        self._fitness = collections.defaultdict( lambda: -Infinity )
+#        self._fitness = collections.defaultdict( lambda: -inf )
         self._fitness = {}
 
     def getIndividuals(self):
@@ -64,7 +64,7 @@ class SimplePopulation(Population):
 
     def addIndividual(self, individual):
         self._individuals.add(individual)
-        self._fitness[individual] = -Infinity
+        self._fitness[individual] = -inf
 
     def addIndividuals(self, individuals):
         for individual in individuals:
@@ -74,9 +74,9 @@ class SimplePopulation(Population):
     def removeIndividual(self, individual):
         self._individuals.discard(individual)
         del self._fitness[individual]
-#        self._fitness[individual] = -Infinity
+#        self._fitness[individual] = -inf
 #        if self._fitness.has_key(individual):
-#            self._fitness[individual] = -Infinity
+#            self._fitness[individual] = -inf
 #            del self._fitness[individual]
 
     def removeIndividuals(self, individuals):
@@ -96,7 +96,7 @@ class SimplePopulation(Population):
     def clearFitness(self):
         """ Clears all stored fitness values """
         for (ind, _) in self._fitness.items():
-            self._fitness[ind] = -Infinity
+            self._fitness[ind] = -inf
 #        self._fitness.clear()
 
     def getFitnessMap(self):

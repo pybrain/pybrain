@@ -8,8 +8,8 @@ from pybrain.supervised.evolino.population import SimplePopulation
 from pybrain.tools.validation import Validator
 from pybrain.tools.kwargsprocessor import KWArgsProcessor
 
-from numpy import array, dot, concatenate, Infinity
-from scipy.linalg import pinv2
+from numpy import array, dot, concatenate, inf
+from scipy.linalg import pinv
 from copy import deepcopy
 
 
@@ -39,7 +39,7 @@ class EvolinoEvaluation(Filter):
 
         self.network = evolino_network
         self.dataset = dataset
-        self.max_fitness = -Infinity
+        self.max_fitness = -inf
 
 
     def _evaluateNet(self, net, dataset, wtRatio):
@@ -73,7 +73,7 @@ class EvolinoEvaluation(Filter):
 
         # === calculate and set weights of linear output layer ===
         PHI = concatenate(phis).T
-        PHI_INV = pinv2(PHI)
+        PHI_INV = pinv(PHI)
         TARGET = concatenate(training_sequences).T
         W = dot(TARGET, PHI_INV)
         net.setOutputWeightMatrix(W)
@@ -106,7 +106,7 @@ class EvolinoEvaluation(Filter):
         dataset = self.dataset
         population.clearFitness()
         best_W = None
-        best_fitness = -Infinity
+        best_fitness = -inf
 
 
         # iterate all individuals. Note, that these individuals are created on the fly

@@ -13,7 +13,7 @@ from itertools import count
 from math import sqrt
 from random import random, choice
 
-from scipy import where, array, exp, zeros, size, mat, median
+from numpy import where, array, exp, zeros, size, median
 from functools import reduce
 
 # file extension for load/save protocol mapping
@@ -557,7 +557,7 @@ def triu2flat(m):
     """ Flattens an upper triangular matrix, returning a vector of the
     non-zero elements. """
     dim = m.shape[0]
-    res = zeros(dim * (dim + 1) / 2)
+    res = zeros(dim * (dim + 1) // 2)
     index = 0
     for row in range(dim):
         res[index:index + dim - row] = m[row, row:]
@@ -612,7 +612,7 @@ def avgFoundAfter(decreasingTargetValues, listsOfActualValues, batchSize=1, useM
     given a list of value sequences.
     If a value is not always encountered, the length of the longest sequence is used.
     Returns an array. """
-    from scipy import sum
+    from numpy import sum
     numLists = len(listsOfActualValues)
     longest = max(list(map(len, listsOfActualValues)))
     # gather a list of indices of first encounters
@@ -697,7 +697,7 @@ def all_argmax(x):
 
 def dense_orth(dim):
     """ Constructs a dense orthogonal matrix. """
-    from scipy import rand
+    from numpy.random import rand
     from scipy.linalg import orth
     return orth(rand(dim, dim))
     
@@ -709,7 +709,7 @@ def sparse_orth(d):
     Bull. Korean Math. Soc 36 (1999) No.1 pp.199-129
     """
     from scipy.sparse import eye
-    from scipy import r_, pi, sin, cos
+    from numpy import r_, pi, sin, cos
     if d%2 == 0:
         seq = r_[0:d:2,1:d-1:2]
     else:
@@ -786,5 +786,40 @@ def weightedUtest(g1, w1, g2, w2):
     sigu = numpy.sqrt(n1*n2*(n1+n2+1)/12.)
     z = (u1 - mu) / sigu
     conf = norm.cdf(z)
-    return conf 
+    return conf
+
+
+def rk4(derivs, y0, t):
+    """ Integrate a 1D or ND system of ODEs using 4th-order Runge-Kutta.
+
+    `derivs` has the signature ``dy = derivs(yi, ti)``, `y0` is the initial
+    state vector and `t` the sample times. Returns an array of shape
+    ``(len(t), len(y0))``.
+
+    Formerly matplotlib.mlab.rk4, which was removed in matplotlib 3.1. Kept
+    verbatim rather than delegating to scipy.integrate so the numerics of the
+    environments that depend on it stay unchanged.
+    """
+    import numpy
+    try:
+        Ny = len(y0)
+    except TypeError:
+        yout = numpy.zeros((len(t),), float)
+    else:
+        yout = numpy.zeros((len(t), Ny), float)
+
+    yout[0] = y0
+
+    for i in numpy.arange(len(t) - 1):
+        thist = t[i]
+        dt = t[i + 1] - thist
+        dt2 = dt / 2.0
+        y0 = yout[i]
+
+        k1 = numpy.asarray(derivs(y0, thist))
+        k2 = numpy.asarray(derivs(y0 + dt2 * k1, thist + dt2))
+        k3 = numpy.asarray(derivs(y0 + dt2 * k2, thist + dt2))
+        k4 = numpy.asarray(derivs(y0 + dt * k3, thist + dt))
+        yout[i + 1] = y0 + dt / 6.0 * (k1 + 2 * k2 + 2 * k3 + k4)
+    return yout
 

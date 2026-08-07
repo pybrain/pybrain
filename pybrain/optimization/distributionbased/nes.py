@@ -3,8 +3,8 @@ __author__ = 'Daan Wierstra, Tom Schaul and Sun Yi'
 
 from .ves import VanillaGradientEvolutionStrategies
 from pybrain.utilities import triu2flat, blockCombine
-from scipy.linalg import inv, pinv2
-from scipy import outer, dot, multiply, zeros, diag, mat, sum
+from scipy.linalg import inv, pinv
+from numpy import outer, dot, multiply, zeros, diag, asmatrix, sum
 
 
 class ExactNES(VanillaGradientEvolutionStrategies):
@@ -64,9 +64,9 @@ class ExactNES(VanillaGradientEvolutionStrategies):
             tg = -(1 + rg * c) / wg
 
             G = blockCombine([[rg, tg * q],
-                              [mat(tg * q).T, D + rg * outer(q, q)]])
+                              [asmatrix(tg * q).T, D + rg * outer(q, q)]])
             D = blockCombine([[r , t * q],
-                              [mat(t * q).T, D + r * outer(q, q)]])
+                              [asmatrix(t * q).T, D + r * outer(q, q)]])
             u[j - (d - k - 1):j + 1] = dot(G, u[j - (d - k - 1):j + 1])
             V[j - (d - k - 1):j + 1, :] = dot(G, V[j - (d - k - 1):j + 1, :])
             j -= d - k
@@ -121,7 +121,7 @@ class OriginalNES(VanillaGradientEvolutionStrategies):
         phi[:, xdim:-1] = self._logDerivsFactorSigma(samples, self.x, invSigma, self.factorSigma)
         phi[:, -1] = 1
 
-        update = dot(pinv2(phi), fitnesses)[:-1]
+        update = dot(pinv(phi), fitnesses)[:-1]
         return update
 
     def _logDerivsFactorSigma(self, samples, mu, invSigma, factorSigma):

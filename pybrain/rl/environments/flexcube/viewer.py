@@ -32,7 +32,7 @@ from OpenGL.GLE import * #@UnusedWildImport
 from OpenGL.GLU import * #@UnusedWildImport
 from . import objects3d
 from time import sleep
-from scipy import ones, array
+from numpy import ones, array
 from pybrain.tools.networking.udpconnection import UDPClient
 
 class FlexCubeRenderer(object): 
@@ -68,11 +68,11 @@ class FlexCubeRenderer(object):
 
     # If self.savePics=True this method saves the produced images      
     def saveTo(self, filename, format="JPEG"):
-        import Image # get PIL's functionality... @UnresolvedImport
+        from PIL import Image # get PIL's functionality... @UnresolvedImport
         width, height = 800, 600
         glPixelStorei(GL_PACK_ALIGNMENT, 1)
         data = glReadPixels(0, 0, width, height, GL_RGB, GL_UNSIGNED_BYTE)
-        image = Image.fromstring("RGB", (width, height), data)
+        image = Image.frombytes("RGB", (width, height), data)
         image = image.transpose(Image.FLIP_TOP_BOTTOM)
         image.save(filename, format)
         print(('Saved image to ', filename))

@@ -15,7 +15,6 @@ code.
 __author__ = 'Justin Bayer, bayerj@in.tum.de'
 
 
-import exceptions
 import logging
 import os
 
@@ -27,7 +26,7 @@ from rlglue.network.Network import kRetryTimeout as CLIENT_TIMEOUT #@UnresolvedI
 from rlglue.network.Network import kDefaultPort as DEFAULT_PORT #@UnresolvedImport
 from rlglue.network.Network import kLocalHost as DEFAULT_HOST #@UnresolvedImport
 from rlglue.types import Action as RLGlueAction #@UnresolvedImport
-from scipy import array
+from numpy import array
 
 from pybrain.structure.modules.module import Module
 from pybrain.rl.agents import LearningAgent
@@ -247,7 +246,7 @@ class RLCExperiment(object):
     def _killProcess(self, pid):
         try:
             os.kill(pid, SIGKILL) #@UndefinedVariable
-        except exceptions.OSError:
+        except OSError:
             # Explicitly silence if the process has already been killed
             pass
 

@@ -2,7 +2,7 @@ from __future__ import print_function
 
 __author__ = 'Michael Isik'
 
-from numpy import Infinity
+from numpy import inf
 
 from pybrain.supervised.trainers.trainer import Trainer
 from pybrain.supervised.evolino.population import EvolinoPopulation
@@ -44,7 +44,7 @@ class EvolinoTrainer(Trainer):
             :key wtRatio: The quotient: washout-time/training-time. Needed to
                             split the sequences into washout phase and training phase.
             :key nBurstMutationEpochs: Number of epochs without increase of fitness in a row,
-                                         before burstmutation is applied. default=Infinity
+                                         before burstmutation is applied. default=inf
             :key backprojectionFactor: Weight of the backprojection. Usually
                                          supplied through evolino_network.
             :key selection: Selection object for evolino
@@ -78,7 +78,7 @@ class EvolinoTrainer(Trainer):
         ap.add('wtRatio', private=True, default=(1, 3))
 
         # burst mutation
-        ap.add('nBurstMutationEpochs', default=Infinity)
+        ap.add('nBurstMutationEpochs', default=inf)
 
         # network
         ap.add('backprojectionFactor', private=True, default=float(evolino_network.backprojectionFactor))
