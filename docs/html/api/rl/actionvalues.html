@@ -1,156 +1,206 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en" data-content_root="../../">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    
-    <title>actionvalues – RL Components: ActionValues &mdash; PyBrain v0.3 documentation</title>
-    <link rel="stylesheet" href="../../_static/default.css" type="text/css" />
-    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../../',
-        VERSION:     '0.3',
-        COLLAPSE_MODINDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  true
-      };
-    </script>
-    <script type="text/javascript" src="../../_static/jquery.js"></script>
-    <script type="text/javascript" src="../../_static/doctools.js"></script>
-    <link rel="top" title="PyBrain v0.3 documentation" href="../../index.html" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>actionvalues – RL Components: ActionValues &#8212; PyBrain 0.3.3 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=27fed22d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <script src="../../_static/documentation_options.js?v=d5a15cff"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="agents – RL Components: Agents" href="agents.html" />
-    <link rel="prev" title="networks – Structural Components: Networks" href="../structure/networks.html" /> 
-  </head>
-  <body>
-    <div class="related">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="../../genindex.html" title="General Index"
-             accesskey="I">index</a></li>
-        <li class="right" >
-          <a href="../../modindex.html" title="Global Module Index"
-             accesskey="M">modules</a> |</li>
-        <li class="right" >
-          <a href="agents.html" title="agents – RL Components: Agents"
-             accesskey="N">next</a> |</li>
-        <li class="right" >
-          <a href="../structure/networks.html" title="networks – Structural Components: Networks"
-             accesskey="P">previous</a> |</li>
-        <li><a href="../../index.html">PyBrain v0.3 documentation</a> &raquo;</li> 
-      </ul>
-    </div>  
+    <link rel="prev" title="networks – Structural Components: Networks" href="../structure/networks.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
 
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
-          <div class="body">
+          
+
+          <div class="body" role="main">
             
-  <div class="section" id="module-pybrain.rl.learners.valuebased.interface">
-<h1><tt class="xref docutils literal"><span class="pre">actionvalues</span></tt> &#8211; RL Components: ActionValues<a class="headerlink" href="#module-pybrain.rl.learners.valuebased.interface" title="Permalink to this headline">¶</a></h1>
-<dl class="class">
-<dt id="pybrain.rl.learners.valuebased.interface.ActionValueInterface">
-<em class="property">class </em><tt class="descclassname">pybrain.rl.learners.valuebased.interface.</tt><tt class="descname">ActionValueInterface</tt><a class="headerlink" href="#pybrain.rl.learners.valuebased.interface.ActionValueInterface" title="Permalink to this definition">¶</a></dt>
-<dd>Interface for different ActionValue modules, like the
-ActionValueTable or the ActionValueNetwork.</dd></dl>
+  <section id="module-pybrain.rl.learners.valuebased.interface">
+<span id="actionvalues-rl-components-actionvalues"></span><h1><code class="xref py py-mod docutils literal notranslate"><span class="pre">actionvalues</span></code> – RL Components: ActionValues<a class="headerlink" href="#module-pybrain.rl.learners.valuebased.interface" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.rl.learners.valuebased.interface.ActionValueInterface">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.rl.learners.valuebased.interface.</span></span><span class="sig-name descname"><span class="pre">ActionValueInterface</span></span><a class="headerlink" href="#pybrain.rl.learners.valuebased.interface.ActionValueInterface" title="Link to this definition">¶</a></dt>
+<dd><p>Interface for different ActionValue modules, like the
+ActionValueTable or the ActionValueNetwork.</p>
+</dd></dl>
 
-<dl class="class">
-<dt id="pybrain.rl.learners.valuebased.interface.ActionValueTable">
-<em class="property">class </em><tt class="descclassname">pybrain.rl.learners.valuebased.interface.</tt><tt class="descname">ActionValueTable</tt><big>(</big><em>numStates</em>, <em>numActions</em>, <em>name=None</em><big>)</big><a class="headerlink" href="#pybrain.rl.learners.valuebased.interface.ActionValueTable" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <tt class="xref docutils literal"><span class="pre">pybrain.structure.modules.table.Table</span></tt>, <a title="pybrain.rl.learners.valuebased.interface.ActionValueInterface" class="reference internal" href="#pybrain.rl.learners.valuebased.interface.ActionValueInterface"><tt class="xref docutils literal"><span class="pre">pybrain.rl.learners.valuebased.interface.ActionValueInterface</span></tt></a></p>
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.rl.learners.valuebased.interface.ActionValueTable">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.rl.learners.valuebased.interface.</span></span><span class="sig-name descname"><span class="pre">ActionValueTable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">numStates</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">numActions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.learners.valuebased.interface.ActionValueTable" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Table</span></code>, <a class="reference internal" href="#pybrain.rl.learners.valuebased.interface.ActionValueInterface" title="pybrain.rl.learners.valuebased.interface.ActionValueInterface"><code class="xref py py-class docutils literal notranslate"><span class="pre">ActionValueInterface</span></code></a></p>
 <p>A special table that is used for Value Estimation methods
-in Reinforcement Learning.</p>
-<dl class="method">
-<dt id="pybrain.rl.learners.valuebased.interface.ActionValueTable.getMaxAction">
-<tt class="descname">getMaxAction</tt><big>(</big><em>state</em><big>)</big><a class="headerlink" href="#pybrain.rl.learners.valuebased.interface.ActionValueTable.getMaxAction" title="Permalink to this definition">¶</a></dt>
-<dd>Return the action with the maximal value for the given state.</dd></dl>
+in Reinforcement Learning. This table is used for value-based
+TD algorithms like Q or SARSA.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.rl.learners.valuebased.interface.ActionValueTable.getMaxAction">
+<span class="sig-name descname"><span class="pre">getMaxAction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.learners.valuebased.interface.ActionValueTable.getMaxAction" title="Link to this definition">¶</a></dt>
+<dd><p>Return the action with the maximal value for the given state.</p>
+</dd></dl>
 
-<dl class="method">
-<dt id="pybrain.rl.learners.valuebased.interface.ActionValueTable.initialize">
-<tt class="descname">initialize</tt><big>(</big><em>value=0.0</em><big>)</big><a class="headerlink" href="#pybrain.rl.learners.valuebased.interface.ActionValueTable.initialize" title="Permalink to this definition">¶</a></dt>
-<dd>Initialize the whole table with the given value.</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.rl.learners.valuebased.interface.ActionValueTable.initialize">
+<span class="sig-name descname"><span class="pre">initialize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.learners.valuebased.interface.ActionValueTable.initialize" title="Link to this definition">¶</a></dt>
+<dd><p>Initialize the whole table with the given value.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="pybrain.rl.learners.valuebased.interface.ActionValueTable.numActions">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">numActions</span></span><a class="headerlink" href="#pybrain.rl.learners.valuebased.interface.ActionValueTable.numActions" title="Link to this definition">¶</a></dt>
+<dd><p>The type of the None singleton.</p>
+</dd></dl>
 
 </dd></dl>
 
-<dl class="class">
-<dt id="pybrain.rl.learners.valuebased.interface.ActionValueNetwork">
-<em class="property">class </em><tt class="descclassname">pybrain.rl.learners.valuebased.interface.</tt><tt class="descname">ActionValueNetwork</tt><big>(</big><em>dimState</em>, <em>numActions</em>, <em>name=None</em><big>)</big><a class="headerlink" href="#pybrain.rl.learners.valuebased.interface.ActionValueNetwork" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <tt class="xref docutils literal"><span class="pre">pybrain.structure.modules.module.Module</span></tt>, <a title="pybrain.rl.learners.valuebased.interface.ActionValueInterface" class="reference internal" href="#pybrain.rl.learners.valuebased.interface.ActionValueInterface"><tt class="xref docutils literal"><span class="pre">pybrain.rl.learners.valuebased.interface.ActionValueInterface</span></tt></a></p>
-<dl class="method">
-<dt id="pybrain.rl.learners.valuebased.interface.ActionValueNetwork.getActionValues">
-<tt class="descname">getActionValues</tt><big>(</big><em>state</em><big>)</big><a class="headerlink" href="#pybrain.rl.learners.valuebased.interface.ActionValueNetwork.getActionValues" title="Permalink to this definition">¶</a></dt>
-<dd>Run forward activation for each of the actions and returns all values.</dd></dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.rl.learners.valuebased.interface.ActionValueNetwork">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.rl.learners.valuebased.interface.</span></span><span class="sig-name descname"><span class="pre">ActionValueNetwork</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dimState</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">numActions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.learners.valuebased.interface.ActionValueNetwork" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code>, <a class="reference internal" href="#pybrain.rl.learners.valuebased.interface.ActionValueInterface" title="pybrain.rl.learners.valuebased.interface.ActionValueInterface"><code class="xref py py-class docutils literal notranslate"><span class="pre">ActionValueInterface</span></code></a></p>
+<p>A network that approximates action values for continuous state /
+discrete action RL environments. To receive the maximum action
+for a given state, a forward pass is executed for all discrete
+actions, and the maximal action is returned. This network is used
+for the NFQ algorithm.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.rl.learners.valuebased.interface.ActionValueNetwork.getActionValues">
+<span class="sig-name descname"><span class="pre">getActionValues</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.learners.valuebased.interface.ActionValueNetwork.getActionValues" title="Link to this definition">¶</a></dt>
+<dd><p>Run forward activation for each of the actions and returns all values.</p>
+</dd></dl>
 
-<dl class="method">
-<dt id="pybrain.rl.learners.valuebased.interface.ActionValueNetwork.getMaxAction">
-<tt class="descname">getMaxAction</tt><big>(</big><em>state</em><big>)</big><a class="headerlink" href="#pybrain.rl.learners.valuebased.interface.ActionValueNetwork.getMaxAction" title="Permalink to this definition">¶</a></dt>
-<dd>Return the action with the maximal value for the given state.</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.rl.learners.valuebased.interface.ActionValueNetwork.getMaxAction">
+<span class="sig-name descname"><span class="pre">getMaxAction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.learners.valuebased.interface.ActionValueNetwork.getMaxAction" title="Link to this definition">¶</a></dt>
+<dd><p>Return the action with the maximal value for the given state.</p>
+</dd></dl>
 
 </dd></dl>
 
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../../index.html">
+              <img class="logo" src="../../_static/pybrain_logo.gif" alt="Logo of PyBrain"/>
+            </a></p>
+<h1 class="logo"><a href="../../index.html">PyBrain</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart/network.html">Building a Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart/dataset.html">Building a DataSet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart/training.html">Training your Network on your Dataset</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/netmodcon.html">Building Networks with Modules and Connections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/fnn.html">Classification with Feed-Forward Neural Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/datasets.html">Using Datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/optimization.html">Black-box Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/reinforcement-learning.html">Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/extending-structure.html">Extending PyBrain’s structure</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../advanced/fast-pybrain.html">Making PyBrain faster</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../advanced/ode.html">Using the physics environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../advanced/status.html">State of this fork</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../structure/connections.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">connections</span></code> – Structural Components: Connections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../structure/evolvables.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">evolvable</span></code> – Container Component: Evolvable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../structure/modules.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">modules</span></code> – Structural Components: Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../structure/networks.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">networks</span></code> – Structural Components: Networks</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">actionvalues</span></code> – RL Components: ActionValues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="agents.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">agents</span></code> – RL Components: Agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="experiments.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">experiments</span></code> – RL Components: Experiments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="explorers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">explorers</span></code> – RL Components: Explorers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="learners.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">learners</span></code> – RL Components: Learners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tasks.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tasks</span></code> – RL Components: Tasks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/optimization.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">optimization</span></code> – Black-box Optimization Algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets/classificationdataset.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">classification</span></code> – Datasets for Supervised Classification Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets/importancedatasets.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">importance</span></code> – Datasets for Weighted Supervised Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets/sequentialdataset.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sequential</span></code> – Dataset for Supervised Sequences Regression Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets/superviseddataset.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">supervised</span></code> – Dataset for Supervised Regression Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supervised/svm.html">Support Vector Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supervised/trainers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">trainers</span></code> – Supervised Training for Networks and other Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tools</span></code> – Some Useful Tools and Macros</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utilities.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">utilities</span></code> – Simple but useful Utility Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supervised/knn/lsh/nearoptimal.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">nearoptimal</span></code> – Near Optimal Locality Sensitive Hashing</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="../structure/networks.html" title="previous chapter"><code class="xref py py-mod docutils literal notranslate"><span class="pre">networks</span></code> – Structural Components: Networks</a></li>
+      <li>Next: <a href="agents.html" title="next chapter"><code class="xref py py-mod docutils literal notranslate"><span class="pre">agents</span></code> – RL Components: Agents</a></li>
+  </ul></li>
+</ul>
 </div>
 
 
-          </div>
-        </div>
-      </div>
-      <div class="sphinxsidebar">
-        <div class="sphinxsidebarwrapper">
-            <p class="logo"><a href="../../index.html">
-              <img class="logo" src="../../_static/pybrain_logo.gif" alt="Logo"/>
-            </a></p>
-            <h4>Previous topic</h4>
-            <p class="topless"><a href="../structure/networks.html"
-                                  title="previous chapter"><tt class="docutils literal"><span class="pre">networks</span></tt> &#8211; Structural Components: Networks</a></p>
-            <h4>Next topic</h4>
-            <p class="topless"><a href="agents.html"
-                                  title="next chapter"><tt class="docutils literal"><span class="pre">agents</span></tt> &#8211; RL Components: Agents</a></p>
-            <h3>This Page</h3>
-            <ul class="this-page-menu">
-              <li><a href="../../_sources/api/rl/actionvalues.txt"
-                     rel="nofollow">Show Source</a></li>
-            </ul>
-          <div id="searchbox" style="display: none">
-            <h3>Quick search</h3>
-              <form class="search" action="../../search.html" method="get">
-                <input type="text" name="q" size="18" />
-                <input type="submit" value="Go" />
-                <input type="hidden" name="check_keywords" value="yes" />
-                <input type="hidden" name="area" value="default" />
-              </form>
-              <p class="searchtip" style="font-size: 90%">
-              Enter search terms or a module, class or function name.
-              </p>
-          </div>
-          <script type="text/javascript">$('#searchbox').show(0);</script>
+
+
+
+
+
+
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="../../genindex.html" title="General Index"
-             >index</a></li>
-        <li class="right" >
-          <a href="../../modindex.html" title="Global Module Index"
-             >modules</a> |</li>
-        <li class="right" >
-          <a href="agents.html" title="agents – RL Components: Agents"
-             >next</a> |</li>
-        <li class="right" >
-          <a href="../structure/networks.html" title="networks – Structural Components: Networks"
-             >previous</a> |</li>
-        <li><a href="../../index.html">PyBrain v0.3 documentation</a> &raquo;</li> 
-      </ul>
-    </div>
     <div class="footer">
-      &copy; Copyright 2009, CogBotLab &amp; Idsia.
-      Last updated on Nov 12, 2009.
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 0.6.3.
+      &#169;2009, CogBotLab & IDSIA; 2022-2026, Marcus Grum.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../../_sources/api/rl/actionvalues.txt"
+          rel="nofollow">Page source</a>
     </div>
+
+    
+
+    
   </body>
 </html>

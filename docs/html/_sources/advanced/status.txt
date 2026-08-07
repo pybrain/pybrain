@@ -1,0 +1,107 @@
+.. _status:
+
+State of this fork
+==================
+
+The original PyBrain stopped installing some years ago. This fork brings it
+back onto a current Python and scientific stack. This page records what
+changed, what is verified, and what is no longer available -- the questions
+the project's old wiki used to answer.
+
+.. _supported:
+
+Supported versions
+------------------
+
+=============  =============
+Python         3.10 -- 3.14
+numpy          1.26 -- 2.5
+SciPy          1.11 -- 1.18
+=============  =============
+
+Verified on Ubuntu 22.04, 24.04 and 26.04 and on macOS. 374 of 379 modules
+import; the exceptions are listed under :ref:`unavailable`.
+
+
+What had to change
+------------------
+
+The blocking problem was a single, widespread one. SciPy 1.12 removed the
+numpy aliases from its own namespace, so ``from scipy import array`` -- used on
+165 lines across 144 files -- stopped working, and the library could not be
+imported at all. Those imports now come from numpy directly.
+
+Beyond that:
+
+	* numpy 2 removed ``Infinity``, ``product``, ``mat`` and the capitalised
+	  dtype spellings such as ``'Int32'``, and no longer converts a one-element
+	  array to a Python scalar on its own. The last one is the subtle one: it
+	  surfaces only at runtime, deep inside training loops.
+	* SciPy 1.9 removed ``linalg.pinv2``; ``pinv`` has used the same SVD-based
+	  algorithm since 1.7, which is why the two were merged.
+	* matplotlib 3.1 removed ``mlab.rk4``. A verbatim copy now lives in
+	  :func:`pybrain.utilities.rk4`, deliberately rather than delegating to
+	  ``scipy.integrate``, so the cart-pole environments keep their numerics.
+	* Python 3.12 removed ``imp`` and ``distutils``.
+	* Pillow 3 removed ``Image.fromstring``.
+
+A number of Python 2 constructs also survived the earlier 2to3 pass because
+they are not reachable at import time -- ``file()``, ``cmp``, ``sorted(cmp=)``,
+integer divisions written with ``/`` -- and raised only when called.
+
+
+.. _unavailable:
+
+Modules that are no longer available
+------------------------------------
+
+These raise an explanatory ``ImportError`` rather than failing obscurely:
+
+	* :mod:`pybrain.structure.modules.svmunit` and
+	  :mod:`pybrain.supervised.trainers.svmtrainer` need the old LIBSVM Python
+	  bindings. Modern LIBSVM has a different interface, and the module was
+	  always a benchmark aid rather than core functionality.
+	* :mod:`pybrain.tools.rlgluebridge` needs the RL-Glue codec, last
+	  distributed in 2012.
+	* :mod:`pybrain.rl.environments.ode` is superseded by
+	  :mod:`pybrain.rl.environments.mujoco`, see :ref:`ode`.
+	* ``pybrain.rl.environments.cartpole.fast_version`` has to be compiled
+	  first, see :ref:`fast`.
+
+The ``arac`` acceleration bridge is optional throughout and degrades silently
+when absent.
+
+
+Running the tests
+-----------------
+
+::
+
+	$ pip install -e ".[test]"
+	$ python -m pytest
+
+The suite is doctest-driven. ``conftest.py`` restores numpy's pre-2.0 number
+formatting while it runs, so the expected values written against numpy 1.x
+still hold, and it honours the ``_dependencies`` convention: a test module
+declaring what it needs is skipped with a reason rather than failing.
+
+The examples in this documentation are executable too::
+
+	$ cd docs/sphinx
+	$ python -m sphinx -b doctest . _doctest
+
+
+Contributing
+------------
+
+Useful conventions inherited from the original project:
+
+	* Keep to the existing naming style -- ``mixedCase`` for methods and
+	  attributes, ``CapWords`` for classes.
+	* Every new module gets a test under ``pybrain/tests/unittests``, mirroring
+	  the package layout. Most tests are doctests inside the module docstring.
+	* Test files must be named ``test_*.py`` to be collected; a leading
+	  underscore marks a test as deliberately disabled.
+	* If a test needs a package that may be missing, declare it in a
+	  module-level ``_dependencies`` list.
+	* Run the suite before proposing a change.

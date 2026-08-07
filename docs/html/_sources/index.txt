@@ -21,25 +21,46 @@ In case this does not suffice, we also have an API reference, the
 :ref:`modindex`. Most of the packages and modules of PyBrain are auto-documented
 there.
 
-If you want to develop for PyBrain and contribute, check out our guidelines in
-our wiki: http://wiki.github.com/pybrain/pybrain/guidelines.
+This is a fork of the original PyBrain, modernised for a current Python and
+scientific stack. :ref:`status` lists the supported versions, what changed and
+which modules are no longer available.
 
-If at any point the documentation does not suffice, you can always get help at
-the pybrain Google Group at http://groups.google.com/group/pybrain.
+.. note::
+
+   Older material refers to ``pybrain.org``. That domain no longer belongs to
+   the project and serves unrelated content -- do not follow such links.
 
 Installation
 ------------
 
-Quick answer:
 ::
 
-	$ git clone git://github.com/pybrain/pybrain.git
+	$ git clone https://github.com/MarcusGrum/pybrain.git
 	$ cd pybrain
-	$ python setup.py install
+	$ pip install -e .
 
-Long answer:
-We keep more detailed installation instructions (including dependencies)
-up-to-date in a wiki at http://wiki.github.com/pybrain/pybrain/installation.
+Requires Python 3.10 or newer, with numpy and SciPy; both are installed as
+dependencies. Optional extras cover the plotting tools, the physics
+environments and the test runner::
+
+	$ pip install -e ".[plotting]"
+	$ pip install -e ".[environments]"
+	$ pip install -e ".[test]"
+
+Dependencies
+------------
+
+Required:
+	* Python >= 3.10
+	* numpy >= 1.26
+	* SciPy >= 1.11
+
+Optional, each needed only by the part of the library that uses it:
+	* matplotlib -- the plotting tools under ``pybrain.tools.plotting``
+	* mujoco -- the physics environments, see :ref:`ode`
+	* Pillow, PyOpenGL -- the 3D viewers of the flexcube and shipsteer environments
+	* Cython and a C++ compiler -- only to build the fast cart-pole, see :ref:`fast`
+	* pytest -- to run the test suite
 
 
 
@@ -77,6 +98,7 @@ Advanced
 
    advanced/fast-pybrain
    advanced/ode
+   advanced/status
 
 
 API

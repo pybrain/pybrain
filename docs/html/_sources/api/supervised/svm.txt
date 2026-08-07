@@ -1,25 +1,41 @@
 .. _svm:
 
+Support Vector Machines
+=======================
+
+.. warning::
+
+   These modules are not available. They import the old LIBSVM Python
+   bindings, which expose ``svm_model``, ``svm_parameter``, ``svm_problem``
+   and ``cross_validation`` as module-level names. Current LIBSVM releases
+   moved the constants into an options string and replaced
+   ``cross_validation`` with a flag to ``svm_train``, so the wrapper no longer
+   fits. Importing either module raises an explanatory ``ImportError``.
+
+   The original documentation already noted that combining ``SVMUnit`` with
+   other PyBrain models was discouraged and that its main purpose was
+   comparison against feed-forward network classifications. For support vector
+   machines in new work, scikit-learn is the better starting point.
+
+The classes below remain in the sources for reference.
+
 :mod:`svmunit` -- LIBSVM Support Vector Machine Unit
-====================================================
+----------------------------------------------------
 
-.. automodule:: pybrain.structure.modules.svmunit
-
-.. autoclass:: SVMUnit
-   :members: __init__, forwardPass, activateOnDataset, getNbClasses, reset, setModel, loadModel, saveModel
+``pybrain.structure.modules.svmunit.SVMUnit`` represents a support vector
+machine. It functions somewhat like a Model or a Network: you cannot get or set
+model parameters, but you can load and save the entire model in LIBSVM format.
+Sequential data and backward passes are not supported. Its methods are
+``__init__``, ``forwardPass``, ``activateOnDataset``, ``getNbClasses``,
+``reset``, ``setModel``, ``loadModel`` and ``saveModel``.
 
 :mod:`svmtrainer` -- LIBSVM Support Vector Machine Trainer
-==========================================================
+-----------------------------------------------------------
 
-.. automodule:: pybrain.supervised.trainers.svmtrainer
+``pybrain.supervised.trainers.svmtrainer`` holds ``SVMTrainer``, which trains
+such a unit, plus ``GridSearch`` and ``GridSearchDOE`` for hyperparameter
+search over cost and gamma.
 
-.. autoclass:: SVMTrainer
-   :members: __init__, train, setParams, load, save
-
-.. autoclass:: GridSearch
-   :members: __init__, search, setParams
-
-.. autoclass:: GridSearchDOE
-   :members: search
-
-
+A grid search that does not depend on LIBSVM is available separately in
+:mod:`pybrain.tools.gridsearch`, which provides ``GridSearch2D`` and
+``GridSearchDOE`` over arbitrary two-dimensional parameter spaces.

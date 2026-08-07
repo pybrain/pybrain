@@ -1,263 +1,316 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en" data-content_root="../../">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    
-    <title>explorers – RL Components: Explorers &mdash; PyBrain v0.3 documentation</title>
-    <link rel="stylesheet" href="../../_static/default.css" type="text/css" />
-    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../../',
-        VERSION:     '0.3',
-        COLLAPSE_MODINDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  true
-      };
-    </script>
-    <script type="text/javascript" src="../../_static/jquery.js"></script>
-    <script type="text/javascript" src="../../_static/doctools.js"></script>
-    <link rel="top" title="PyBrain v0.3 documentation" href="../../index.html" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>explorers – RL Components: Explorers &#8212; PyBrain 0.3.3 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=27fed22d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <script src="../../_static/documentation_options.js?v=d5a15cff"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="learners – RL Components: Learners" href="learners.html" />
-    <link rel="prev" title="experiments – RL Components: Experiments" href="experiments.html" /> 
-  </head>
-  <body>
-    <div class="related">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="../../genindex.html" title="General Index"
-             accesskey="I">index</a></li>
-        <li class="right" >
-          <a href="../../modindex.html" title="Global Module Index"
-             accesskey="M">modules</a> |</li>
-        <li class="right" >
-          <a href="learners.html" title="learners – RL Components: Learners"
-             accesskey="N">next</a> |</li>
-        <li class="right" >
-          <a href="experiments.html" title="experiments – RL Components: Experiments"
-             accesskey="P">previous</a> |</li>
-        <li><a href="../../index.html">PyBrain v0.3 documentation</a> &raquo;</li> 
-      </ul>
-    </div>  
+    <link rel="prev" title="experiments – RL Components: Experiments" href="experiments.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
 
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
-          <div class="body">
+          
+
+          <div class="body" role="main">
             
-  <div class="section" id="module-pybrain.rl.explorers.explorer">
-<h1><tt class="xref docutils literal"><span class="pre">explorers</span></tt> &#8211; RL Components: Explorers<a class="headerlink" href="#module-pybrain.rl.explorers.explorer" title="Permalink to this headline">¶</a></h1>
-<dl class="class">
-<dt id="pybrain.rl.explorers.explorer.Explorer">
-<em class="property">class </em><tt class="descclassname">pybrain.rl.explorers.explorer.</tt><tt class="descname">Explorer</tt><big>(</big><em>indim</em>, <em>outdim</em>, <em>name=None</em>, <em>**args</em><big>)</big><a class="headerlink" href="#pybrain.rl.explorers.explorer.Explorer" title="Permalink to this definition">¶</a></dt>
+  <section id="module-pybrain.rl.explorers.explorer">
+<span id="explorers-rl-components-explorers"></span><h1><code class="xref py py-mod docutils literal notranslate"><span class="pre">explorers</span></code> – RL Components: Explorers<a class="headerlink" href="#module-pybrain.rl.explorers.explorer" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.rl.explorers.explorer.Explorer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.rl.explorers.explorer.</span></span><span class="sig-name descname"><span class="pre">Explorer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outdim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.explorers.explorer.Explorer" title="Link to this definition">¶</a></dt>
 <dd><p>An Explorer object is used in Agents, receives the current state
 and action (from the controller Module) and returns an explorative
 action that is executed instead the given action.</p>
-<dl class="method">
-<dt id="pybrain.rl.explorers.explorer.Explorer.activate">
-<tt class="descname">activate</tt><big>(</big><em>state</em>, <em>action</em><big>)</big><a class="headerlink" href="#pybrain.rl.explorers.explorer.Explorer.activate" title="Permalink to this definition">¶</a></dt>
-<dd>The super class commonly ignores the state and simply passes the
+<p>Continous explorer will produce continous action states, discrete
+once discrete actions accordingly.</p>
+<p>Explorer                        action    episodic?
+=============================== ========= =========
+NormalExplorer                  continous no
+StateDependentExplorer          continous yes
+BoltzmannExplorer               discrete  no
+EpsilonGreedyExplorer           discrete  no
+DiscreteStateDependentExplorer  discrete  yes</p>
+<p>Explorer has to be added to the learner before adding the learner
+to the LearningAgent.</p>
+<p>For Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">controller</span> <span class="o">=</span> <span class="n">ActionValueNetwork</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">learner</span> <span class="o">=</span> <span class="n">SARSA</span><span class="p">()</span>
+<span class="n">learner</span><span class="o">.</span><span class="n">explorer</span> <span class="o">=</span> <span class="n">NormalExplorer</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
+<span class="bp">self</span><span class="o">.</span><span class="n">learning_agent</span> <span class="o">=</span> <span class="n">LearningAgent</span><span class="p">(</span><span class="n">controller</span><span class="p">,</span> <span class="n">learner</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.rl.explorers.explorer.Explorer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.explorers.explorer.Explorer.activate" title="Link to this definition">¶</a></dt>
+<dd><p>The super class commonly ignores the state and simply passes the
 action through the module. implement _forwardImplementation()
-in subclasses.</dd></dl>
+in subclasses.</p>
+</dd></dl>
 
-<dl class="method">
-<dt id="pybrain.rl.explorers.explorer.Explorer.newEpisode">
-<tt class="descname">newEpisode</tt><big>(</big><big>)</big><a class="headerlink" href="#pybrain.rl.explorers.explorer.Explorer.newEpisode" title="Permalink to this definition">¶</a></dt>
-<dd>Inform the explorer about the start of a new episode.</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.rl.explorers.explorer.Explorer.newEpisode">
+<span class="sig-name descname"><span class="pre">newEpisode</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.explorers.explorer.Explorer.newEpisode" title="Link to this definition">¶</a></dt>
+<dd><p>Inform the explorer about the start of a new episode.</p>
+</dd></dl>
 
 </dd></dl>
 
-<div class="section" id="module-pybrain.rl.explorers.continuous.sde">
-<h2>Continuous Explorers<a class="headerlink" href="#module-pybrain.rl.explorers.continuous.sde" title="Permalink to this headline">¶</a></h2>
-<dl class="class">
-<dt id="pybrain.rl.explorers.continuous.NormalExplorer">
-<em class="property">class </em><tt class="descclassname">pybrain.rl.explorers.continuous.</tt><tt class="descname">NormalExplorer</tt><big>(</big><em>dim</em>, <em>sigma=0.0</em><big>)</big><a class="headerlink" href="#pybrain.rl.explorers.continuous.NormalExplorer" title="Permalink to this definition">¶</a></dt>
-<dd>A continuous explorer, that perturbs the resulting action with
-additive, normally distributed random noise. The exploration
-has parameter(s) sigma, which are related to the distribution&#8217;s 
-standard deviation. In order to allow for negative values of sigma, 
-the real std. derivation is a transformation of sigma according
-to the expln() function (see pybrain.tools.functions).</dd></dl>
-
-<dl class="class">
-<dt id="pybrain.rl.explorers.continuous.sde.StateDependentExplorer">
-<em class="property">class </em><tt class="descclassname">pybrain.rl.explorers.continuous.sde.</tt><tt class="descname">StateDependentExplorer</tt><big>(</big><em>statedim</em>, <em>actiondim</em>, <em>sigma=-2.0</em><big>)</big><a class="headerlink" href="#pybrain.rl.explorers.continuous.sde.StateDependentExplorer" title="Permalink to this definition">¶</a></dt>
+<section id="module-pybrain.rl.explorers.continuous">
+<span id="continuous-explorers"></span><h2>Continuous Explorers<a class="headerlink" href="#module-pybrain.rl.explorers.continuous" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.rl.explorers.continuous.NormalExplorer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.rl.explorers.continuous.</span></span><span class="sig-name descname"><span class="pre">NormalExplorer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.explorers.continuous.NormalExplorer" title="Link to this definition">¶</a></dt>
 <dd><p>A continuous explorer, that perturbs the resulting action with
 additive, normally distributed random noise. The exploration
-has parameter(s) sigma, which are related to the distribution&#8217;s 
-standard deviation. In order to allow for negative values of sigma, 
+has parameter(s) sigma, which are related to the distribution’s
+standard deviation. In order to allow for negative values of sigma,
 the real std. derivation is a transformation of sigma according
 to the expln() function (see pybrain.tools.functions).</p>
-<dl class="method">
-<dt id="pybrain.rl.explorers.continuous.sde.StateDependentExplorer.activate">
-<tt class="descname">activate</tt><big>(</big><em>state</em>, <em>action</em><big>)</big><a class="headerlink" href="#pybrain.rl.explorers.continuous.sde.StateDependentExplorer.activate" title="Permalink to this definition">¶</a></dt>
-<dd>The super class commonly ignores the state and simply passes the
-action through the module. implement _forwardImplementation()
-in subclasses.</dd></dl>
+</dd></dl>
 
-<dl class="method">
-<dt id="pybrain.rl.explorers.continuous.sde.StateDependentExplorer.newEpisode">
-<tt class="descname">newEpisode</tt><big>(</big><big>)</big><a class="headerlink" href="#pybrain.rl.explorers.continuous.sde.StateDependentExplorer.newEpisode" title="Permalink to this definition">¶</a></dt>
-<dd>Randomize the matrix values for exploration during one episode.</dd></dl>
+<dl class="py class" id="module-pybrain.rl.explorers.continuous.sde">
+<dt class="sig sig-object py" id="pybrain.rl.explorers.continuous.sde.StateDependentExplorer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.rl.explorers.continuous.sde.</span></span><span class="sig-name descname"><span class="pre">StateDependentExplorer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">statedim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">actiondim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-2.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.explorers.continuous.sde.StateDependentExplorer" title="Link to this definition">¶</a></dt>
+<dd><p>A continuous explorer, that perturbs the resulting action with
+additive, normally distributed random noise. The exploration
+has parameter(s) sigma, which are related to the distribution’s
+standard deviation. In order to allow for negative values of sigma,
+the real std. derivation is a transformation of sigma according
+to the expln() function (see pybrain.tools.functions).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.rl.explorers.continuous.sde.StateDependentExplorer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.explorers.continuous.sde.StateDependentExplorer.activate" title="Link to this definition">¶</a></dt>
+<dd><p>The super class commonly ignores the state and simply passes the
+action through the module. implement _forwardImplementation()
+in subclasses.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.rl.explorers.continuous.sde.StateDependentExplorer.newEpisode">
+<span class="sig-name descname"><span class="pre">newEpisode</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.explorers.continuous.sde.StateDependentExplorer.newEpisode" title="Link to this definition">¶</a></dt>
+<dd><p>Randomize the matrix values for exploration during one episode.</p>
+</dd></dl>
 
 </dd></dl>
 
-</div>
-<div class="section" id="module-pybrain.rl.explorers.discrete">
-<h2>Discrete Explorers<a class="headerlink" href="#module-pybrain.rl.explorers.discrete" title="Permalink to this headline">¶</a></h2>
-<dl class="class">
-<dt id="pybrain.rl.explorers.discrete.discrete.DiscreteExplorer">
-<em class="property">class </em><tt class="descclassname">pybrain.rl.explorers.discrete.discrete.</tt><tt class="descname">DiscreteExplorer</tt><a class="headerlink" href="#pybrain.rl.explorers.discrete.discrete.DiscreteExplorer" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <a title="pybrain.rl.explorers.explorer.Explorer" class="reference internal" href="#pybrain.rl.explorers.explorer.Explorer"><tt class="xref docutils literal"><span class="pre">pybrain.rl.explorers.explorer.Explorer</span></tt></a></p>
+</section>
+<section id="module-pybrain.rl.explorers.discrete.discrete">
+<span id="discrete-explorers"></span><h2>Discrete Explorers<a class="headerlink" href="#module-pybrain.rl.explorers.discrete.discrete" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.rl.explorers.discrete.discrete.DiscreteExplorer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.rl.explorers.discrete.discrete.</span></span><span class="sig-name descname"><span class="pre">DiscreteExplorer</span></span><a class="headerlink" href="#pybrain.rl.explorers.discrete.discrete.DiscreteExplorer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#pybrain.rl.explorers.explorer.Explorer" title="pybrain.rl.explorers.explorer.Explorer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Explorer</span></code></a></p>
 <p>Discrete explorers choose one of the available actions from the
 set of actions. In order to know which actions are available and
-which action to choose, discrete explorers need access to the 
+which action to choose, discrete explorers need access to the
 module (which has to of class ActionValueTable).</p>
-<dl class="method">
-<dt id="pybrain.rl.explorers.discrete.discrete.DiscreteExplorer._setModule">
-<tt class="descname">_setModule</tt><big>(</big><em>module</em><big>)</big><a class="headerlink" href="#pybrain.rl.explorers.discrete.discrete.DiscreteExplorer._setModule" title="Permalink to this definition">¶</a></dt>
-<dd>Tells the explorer the module (which has to be ActionValueTable).</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.rl.explorers.discrete.discrete.DiscreteExplorer._setModule">
+<span class="sig-name descname"><span class="pre">_setModule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">module</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.explorers.discrete.discrete.DiscreteExplorer._setModule" title="Link to this definition">¶</a></dt>
+<dd><p>Tells the explorer the module (which has to be ActionValueTable).</p>
+</dd></dl>
 
 </dd></dl>
 
-<dl class="class">
-<dt id="pybrain.rl.explorers.discrete.EpsilonGreedyExplorer">
-<em class="property">class </em><tt class="descclassname">pybrain.rl.explorers.discrete.</tt><tt class="descname">EpsilonGreedyExplorer</tt><big>(</big><em>epsilon=0.29999999999999999</em>, <em>decay=0.99990000000000001</em><big>)</big><a class="headerlink" href="#pybrain.rl.explorers.discrete.EpsilonGreedyExplorer" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <a title="pybrain.rl.explorers.discrete.discrete.DiscreteExplorer" class="reference internal" href="#pybrain.rl.explorers.discrete.discrete.DiscreteExplorer"><tt class="xref docutils literal"><span class="pre">pybrain.rl.explorers.discrete.discrete.DiscreteExplorer</span></tt></a></p>
-<p>A discrete explorer, that executes the original policy in most cases, 
+<dl class="py class" id="module-pybrain.rl.explorers.discrete">
+<dt class="sig sig-object py" id="pybrain.rl.explorers.discrete.EpsilonGreedyExplorer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.rl.explorers.discrete.</span></span><span class="sig-name descname"><span class="pre">EpsilonGreedyExplorer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.9999</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.explorers.discrete.EpsilonGreedyExplorer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#pybrain.rl.explorers.discrete.discrete.DiscreteExplorer" title="pybrain.rl.explorers.discrete.discrete.DiscreteExplorer"><code class="xref py py-class docutils literal notranslate"><span class="pre">DiscreteExplorer</span></code></a></p>
+<p>A discrete explorer, that executes the original policy in most cases,
 but sometimes returns a random action (uniformly drawn) instead. The
 randomness is controlled by a parameter 0 &lt;= epsilon &lt;= 1. The closer
 epsilon gets to 0, the more greedy (and less explorative) the agent
 behaves.</p>
-<dl class="method">
-<dt id="pybrain.rl.explorers.discrete.EpsilonGreedyExplorer._forwardImplementation">
-<tt class="descname">_forwardImplementation</tt><big>(</big><em>inbuf</em>, <em>outbuf</em><big>)</big><a class="headerlink" href="#pybrain.rl.explorers.discrete.EpsilonGreedyExplorer._forwardImplementation" title="Permalink to this definition">¶</a></dt>
-<dd>Draws a random number between 0 and 1. If the number is less
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.rl.explorers.discrete.EpsilonGreedyExplorer._forwardImplementation">
+<span class="sig-name descname"><span class="pre">_forwardImplementation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inbuf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outbuf</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.explorers.discrete.EpsilonGreedyExplorer._forwardImplementation" title="Link to this definition">¶</a></dt>
+<dd><p>Draws a random number between 0 and 1. If the number is less
 than epsilon, a random action is chosen. If it is equal or
-larger than epsilon, the greedy action is returned.</dd></dl>
+larger than epsilon, the greedy action is returned.</p>
+</dd></dl>
 
 </dd></dl>
 
-<dl class="class">
-<dt id="pybrain.rl.explorers.discrete.BoltzmannExplorer">
-<em class="property">class </em><tt class="descclassname">pybrain.rl.explorers.discrete.</tt><tt class="descname">BoltzmannExplorer</tt><big>(</big><em>tau=2.0</em>, <em>decay=0.99950000000000006</em><big>)</big><a class="headerlink" href="#pybrain.rl.explorers.discrete.BoltzmannExplorer" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <a title="pybrain.rl.explorers.discrete.discrete.DiscreteExplorer" class="reference internal" href="#pybrain.rl.explorers.discrete.discrete.DiscreteExplorer"><tt class="xref docutils literal"><span class="pre">pybrain.rl.explorers.discrete.discrete.DiscreteExplorer</span></tt></a></p>
-<p>A discrete explorer, that executes the actions with probability 
-that depends on their action values. The boltzmann explorer has 
-a parameter tau (the temperature). for high tau, the actions are 
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.rl.explorers.discrete.BoltzmannExplorer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.rl.explorers.discrete.</span></span><span class="sig-name descname"><span class="pre">BoltzmannExplorer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tau</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.9995</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.explorers.discrete.BoltzmannExplorer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#pybrain.rl.explorers.discrete.discrete.DiscreteExplorer" title="pybrain.rl.explorers.discrete.discrete.DiscreteExplorer"><code class="xref py py-class docutils literal notranslate"><span class="pre">DiscreteExplorer</span></code></a></p>
+<p>A discrete explorer, that executes the actions with probability
+that depends on their action values. The boltzmann explorer has
+a parameter tau (the temperature). for high tau, the actions are
 nearly equiprobable. for tau close to 0, this action selection
 becomes greedy.</p>
-<dl class="method">
-<dt id="pybrain.rl.explorers.discrete.BoltzmannExplorer.activate">
-<tt class="descname">activate</tt><big>(</big><em>state</em>, <em>action</em><big>)</big><a class="headerlink" href="#pybrain.rl.explorers.discrete.BoltzmannExplorer.activate" title="Permalink to this definition">¶</a></dt>
-<dd>The super class ignores the state and simply passes the
-action through the module. implement _forwardImplementation()
-in subclasses.</dd></dl>
-
-<dl class="method">
-<dt id="pybrain.rl.explorers.discrete.BoltzmannExplorer._forwardImplementation">
-<tt class="descname">_forwardImplementation</tt><big>(</big><em>inbuf</em>, <em>outbuf</em><big>)</big><a class="headerlink" href="#pybrain.rl.explorers.discrete.BoltzmannExplorer._forwardImplementation" title="Permalink to this definition">¶</a></dt>
-<dd>Draws a random number between 0 and 1. If the number is less
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.rl.explorers.discrete.BoltzmannExplorer._forwardImplementation">
+<span class="sig-name descname"><span class="pre">_forwardImplementation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inbuf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outbuf</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.explorers.discrete.BoltzmannExplorer._forwardImplementation" title="Link to this definition">¶</a></dt>
+<dd><p>Draws a random number between 0 and 1. If the number is less
 than epsilon, a random action is chosen. If it is equal or
-larger than epsilon, the greedy action is returned.</dd></dl>
+larger than epsilon, the greedy action is returned.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.rl.explorers.discrete.BoltzmannExplorer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.explorers.discrete.BoltzmannExplorer.activate" title="Link to this definition">¶</a></dt>
+<dd><p>The super class ignores the state and simply passes the
+action through the module. implement _forwardImplementation()
+in subclasses.</p>
+</dd></dl>
 
 </dd></dl>
 
-<dl class="class">
-<dt id="pybrain.rl.explorers.discrete.DiscreteStateDependentExplorer">
-<em class="property">class </em><tt class="descclassname">pybrain.rl.explorers.discrete.</tt><tt class="descname">DiscreteStateDependentExplorer</tt><big>(</big><em>epsilon=0.20000000000000001</em>, <em>decay=0.99980000000000002</em><big>)</big><a class="headerlink" href="#pybrain.rl.explorers.discrete.DiscreteStateDependentExplorer" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <a title="pybrain.rl.explorers.discrete.discrete.DiscreteExplorer" class="reference internal" href="#pybrain.rl.explorers.discrete.discrete.DiscreteExplorer"><tt class="xref docutils literal"><span class="pre">pybrain.rl.explorers.discrete.discrete.DiscreteExplorer</span></tt></a></p>
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.rl.explorers.discrete.DiscreteStateDependentExplorer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.rl.explorers.discrete.</span></span><span class="sig-name descname"><span class="pre">DiscreteStateDependentExplorer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.9998</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.explorers.discrete.DiscreteStateDependentExplorer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#pybrain.rl.explorers.discrete.discrete.DiscreteExplorer" title="pybrain.rl.explorers.discrete.discrete.DiscreteExplorer"><code class="xref py py-class docutils literal notranslate"><span class="pre">DiscreteExplorer</span></code></a></p>
 <p>A discrete explorer, that directly manipulates the ActionValue
 estimator (table or network) and keeps the changes fixed for one
 full episode (if episodic) or slowly changes it over time.</p>
 <p>TODO: currently only implemented for episodes</p>
-<dl class="method">
-<dt id="pybrain.rl.explorers.discrete.DiscreteStateDependentExplorer.activate">
-<tt class="descname">activate</tt><big>(</big><em>state</em>, <em>action</em><big>)</big><a class="headerlink" href="#pybrain.rl.explorers.discrete.DiscreteStateDependentExplorer.activate" title="Permalink to this definition">¶</a></dt>
-<dd>Save the current state for state-dependent exploration.</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.rl.explorers.discrete.DiscreteStateDependentExplorer._forwardImplementation">
+<span class="sig-name descname"><span class="pre">_forwardImplementation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inbuf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outbuf</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.explorers.discrete.DiscreteStateDependentExplorer._forwardImplementation" title="Link to this definition">¶</a></dt>
+<dd><p>Activate the copied module instead of the original and
+feed it with the current state.</p>
+</dd></dl>
 
-<dl class="method">
-<dt id="pybrain.rl.explorers.discrete.DiscreteStateDependentExplorer._forwardImplementation">
-<tt class="descname">_forwardImplementation</tt><big>(</big><em>inbuf</em>, <em>outbuf</em><big>)</big><a class="headerlink" href="#pybrain.rl.explorers.discrete.DiscreteStateDependentExplorer._forwardImplementation" title="Permalink to this definition">¶</a></dt>
-<dd>Activate the copied module instead of the original and
-feed it with the current state.</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.rl.explorers.discrete.DiscreteStateDependentExplorer.activate">
+<span class="sig-name descname"><span class="pre">activate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.rl.explorers.discrete.DiscreteStateDependentExplorer.activate" title="Link to this definition">¶</a></dt>
+<dd><p>Save the current state for state-dependent exploration.</p>
+</dd></dl>
 
 </dd></dl>
 
-</div>
-</div>
+</section>
+</section>
 
 
           </div>
+          
         </div>
       </div>
-      <div class="sphinxsidebar">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../../index.html">
-              <img class="logo" src="../../_static/pybrain_logo.gif" alt="Logo"/>
+              <img class="logo" src="../../_static/pybrain_logo.gif" alt="Logo of PyBrain"/>
             </a></p>
-            <h3><a href="../../index.html">Table Of Contents</a></h3>
-            <ul>
-<li><a class="reference external" href=""><tt class="docutils literal"><span class="pre">explorers</span></tt> &#8211; RL Components: Explorers</a><ul>
-<li><a class="reference external" href="#module-pybrain.rl.explorers.continuous.sde">Continuous Explorers</a></li>
-<li><a class="reference external" href="#module-pybrain.rl.explorers.discrete">Discrete Explorers</a></li>
+<h1 class="logo"><a href="../../index.html">PyBrain</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart/network.html">Building a Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart/dataset.html">Building a DataSet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart/training.html">Training your Network on your Dataset</a></li>
 </ul>
-</li>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/netmodcon.html">Building Networks with Modules and Connections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/fnn.html">Classification with Feed-Forward Neural Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/datasets.html">Using Datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/optimization.html">Black-box Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/reinforcement-learning.html">Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/extending-structure.html">Extending PyBrain’s structure</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../advanced/fast-pybrain.html">Making PyBrain faster</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../advanced/ode.html">Using the physics environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../advanced/status.html">State of this fork</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../structure/connections.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">connections</span></code> – Structural Components: Connections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../structure/evolvables.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">evolvable</span></code> – Container Component: Evolvable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../structure/modules.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">modules</span></code> – Structural Components: Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../structure/networks.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">networks</span></code> – Structural Components: Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="actionvalues.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">actionvalues</span></code> – RL Components: ActionValues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="agents.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">agents</span></code> – RL Components: Agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="experiments.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">experiments</span></code> – RL Components: Experiments</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">explorers</span></code> – RL Components: Explorers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="learners.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">learners</span></code> – RL Components: Learners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tasks.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tasks</span></code> – RL Components: Tasks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/optimization.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">optimization</span></code> – Black-box Optimization Algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets/classificationdataset.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">classification</span></code> – Datasets for Supervised Classification Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets/importancedatasets.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">importance</span></code> – Datasets for Weighted Supervised Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets/sequentialdataset.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sequential</span></code> – Dataset for Supervised Sequences Regression Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets/superviseddataset.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">supervised</span></code> – Dataset for Supervised Regression Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supervised/svm.html">Support Vector Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supervised/trainers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">trainers</span></code> – Supervised Training for Networks and other Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tools</span></code> – Some Useful Tools and Macros</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utilities.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">utilities</span></code> – Simple but useful Utility Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supervised/knn/lsh/nearoptimal.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">nearoptimal</span></code> – Near Optimal Locality Sensitive Hashing</a></li>
 </ul>
 
-            <h4>Previous topic</h4>
-            <p class="topless"><a href="experiments.html"
-                                  title="previous chapter"><tt class="docutils literal docutils literal docutils literal"><span class="pre">experiments</span></tt> &#8211; RL Components: Experiments</a></p>
-            <h4>Next topic</h4>
-            <p class="topless"><a href="learners.html"
-                                  title="next chapter"><tt class="docutils literal"><span class="pre">learners</span></tt> &#8211; RL Components: Learners</a></p>
-            <h3>This Page</h3>
-            <ul class="this-page-menu">
-              <li><a href="../../_sources/api/rl/explorers.txt"
-                     rel="nofollow">Show Source</a></li>
-            </ul>
-          <div id="searchbox" style="display: none">
-            <h3>Quick search</h3>
-              <form class="search" action="../../search.html" method="get">
-                <input type="text" name="q" size="18" />
-                <input type="submit" value="Go" />
-                <input type="hidden" name="check_keywords" value="yes" />
-                <input type="hidden" name="area" value="default" />
-              </form>
-              <p class="searchtip" style="font-size: 90%">
-              Enter search terms or a module, class or function name.
-              </p>
-          </div>
-          <script type="text/javascript">$('#searchbox').show(0);</script>
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="experiments.html" title="previous chapter"><code class="xref py py-mod docutils literal notranslate"><span class="pre">experiments</span></code> – RL Components: Experiments</a></li>
+      <li>Next: <a href="learners.html" title="next chapter"><code class="xref py py-mod docutils literal notranslate"><span class="pre">learners</span></code> – RL Components: Learners</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="../../genindex.html" title="General Index"
-             >index</a></li>
-        <li class="right" >
-          <a href="../../modindex.html" title="Global Module Index"
-             >modules</a> |</li>
-        <li class="right" >
-          <a href="learners.html" title="learners – RL Components: Learners"
-             >next</a> |</li>
-        <li class="right" >
-          <a href="experiments.html" title="experiments – RL Components: Experiments"
-             >previous</a> |</li>
-        <li><a href="../../index.html">PyBrain v0.3 documentation</a> &raquo;</li> 
-      </ul>
-    </div>
     <div class="footer">
-      &copy; Copyright 2009, CogBotLab &amp; Idsia.
-      Last updated on Nov 12, 2009.
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 0.6.3.
+      &#169;2009, CogBotLab & IDSIA; 2022-2026, Marcus Grum.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../../_sources/api/rl/explorers.txt"
+          rel="nofollow">Page source</a>
     </div>
+
+    
+
+    
   </body>
 </html>
