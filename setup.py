@@ -14,7 +14,7 @@ setup(
     description="PyBrain is the Swiss army knife for neural networking.",
     license="BSD",
     keywords="Neural Networks Machine Learning",
-    url="http://pybrain.org",
+    url="https://github.com/MarcusGrum/pybrain",
     packages=find_packages(exclude=['examples', 'docs']),
     include_package_data=True,
     test_suite='pybrain.tests.runtests.make_test_suite',
