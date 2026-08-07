@@ -1,6 +1,8 @@
 # replace the function below in sphinx.ext.autodoc.py (tested with Sphinx version 0.4.1)
 __author__ = "Martin Felder"
 
+import textwrap
+
 def prepare_docstring(s):
     """
     Convert a docstring into lines of parseable reST.  Return it as a list of

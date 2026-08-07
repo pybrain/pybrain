@@ -14,6 +14,7 @@ results do not match those obtained by Randlov and Alstrom.
 
 __author__ = 'Chris Dembia, Bruce Cam, Johnny Israeli'
 
+import numpy as np
 from numpy import asarray
 from numpy import sin, cos, tan, sqrt, arcsin, arctan, sign, clip, argwhere
 from matplotlib import pyplot as plt
