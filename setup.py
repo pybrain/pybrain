@@ -26,7 +26,7 @@ setup(
     install_requires=["numpy>=1.26", "scipy>=1.11"],
     extras_require={
         "plotting": ["matplotlib>=3.8"],
-        "environments": ["pillow>=10.0", "PyOpenGL>=3.1"],
+        "environments": ["mujoco>=3.0", "pillow>=10.0", "PyOpenGL>=3.1"],
         "test": ["pytest>=7.0"],
     },
 )

@@ -425,6 +425,19 @@ def _buildTree(bodies, joints, affixed):
 # emitting MJCF
 # --------------------------------------------------------------------------
 
+def _unique(name, taken):
+    """Make a name unique. ODE tolerated duplicates, MJCF does not.
+
+    The first use keeps the original spelling, so the names CCRL's contact
+    counting matches on survive untouched.
+    """
+    candidate, suffix = name, 2
+    while candidate in taken:
+        candidate, suffix = '%s_%d' % (name, suffix), suffix + 1
+    taken.add(candidate)
+    return candidate
+
+
 def _jointElement(joint, body, parent):
     """Build the MJCF <joint> for the edge attaching `body` to `parent`.
 
@@ -467,7 +480,7 @@ def _jointElement(joint, body, parent):
     return element
 
 
-def _bodyElement(body, parent, joint, isRoot, worldFixed):
+def _bodyElement(body, parent, joint, isRoot, worldFixed, usedNames):
     if parent is None:
         position, quaternion = body.position, body.quaternion
     else:
@@ -498,7 +511,7 @@ def _bodyElement(body, parent, joint, isRoot, worldFixed):
         # ODEEnvironment._parseBodies gave a geom its body's name when it had
         # none of its own, and CCRL's contact counting matches on exactly that
         name = geomName or (body.name if index == 0 else '%s_%d' % (body.name, index))
-        attributes = {'name': name,
+        attributes = {'name': _unique(name, usedNames),
                       'type': kind,
                       'size': _fmt(size),
                       'pos': _fmt(geomPos)}
@@ -552,13 +565,14 @@ def convert(text, name='xode', timestep=0.01, gravity=(0.0, -9.81, 0.0)):
                                      'gravity': _fmt(gravity)})
     ET.SubElement(mujoco, 'compiler', {'angle': 'degree', 'coordinate': 'local'})
     worldbody = ET.SubElement(mujoco, 'worldbody')
+    usedNames = set()
 
     for entry in worldGeoms:
         if entry[0] == 'plane':
             _, normal, distance, geomName = entry
             position = tuple(n * distance for n in normal)
             ET.SubElement(worldbody, 'geom', {
-                'name': geomName or 'plane',
+                'name': _unique(geomName or 'plane', usedNames),
                 'type': 'plane',
                 'pos': _fmt(position),
                 'quat': _fmt(_quatFromZTo(normal)),
@@ -567,14 +581,14 @@ def convert(text, name='xode', timestep=0.01, gravity=(0.0, -9.81, 0.0)):
         else:
             kind, size, position, quaternion, geomName = entry
             ET.SubElement(worldbody, 'geom', {
-                'name': geomName or kind, 'type': kind,
+                'name': _unique(geomName or kind, usedNames), 'type': kind,
                 'size': _fmt(size), 'pos': _fmt(position),
                 'quat': _fmt(quaternion)})
 
     def emit(name_, parentElement, parentBody):
         body = byName[name_]
         element = _bodyElement(body, parentBody, jointOf.get(name_),
-                               name_ in roots, worldFixed)
+                               name_ in roots, worldFixed, usedNames)
         parentElement.append(element)
         for childName in children[name_]:
             emit(childName, element, body)
@@ -589,10 +603,11 @@ def convert(text, name='xode', timestep=0.01, gravity=(0.0, -9.81, 0.0)):
         actuatorSection = ET.SubElement(mujoco, 'actuator')
         for joint in actuated:
             attributes = {'name': (joint.name or '') + '_motor', 'joint': joint.name or ''}
-            axisNode = joint.node.find('axis')
-            if axisNode is not None and axisNode.get('FMax') is not None:
-                fmax = abs(float(axisNode.get('FMax')))
-                attributes['forcerange'] = _fmt((-fmax, fmax))
+            # deliberately no forcerange from the axis's FMax: in ODE that caps
+            # the joint *motor* (dParamFMax), while pybrain's JointActuator
+            # drove the joint with addTorque, which FMax never limited. Mapping
+            # it onto MuJoCo's actuator would clamp torques the original let
+            # through -- on the acrobot it left the arm unable to swing at all.
             ET.SubElement(actuatorSection, 'motor', attributes)
 
     excludes = []
