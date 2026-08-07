@@ -1,4 +1,4 @@
-#! /usr/bin/env python2.5
+#! /usr/bin/env python3
 # -*- coding: utf-8 -*-
 
 
@@ -19,5 +19,14 @@ setup(
     include_package_data=True,
     test_suite='pybrain.tests.runtests.make_test_suite',
     package_data={'pybrain': ['rl/environments/ode/models/*.xode']},
-    install_requires = ["scipy"],
+    python_requires=">=3.10",
+    # numpy is imported directly, not only through scipy. The lower bounds are
+    # where the current sources are verified to run; numpy 2.x and scipy 1.18
+    # are what they are actually tested against.
+    install_requires=["numpy>=1.26", "scipy>=1.11"],
+    extras_require={
+        "plotting": ["matplotlib>=3.8"],
+        "environments": ["pillow>=10.0", "PyOpenGL>=3.1"],
+        "test": ["pytest>=7.0"],
+    },
 )
