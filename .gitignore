@@ -1,4 +1,5 @@
 *.pyc
+__pycache__/
 *.egg-info
 *.xml
 *.o
@@ -7,6 +8,9 @@
 .settings
 build
 dist
+.venv
+.venv-legacy
+.pytest_cache
 docs/sphinx/.build
 .DS_Store
 /pybrain/rl/environments/cartpole/fast_version/cartpolewrap.cpp
