@@ -1,6 +1,6 @@
 __author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
 
-from scipy import zeros
+from numpy import zeros
 from numpy import random
 from pybrain.rl.environments import Environment
 

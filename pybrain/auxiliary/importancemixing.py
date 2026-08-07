@@ -1,7 +1,7 @@
 __author__ = 'Tom Schaul, tom@idsia.ch'
 
 from random import uniform
-from scipy import array
+from numpy import array
 from scipy.stats.distributions import norm
 
 

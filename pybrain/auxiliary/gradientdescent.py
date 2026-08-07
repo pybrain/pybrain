@@ -2,7 +2,7 @@ __author__ = ('Thomas Rueckstiess, ruecksti@in.tum.de'
               'Justin Bayer, bayer.justin@googlemail.com')
 
 
-from scipy import zeros, asarray, sign, array, cov, dot, clip, ndarray
+from numpy import zeros, asarray, sign, array, cov, dot, clip, ndarray
 from scipy.linalg import inv
 
 

@@ -1,6 +1,6 @@
 __author__ = 'Tom Schaul, tom@idsia.ch'
 
-from scipy import clip, asarray
+from numpy import clip, asarray
 
 from pybrain.utilities import abstractMethod
 

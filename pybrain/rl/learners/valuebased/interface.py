@@ -8,7 +8,7 @@ from pybrain.structure.parametercontainer import ParameterContainer
 from pybrain.tools.shortcuts import buildNetwork
 from pybrain.utilities import one_to_n
 
-from scipy import argmax, array, r_, asarray, where
+from numpy import argmax, array, r_, asarray, where
 from random import choice
 
 

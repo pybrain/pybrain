@@ -2,7 +2,8 @@ from __future__ import print_function
 
 __author__ = 'Tom Schaul, Tobias Glasmachers'
 
-from scipy import dot, array, randn,  exp, floor, log, sqrt, ones, multiply, log2
+from numpy import dot, array, exp, floor, log, sqrt, ones, multiply, log2
+from numpy.random import randn
 
 from pybrain.tools.rankingfunctions import HansenRanking
 from pybrain.optimization.distributionbased.distributionbased import DistributionBasedOptimizer

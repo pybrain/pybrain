@@ -8,7 +8,7 @@ __author__ = "Thomas Rueckstiess, ruecksti@in.tum.de"
 
 from pybrain.auxiliary import GaussianProcess
 from pybrain.datasets import SupervisedDataSet
-from scipy import mgrid, sin, cos, array, ravel
+from numpy import mgrid, sin, cos, array, ravel
 from pylab import show, figure
 
 ds = SupervisedDataSet(1, 1)

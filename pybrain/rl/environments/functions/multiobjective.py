@@ -1,7 +1,7 @@
 """ Some multi-objective benchmark functions.
 Implemented according to the classical reference paper of Deb et al. (Evolutionary Computation 2002) """
 
-from scipy import array, exp, sqrt, sin, cos, power, pi, arctan, ndarray
+from numpy import array, exp, sqrt, sin, cos, power, pi, arctan, ndarray
 from pybrain.rl.environments.functions.function import FunctionEnvironment
 from pybrain.structure.parametercontainer import ParameterContainer
 

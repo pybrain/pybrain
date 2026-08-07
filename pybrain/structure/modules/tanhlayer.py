@@ -1,6 +1,6 @@
 __author__ = 'Tom Schaul, tom@idsia.ch'
 
-from scipy import tanh
+from numpy import tanh
 
 from pybrain.structure.modules.neuronlayer import NeuronLayer
 

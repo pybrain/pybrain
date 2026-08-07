@@ -5,8 +5,8 @@ __author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
 import random
 import pickle
 from itertools import chain
-from scipy import zeros, resize, ravel, asarray
-import scipy
+from numpy import zeros, resize, ravel, asarray
+import numpy
 
 from pybrain.utilities import Serializable
 
@@ -366,8 +366,8 @@ class DataSet(Serializable):
         """Replace all not-a-number entries in the dataset by the means of the
         corresponding column."""
         for d in self.data.values():
-            means = scipy.nansum(d[:self.getLength()], axis=0) / self.getLength()
+            means = numpy.nansum(d[:self.getLength()], axis=0) / self.getLength()
             for i in range(self.getLength()):
                 for j in range(d.dim):
-                    if not scipy.isfinite(d[i, j]):
+                    if not numpy.isfinite(d[i, j]):
                         d[i, j] = means[j]

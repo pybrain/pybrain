@@ -6,7 +6,7 @@ from pybrain.rl.environments import Environment
 from math import sqrt
 import socket
 import string
-from scipy import zeros
+from numpy import zeros
 
 class SimpleraceEnvironment(Environment):
 

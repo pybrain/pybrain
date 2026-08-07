@@ -1,6 +1,6 @@
 __author__ = 'Daan Wierstra and Tom Schaul'
 
-from scipy import tanh
+from numpy import tanh
 
 from pybrain.structure.modules.neuronlayer import NeuronLayer
 from pybrain.structure.modules.module import Module

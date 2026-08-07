@@ -9,7 +9,7 @@ from __future__ import print_function
 #########################################################################
 
 from pickle import load, dump
-from scipy import array, sqrt
+from numpy import array, sqrt
 from pylab import errorbar, show
 
 

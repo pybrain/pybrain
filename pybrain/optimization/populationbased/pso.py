@@ -1,7 +1,7 @@
 __author__ = ('Julian Togelius, julian@idsia.ch',
               'Justin S Bayer, bayer.justin@googlemail.com')
 
-import scipy
+import numpy
 import logging
 from numpy import random
 
@@ -59,11 +59,11 @@ class ParticleSwarmOptimizer(ContinuousOptimizer):
             self.neighbourfunction = fullyConnected
 
         if self.boundaries is None:
-            maxs = scipy.array([10] * self.dim)
-            mins = scipy.array([-10] * self.dim)
+            maxs = numpy.array([10] * self.dim)
+            mins = numpy.array([-10] * self.dim)
         else:
-            mins = scipy.array([min_ for min_, max_ in self.boundaries])
-            maxs = scipy.array([max_ for min_, max_ in self.boundaries])
+            mins = numpy.array([min_ for min_, max_ in self.boundaries])
+            maxs = numpy.array([max_ for min_, max_ in self.boundaries])
 
         self.particles = []
         for _ in range(self.size):
@@ -108,15 +108,15 @@ class Particle(object):
     def __init__(self, start, minimize):
         """Initialize a Particle at the given start vector."""
         self.minimize = minimize
-        self.dim = scipy.size(start)
+        self.dim = numpy.size(start)
         self.position = start
-        self.velocity = scipy.zeros(scipy.size(start))
-        self.bestPosition = scipy.zeros(scipy.size(start))
+        self.velocity = numpy.zeros(numpy.size(start))
+        self.bestPosition = numpy.zeros(numpy.size(start))
         self._fitness = None
         if self.minimize:
-            self.bestFitness = scipy.inf
+            self.bestFitness = numpy.inf
         else:
-            self.bestFitness = -scipy.inf
+            self.bestFitness = -numpy.inf
 
     def _setFitness(self, value):
         self._fitness = value

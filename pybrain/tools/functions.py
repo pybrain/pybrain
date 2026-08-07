@@ -1,6 +1,7 @@
 __author__ = 'Tom Schaul, tom@idsia.ch'
 
-from scipy import array, exp, tanh, clip, log, dot, sqrt, power, pi, tan, diag, rand, real_if_close
+from numpy import array, exp, tanh, clip, log, dot, sqrt, power, pi, tan, diag, real_if_close
+from numpy.random import rand
 from scipy.linalg import inv, det, svd, logm, expm
 
 

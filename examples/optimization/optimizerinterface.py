@@ -14,7 +14,7 @@ Illustrating the interface of black-box optimizers on a few simple problems:
 
 __author__ = 'Tom Schaul, tom@idsia.ch'
 
-from scipy import array
+from numpy import array
 
 from pybrain.optimization import * #@UnusedWildImport
 from pybrain.structure.parametercontainer import ParameterContainer

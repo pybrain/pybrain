@@ -3,7 +3,8 @@
 __author__ = 'Tom Schaul, tom@idsia.ch'
 
 
-from scipy import zeros, rand, array, sqrt
+from numpy import zeros, array, sqrt
+from numpy.random import rand
 from numpy.random import beta
 
 

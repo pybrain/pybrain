@@ -1,6 +1,6 @@
 __author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de, Tom Schaul'
 
-from scipy import ones, zeros, dot, ravel
+from numpy import ones, zeros, dot, ravel
 from numpy import random
 from scipy.linalg import pinv
 

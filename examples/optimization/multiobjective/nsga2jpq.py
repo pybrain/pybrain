@@ -9,7 +9,7 @@ __author__ = 'Jean Pierre Queau, jeanpierre.queau@sbmoffshore.com'
 from pybrain.optimization import MultiObjectiveGA
 from pybrain.rl.environments.functions.multiobjective import Deb, Pol
 import pylab
-from scipy import zeros, array
+from numpy import zeros, array
 
 # The Deb function
 #f = Deb()

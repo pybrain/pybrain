@@ -25,7 +25,7 @@ parameters that affect the fitness. """
 if False:
     """ Simple function optimization:
     here the parameters are learned directly. """    
-    from scipy import randn
+    from numpy.random import randn
     from pybrain.rl.environments.functions import SphereFunction
     thetask = SphereFunction(3)
     theparams = randn(3)

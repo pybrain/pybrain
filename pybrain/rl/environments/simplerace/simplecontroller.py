@@ -2,7 +2,7 @@ from __future__ import print_function
 
 __author__ = 'Julian Togelius, julian@idsia.ch'
 
-from scipy import array
+from numpy import array
 
 from pybrain.rl.agents.agent import Agent
 

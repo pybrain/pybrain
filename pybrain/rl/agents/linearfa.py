@@ -4,7 +4,7 @@ __author__ = 'Tom Schaul, tom@idsia.ch'
 
 from pybrain.rl.agents.logging import LoggingAgent
 from pybrain.utilities import drawIndex
-from scipy import array
+from numpy import array
 
 
 class LinearFA_Agent(LoggingAgent):

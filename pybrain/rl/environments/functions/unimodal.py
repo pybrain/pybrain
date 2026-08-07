@@ -2,7 +2,8 @@
 
 __author__ = 'Tom Schaul, tom@idsia.ch'
 
-from scipy import ones, sqrt, dot, sign, randn, power, rand, floor, array
+from numpy import ones, sqrt, dot, sign, power, floor, array
+from numpy.random import randn, rand
 from scipy.linalg import norm, orth
 
 from pybrain.rl.environments.functions.function import FunctionEnvironment

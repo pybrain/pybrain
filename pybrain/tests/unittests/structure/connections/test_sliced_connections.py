@@ -1,5 +1,5 @@
 """
-    >>> from scipy import array
+    >>> from numpy import array
     >>> from pybrain.tests import epsilonCheck
 
 Trying to build a network with shared connections:

@@ -1,6 +1,6 @@
 __author__ = 'Tom Schaul, tom@idsia.ch'
 
-from scipy import zeros
+from numpy import zeros
 
 from pybrain.structure.networks.swiping import SwipingNetwork
 from pybrain.structure.modules import BiasUnit

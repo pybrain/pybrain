@@ -17,7 +17,7 @@ __author__ = 'Frank Sehnke, sehnke@in.tum.de'
 
 
 from pybrain.rl.environments import EpisodicTask
-from scipy import array, r_, clip
+from numpy import array, r_, clip
 from . import sensors
 
 #Task basis class

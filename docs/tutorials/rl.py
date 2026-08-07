@@ -16,7 +16,7 @@ But first of all, we need to import some general packages and the RL
 components from PyBrain:
 """
 
-from scipy import * #@UnusedWildImport
+from numpy import array
 import matplotlib.pyplot as plt
 
 from pybrain.rl.environments.mazes import Maze, MDPMazeTask

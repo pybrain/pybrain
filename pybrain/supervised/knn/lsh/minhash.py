@@ -10,7 +10,7 @@ __version__ = '$Id$'
 
 
 from collections import defaultdict
-from scipy import array
+from numpy import array
 from numpy.random import permutation
 
 

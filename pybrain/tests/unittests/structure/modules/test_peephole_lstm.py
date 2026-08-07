@@ -2,7 +2,7 @@
 
     >>> from pybrain.tools.functions import tanh
     >>> from pybrain.utilities import fListToString
-    >>> from scipy import arctanh
+    >>> from numpy import arctanh
     >>> from random import random
 
 Test the LSTMLayer behavior when using peepholes.

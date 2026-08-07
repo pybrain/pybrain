@@ -2,7 +2,7 @@ from __future__ import print_function
 
 __author__ = 'Daan Wierstra and Tom Schaul'
 
-import scipy
+import numpy
 
 import logging
 from itertools import chain
@@ -228,16 +228,16 @@ class Network(Module, ParameterContainer):
 
         # Create a single array with all parameters.
         tmp = [pc.params for pc in self._containerIterator()]
-        total_size = sum(scipy.size(i) for i in tmp)
+        total_size = sum(numpy.size(i) for i in tmp)
         ParameterContainer.__init__(self, total_size)
         if total_size > 0:
-            self.params[:] = scipy.concatenate(tmp)
+            self.params[:] = numpy.concatenate(tmp)
             self._setParameters(self.params)
 
             # Create a single array with all derivatives.
             tmp = [pc.derivs for pc in self._containerIterator()]
             self.resetDerivatives()
-            self.derivs[:] = scipy.concatenate(tmp)
+            self.derivs[:] = numpy.concatenate(tmp)
             self._setDerivatives(self.derivs)
 
         # TODO: make this a property; indim and outdim are invalid before

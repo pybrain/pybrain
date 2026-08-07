@@ -2,7 +2,7 @@ __author__ = 'Tom Schaul, tom@idsia.ch'
 
 from xml.dom.minidom import parse, getDOMImplementation
 from pybrain.utilities import fListToString
-from scipy import zeros
+from numpy import zeros
 import string
 
 class XMLHandling:

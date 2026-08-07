@@ -22,7 +22,7 @@ Tests to be added:
 __author__ = 'Tom Schaul, tom@idsia.ch'
 
 from inspect import isclass
-from scipy import sum, array, ndarray, log10
+from numpy import sum, array, ndarray, log10
 from random import random, choice
 
 import pybrain.optimization.optimizer as bbo

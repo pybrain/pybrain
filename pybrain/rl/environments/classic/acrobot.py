@@ -6,7 +6,7 @@ from the "FAReinforcement" library
 of Jose Antonio Martin H. (version 1.0).
 """
     
-from scipy import pi, array, cos, sin
+from numpy import pi, array, cos, sin
 from pybrain.rl.environments.episodic import EpisodicTask
 
 

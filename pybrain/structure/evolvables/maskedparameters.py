@@ -1,6 +1,7 @@
 __author__ = 'Tom Schaul, tom@idsia.ch'
 
-from scipy import zeros, randn
+from numpy import zeros
+from numpy.random import randn
 from random import random, sample, gauss
 
 from pybrain.structure.evolvables.topology import TopologyEvolvable

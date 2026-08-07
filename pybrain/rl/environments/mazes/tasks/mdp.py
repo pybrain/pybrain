@@ -1,7 +1,7 @@
 __author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
 
 from pybrain.rl.environments import Task
-from scipy import array
+from numpy import array
 
 class MDPMazeTask(Task):
     """ This is a MDP task for the MazeEnvironment. The state is fully observable,

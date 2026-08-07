@@ -6,7 +6,8 @@ __author__ = "Martin Felder"
 __version__ = '$Id$'
 
 from pylab import plot, hold, show
-from scipy import sin, rand, arange
+from numpy import sin, arange
+from numpy.random import rand
 from pybrain.datasets            import SequenceClassificationDataSet
 from pybrain.structure.modules   import LSTMLayer, SoftmaxLayer
 from pybrain.supervised          import RPropMinusTrainer

@@ -5,7 +5,7 @@ __version__ = '$Id$'
 
 import numpy as np
 from numpy.random import multivariate_normal, rand
-from scipy import diag
+from numpy import diag
 from pylab import show, hold, plot
 
 from pybrain.datasets import ClassificationDataSet, SequenceClassificationDataSet

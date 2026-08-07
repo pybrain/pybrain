@@ -4,7 +4,8 @@ from __future__ import print_function
 
 __author__ = 'Tom Schaul, tom@idsia.ch'
 
-from scipy import power, exp, cos, sqrt, rand, sin, floor, dot, ones, sign, randn, prod
+from numpy import power, exp, cos, sqrt, sin, floor, dot, ones, sign, prod
+from numpy.random import rand, randn
 from scipy.linalg import orth
 from math import pi
 from random import shuffle

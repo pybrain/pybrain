@@ -1,6 +1,6 @@
 __author__ = 'Tom Schaul, tom@idsia.ch'
 
-from scipy import power
+from numpy import power
 
 from pybrain.utilities import abstractMethod
 from pybrain.rl.environments.task import Task

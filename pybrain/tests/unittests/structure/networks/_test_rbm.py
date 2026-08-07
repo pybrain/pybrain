@@ -1,12 +1,12 @@
 """
 
-    >>> import scipy
+    >>> import numpy
 
     >>> from pybrain.structure.networks.rbm import Rbm
     >>> rbm = Rbm.fromDims(3, 2,
-    ...                    weights=scipy.array((0, 1, 2, 3, 4, 5)))
+    ...                    weights=numpy.array((0, 1, 2, 3, 4, 5)))
     ...
-    >>> scipy.size(rbm.params)
+    >>> numpy.size(rbm.params)
     8
     >>> rbmi = Rbm.invert()
     >>> rbmi.connections[rbmi['visible']][0].params

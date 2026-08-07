@@ -5,7 +5,7 @@ __author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
 import sys
 from .xmltools import XMLstruct
 from math import asin, cos, sin, pi, degrees, radians, pow
-from scipy import array, matrix, sqrt
+from numpy import array, matrix, sqrt
 import random
 
 class XODEfile(XMLstruct):

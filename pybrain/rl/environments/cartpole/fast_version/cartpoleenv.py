@@ -2,7 +2,8 @@
 
 __author__ = 'Tom Schaul, tom@idsia.ch'
 
-from scipy import array, sin, cos, randn
+from numpy import array, sin, cos
+from numpy.random import randn
 import logging
 
 from pybrain.rl.environments.episodic import EpisodicTask

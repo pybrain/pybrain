@@ -3,7 +3,7 @@
     >>> from pybrain.tools.functions import tanh
     >>> from pybrain.utilities import fListToString
     >>> from .test_peephole_lstm import predictOutcome
-    >>> from scipy import arctanh
+    >>> from numpy import arctanh
     >>> from random import random
 
 Test the MDLSTMLayer behavior when using peepholes.

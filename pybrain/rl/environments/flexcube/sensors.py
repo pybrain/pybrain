@@ -17,7 +17,7 @@ __author__ = 'Frank Sehnke, sehnke@in.tum.de'
 #
 #########################################################################
 
-from scipy import sqrt, zeros, array, clip, sin
+from numpy import sqrt, zeros, array, clip, sin
 
 # Class that bundles the different sensors defined by their names in sensorList
 class Sensors:

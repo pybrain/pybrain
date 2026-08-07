@@ -1,6 +1,6 @@
 """ A few tests for BorderSwipingNetworks
     >>> from pybrain import MotherConnection
-    >>> from scipy import ones, array
+    >>> from numpy import ones, array
 
 We will use a simple 3-dimensional network:
 

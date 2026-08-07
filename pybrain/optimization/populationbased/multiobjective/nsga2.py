@@ -1,7 +1,7 @@
 __author__ = 'Justin Bayer, Tom Schaul, {justin,tom}@idsia.ch'
 
 
-from scipy import array
+from numpy import array
 
 from pybrain.optimization.populationbased.ga import GA
 from pybrain.tools.nondominated import non_dominated_front, crowding_distance, non_dominated_sort

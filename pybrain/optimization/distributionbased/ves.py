@@ -2,7 +2,8 @@ from __future__ import print_function
 
 __author__ = 'Daan Wierstra and Tom Schaul'
 
-from scipy import eye, multiply, ones, dot, array, outer, rand, zeros, diag, randn, exp
+from numpy import eye, multiply, ones, dot, array, outer, zeros, diag, exp
+from numpy.random import rand, randn
 from scipy.linalg import cholesky, inv, det
 
 from pybrain.optimization.distributionbased.distributionbased import DistributionBasedOptimizer

@@ -2,7 +2,7 @@ __author__ = ('Christian Osendorfer, osendorf@in.tum.de;'
               'Justin S Bayer, bayerj@in.tum.de'
               'SUN Yi, yi@idsia.ch')
 
-from scipy import outer, zeros, ones
+from numpy import outer, zeros, ones
 from numpy import random
 from pybrain.datasets import SupervisedDataSet, UnsupervisedDataSet
 from pybrain.supervised.trainers import Trainer

@@ -6,7 +6,7 @@ Reinforcement Learning algorithms (SARSA, Q, Q(lambda)) in a classical
 fully observable MDP maze task. The goal point is the top right free
 field. """
 
-from scipy import *
+from numpy import array
 import sys, time
 import pylab
 

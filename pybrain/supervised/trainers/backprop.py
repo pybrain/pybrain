@@ -2,7 +2,7 @@ from __future__ import print_function
 
 __author__ = 'Daan Wierstra and Tom Schaul'
 
-from scipy import dot, argmax
+from numpy import dot, argmax
 from random import shuffle
 from math import isnan
 from pybrain.supervised.trainers.trainer import Trainer

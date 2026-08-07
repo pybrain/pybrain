@@ -2,7 +2,7 @@ __author__ = 'Frank Sehnke, sehnke@in.tum.de'
 
 from pybrain.rl.environments.ode import ODEEnvironment, sensors, actuators
 import imp
-from scipy import array
+from numpy import array
 
 class AcrobotEnvironment(ODEEnvironment):
     def __init__(self, renderer=True, realtime=True, ip="127.0.0.1", port="21590", buf='16384'):

@@ -1,6 +1,6 @@
 __author__ = 'Thomas Rueckstiess and Tom Schaul'
 
-from scipy import pi, dot, array, ones, exp
+from numpy import pi, dot, array, ones, exp
 from scipy.linalg import norm
 
 from pybrain.rl.environments.cartpole.nonmarkovpole import NonMarkovPoleEnvironment

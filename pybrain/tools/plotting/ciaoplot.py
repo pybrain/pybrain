@@ -1,6 +1,6 @@
 __author__ = 'Tom Schaul, tom@idsia.ch'
 
-from scipy import zeros, array, amin, amax, sqrt
+from numpy import zeros, array, amin, amax, sqrt
 
 from .colormaps import ColorMap
 

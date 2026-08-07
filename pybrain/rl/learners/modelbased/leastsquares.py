@@ -15,7 +15,7 @@ Here we provide some algorithms when the values are estimated linearly from the 
 # TODO: optimize LSTDQ by vectorization
 
 import random
-from scipy import ravel, zeros, outer, dot, tile, transpose, tensordot
+from numpy import ravel, zeros, outer, dot, tile, transpose, tensordot
 from scipy.linalg import lstsq
 from numpy.matlib import repmat
 

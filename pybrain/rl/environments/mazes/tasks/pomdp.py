@@ -1,6 +1,6 @@
 __author__ = 'Tom Schaul, tom@idsia.ch'
 
-from scipy import ndarray
+from numpy import ndarray
 
 from pybrain.rl.environments import EpisodicTask
 from pybrain.utilities import Named, drawIndex

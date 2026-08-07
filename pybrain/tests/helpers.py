@@ -8,7 +8,8 @@ import profile
 import pstats
 import tempfile
 
-from scipy import randn, zeros
+from numpy import zeros
+from numpy.random import randn
 
 from pybrain.structure.networks.network import Network
 from pybrain.datasets import SequentialDataSet, SupervisedDataSet

@@ -1,7 +1,7 @@
 from pybrain.utilities import setAllArgs
 __author__ = 'Tom Schaul, tom@idsia.ch'
 
-from scipy import zeros, array, ndarray
+from numpy import zeros, array, ndarray
 
 from pybrain.rl.environments import Environment
 from pybrain.structure.parametercontainer import ParameterContainer

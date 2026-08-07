@@ -20,7 +20,7 @@ from pybrain.structure.modules   import SoftmaxLayer
 
 """ Furthermore, pylab is needed for the graphical output. """
 from pylab import ion, ioff, figure, draw, contourf, clf, show, hold, plot
-from scipy import diag, arange, meshgrid, where
+from numpy import diag, arange, meshgrid, where
 from numpy.random import multivariate_normal
 
 """ To have a nice dataset for visualization, we produce a set of

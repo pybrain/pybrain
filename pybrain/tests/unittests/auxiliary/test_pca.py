@@ -1,6 +1,6 @@
 """
 
-    >>> from scipy import array, matrix
+    >>> from numpy import array, matrix
 
     >>> from pybrain.auxiliary.pca import makeCentered
 

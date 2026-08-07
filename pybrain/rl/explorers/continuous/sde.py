@@ -1,6 +1,6 @@
 __author__ = "Thomas Rueckstiess, ruecksti@in.tum.de"
 
-from scipy import dot
+from numpy import dot
 from numpy import random
 from pybrain.structure.modules.module import Module
 from pybrain.rl.explorers.explorer import Explorer

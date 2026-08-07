@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 """
-    >>> from scipy import array
+    >>> from numpy import array
     >>> from pybrain import datasets
     >>> from copy import deepcopy
     >>> d = datasets.dataset.DataSet()

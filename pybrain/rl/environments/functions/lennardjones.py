@@ -2,8 +2,9 @@ __author__ = 'Tom Schaul, tom@idsia.ch, and Daan Wierstra'
 
 
 from pybrain.rl.environments.functions.multimodal import MultiModalFunction
-from scipy import sqrt, tile, swapaxes, ravel, eye, randn
-import scipy 
+from numpy import sqrt, tile, swapaxes, ravel, eye
+from numpy.random import randn
+import numpy 
 
 
 class LennardJones(MultiModalFunction):
@@ -13,7 +14,7 @@ class LennardJones(MultiModalFunction):
     def f(self, x):
         N = self.xdim // 3
         coords = x.reshape((N, 3))
-        distances = sqrt(scipy.sum((tile(coords, (N, 1, 1)) - swapaxes(tile(coords, (N, 1, 1)), 0, 1)) ** 2, axis=2)) + eye(N)
+        distances = sqrt(numpy.sum((tile(coords, (N, 1, 1)) - swapaxes(tile(coords, (N, 1, 1)), 0, 1)) ** 2, axis=2)) + eye(N)
         return 2 * sum(ravel(distances ** -12 - distances ** -6))
         
     def _exampleConfig(self, numatoms, noise=0.05, edge=2.):

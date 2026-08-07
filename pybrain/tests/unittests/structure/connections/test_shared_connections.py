@@ -47,7 +47,7 @@ Try writing it to an xml file, reread it and determine if it looks the same:
 
 __author__ = 'Tom Schaul, tom@idsia.ch'
 
-import scipy
+import numpy
 
 from pybrain.structure.networks.feedforward import FeedForwardNetwork
 from pybrain import LinearLayer, SharedFullConnection, MotherConnection
@@ -70,10 +70,10 @@ def buildSharedCrossedNetwork():
     N.addOutputModule(d)
 
     m1 = MotherConnection(h)
-    m1.params[:] = scipy.array((1,))
+    m1.params[:] = numpy.array((1,))
 
     m2 = MotherConnection(h)
-    m2.params[:] = scipy.array((2,))
+    m2.params[:] = numpy.array((2,))
 
     N.addConnection(SharedFullConnection(m1, a, b, inSliceTo = 1))
     N.addConnection(SharedFullConnection(m1, a, c, inSliceFrom = 1))

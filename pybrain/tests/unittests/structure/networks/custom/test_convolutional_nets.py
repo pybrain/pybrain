@@ -2,7 +2,7 @@
 
 Let's build a convolutional network designed for board games:
     >>> from pybrain.structure.networks.custom.convboard import ConvolutionalBoardNetwork
-    >>> from scipy import array, ravel, var
+    >>> from numpy import array, ravel, var
     >>> N = ConvolutionalBoardNetwork(4, 3, 5)
     >>> print(N.paramdim)
     97

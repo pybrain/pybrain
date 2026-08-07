@@ -1,6 +1,6 @@
 __author__ = 'Tom Schaul, tom@idsia.ch'
 
-from scipy import array
+from numpy import array
 
 from .pomdp import POMDPTask
 from pybrain.rl.environments.mazes import Maze

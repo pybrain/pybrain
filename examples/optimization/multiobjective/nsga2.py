@@ -7,7 +7,7 @@ __author__ = 'Tom Schaul, tom@idsia.ch'
 from pybrain.optimization import MultiObjectiveGA
 from pybrain.rl.environments.functions.multiobjective import KurBenchmark
 import pylab
-from scipy import zeros
+from numpy import zeros
 
 # The benchmark function
 f = KurBenchmark()

@@ -6,7 +6,7 @@ __author__ = 'Justin S Bayer, bayer.justin@googlemail.com'
 __version__ = '$Id$'
 
 import operator
-import scipy
+import numpy
 from functools import reduce
 
 try:
@@ -49,7 +49,7 @@ class _Mdrnn(_FeedForwardNetwork):
         """Return the permutation of input data that is suitable for this
         network."""
         # TODO: include blockpermute here
-        return scipy.array(list(range(self.sequenceLength)))
+        return numpy.array(list(range(self.sequenceLength)))
 
     def _buildTopology(self):
         inlayer = self.inlayerclass(self.indim)
@@ -80,7 +80,7 @@ class _Mdrnn(_FeedForwardNetwork):
     def activate(self, inpt):
         inpt.shape = self.shape
         inpt_ = permuteToBlocks(inpt, self.blockshape)
-        inpt.shape = scipy.size(inpt),
+        inpt.shape = numpy.size(inpt),
         return super(_Mdrnn, self).activate(inpt_)
 
     def filterResult(self, inpt):
@@ -94,7 +94,7 @@ class _MultiDirectionalMdrnn(_Mdrnn):
         """
         # We use an identity permutation to generate the permutations from by
         # slicing correctly.
-        identity = scipy.array(list(range(self.sequenceLength)))
+        identity = numpy.array(list(range(self.sequenceLength)))
         identity.shape = tuple(s // b for s, b in zip(self.shape, self.blockshape))
         permutations = []
         # Loop over all possible directions: from each corner to each corner

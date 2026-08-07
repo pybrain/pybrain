@@ -2,7 +2,7 @@ __author__ = 'Daan Wierstra and Tom Schaul'
 
 from itertools import chain
 
-from scipy import zeros
+from numpy import zeros
 
 from pybrain.structure.networks.feedforward import FeedForwardNetwork
 from pybrain.structure.networks.recurrent import RecurrentNetwork

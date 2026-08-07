@@ -1,6 +1,6 @@
 __author__ = 'Daan Wierstra and Tom Schaul'
 
-from scipy import size, zeros, ndarray, array
+from numpy import size, zeros, ndarray, array
 from numpy.random import randn
 
 from pybrain.structure.evolvables.evolvable import Evolvable

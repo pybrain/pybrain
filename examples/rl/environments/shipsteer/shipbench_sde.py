@@ -29,7 +29,7 @@ from pybrain.tools.shortcuts import buildNetwork
 from pybrain.tools.plotting import MultilinePlotter
 
 from pylab import figure, ion
-from scipy import mean
+from numpy import mean
 import sys
 
 if len(sys.argv) > 1:

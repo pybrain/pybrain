@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 """
-    >>> from scipy import array
+    >>> from numpy import array
     >>> from math import sqrt
     >>> from pybrain.tests import epsilonCheck
 

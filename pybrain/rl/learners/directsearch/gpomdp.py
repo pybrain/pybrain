@@ -1,7 +1,7 @@
 __author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
 
 from .policygradient import PolicyGradientLearner
-from scipy import zeros, mean
+from numpy import zeros, mean
 
 ### NOT WORKING YET ###
 

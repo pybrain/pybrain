@@ -15,7 +15,7 @@ from pybrain.tools.shortcuts import buildNetwork
 from pybrain.rl.environments.cartpole import CartPoleEnvironment, CartPoleRenderer, BalanceTask
 from pybrain.rl.agents.learning import LearningAgent
 from pybrain.rl.experiments import EpisodicExperiment
-from scipy import mean
+from numpy import mean
 import sys
 
 episodes = 1

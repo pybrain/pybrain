@@ -16,15 +16,8 @@ from collections import defaultdict
 from heapq import nlargest
 from math import sqrt, log, ceil
 
-from scipy import array, dot, ones
+from numpy import array, dot, ones
 from numpy import random
-
-try:
-    # Python 2
-    from scipy import weave
-except ImportError:
-    # Python 3
-    pass
 
 
 class MultiDimHash(object):
@@ -121,39 +114,6 @@ class MultiDimHash(object):
             distance = point - ball
             if dot(distance.T, distance) <= self.radiusSquared:
                 return i
-
-    def _findLocalBall_inline(self, point):
-        """Return the index of the ball that the point lies in."""
-        balls = self.gridBalls
-        nBalls, dim = balls.shape #@UnusedVariable
-        radiusSquared = self.radiusSquared #@UnusedVariable
-
-        code = """
-            #line 121 "nearoptimal.py"
-            return_val = -1;
-            for (long i = 0; i < nBalls; i++)
-            {
-                double distance = 0.0;
-                for (long j = 0; j < dim; j++)
-                {
-                    double diff = balls(i, j) - point(j);
-                    distance += diff * diff;
-                }
-                if (distance <= radiusSquared) {
-                    return_val = i;
-                    break;
-                }
-            }
-        """
-
-        variables = 'point', 'balls', 'nBalls', 'dim', 'radiusSquared',
-        result = weave.inline(
-            code,
-            variables,
-            type_converters=weave.converters.blitz,
-            compiler='gcc')
-
-        return result if result != -1 else None
 
     _findLocalBall = _findLocalBall_noinline
 

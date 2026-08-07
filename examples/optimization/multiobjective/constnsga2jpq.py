@@ -10,7 +10,7 @@ from pybrain.optimization import ConstMultiObjectiveGA
 from pybrain.rl.environments.functions.multiobjective import ConstDeb,ConstSrn, \
      ConstOsy,ConstTnk,ConstBnh
 import pylab
-from scipy import zeros, array
+from numpy import zeros, array
 
 # The Deb function
 #f = ConstDeb()

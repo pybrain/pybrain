@@ -55,7 +55,7 @@ class SimpleConvolutionalNetwork(FeedForwardNetwork):
 
 
 if __name__ == '__main__':
-    from scipy import array, ravel
+    from numpy import array, ravel
     from .custom.convboard import ConvolutionalBoardNetwork
     from pybrain.rl.environments.twoplayergames.tasks import CaptureGameTask
 

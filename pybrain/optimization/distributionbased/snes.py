@@ -3,7 +3,8 @@ from __future__ import print_function
 __author__ = 'Tom Schaul, tom@idsia.ch'
 
 from pybrain.optimization.distributionbased.distributionbased import DistributionBasedOptimizer
-from scipy import dot, exp, log, sqrt, floor, ones, randn
+from numpy import dot, exp, log, sqrt, floor, ones
+from numpy.random import randn
 from pybrain.tools.rankingfunctions import HansenRanking
 
 
