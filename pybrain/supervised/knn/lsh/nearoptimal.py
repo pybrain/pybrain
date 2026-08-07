@@ -16,7 +16,7 @@ from collections import defaultdict
 from heapq import nlargest
 from math import sqrt, log, ceil
 
-from numpy import array, dot, ones
+from numpy import array, dot, einsum, ones
 from numpy import random
 
 
@@ -108,14 +108,22 @@ class MultiDimHash(object):
             relative_point.append(rest)
         return array(hypercube_indices, dtype=int), array(relative_point)
 
-    def _findLocalBall_noinline(self, point):
-        """Return the index of the ball that the point lies in."""
-        for i, ball in enumerate(self.gridBalls):
-            distance = point - ball
-            if dot(distance.T, distance) <= self.radiusSquared:
-                return i
+    def _findLocalBall(self, point):
+        """Return the index of the first ball that the point lies in.
 
-    _findLocalBall = _findLocalBall_noinline
+        Returns None if the point lies in no ball at all.
+
+        All grid balls are tested at once: the Python loop this replaces used
+        to have a scipy.weave counterpart for speed, which is why the caller
+        was bound to the slow variant by hand. weave has been gone since SciPy
+        1.0, and vectorising is both faster and needs no compiler.
+        """
+        difference = self.gridBalls - point
+        # einsum sums the squares row-wise without materialising the products
+        withinRadius = einsum('ij,ij->i', difference, difference) <= self.radiusSquared
+        # argmax gives the first True, or 0 when there is none at all
+        first = withinRadius.argmax()
+        return int(first) if withinRadius[first] else None
 
     def findBall(self, point):
         hypercube_index, relative_point = self._findHypercube(point)
