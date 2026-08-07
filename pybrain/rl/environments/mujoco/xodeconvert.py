@@ -186,7 +186,7 @@ class _Body(object):
         self.position = position
         self.quaternion = quaternion
         self.mass = None            # (mass, (ixx, iyy, izz)) or None
-        self.geoms = []             # list of (type, size, position, quaternion)
+        self.geoms = []             # (type, size, position, quaternion, name)
 
 
 class _Joint(object):
@@ -218,7 +218,7 @@ def _readBodies(space):
                 continue
             kind, size = _geomAttributes(shape)
             gp, gq = _readTransform(geomNode)
-            body.geoms.append((kind, size, gp, gq))
+            body.geoms.append((kind, size, gp, gq, geomNode.get('name')))
 
         bodies.append(body)
     return bodies
@@ -494,8 +494,11 @@ def _bodyElement(body, parent, joint, isRoot, worldFixed):
             'diaginertia': _fmt(inertia),
         })
 
-    for index, (kind, size, geomPos, geomQuat) in enumerate(body.geoms):
-        attributes = {'name': '%s_geom%d' % (body.name, index),
+    for index, (kind, size, geomPos, geomQuat, geomName) in enumerate(body.geoms):
+        # ODEEnvironment._parseBodies gave a geom its body's name when it had
+        # none of its own, and CCRL's contact counting matches on exactly that
+        name = geomName or (body.name if index == 0 else '%s_%d' % (body.name, index))
+        attributes = {'name': name,
                       'type': kind,
                       'size': _fmt(size),
                       'pos': _fmt(geomPos)}
