@@ -38,6 +38,10 @@
    :members: __init__
    :show-inheritance:
 
+.. autoclass:: MogrifierLSTMLayer
+   :members: __init__
+   :show-inheritance:
+
 .. autoclass:: LayerNormLSTMLayer
    :members: __init__
    :show-inheritance:
