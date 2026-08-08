@@ -1,0 +1,96 @@
+.. _gymnasium:
+
+Running on Gymnasium environments
+=================================
+
+`Gymnasium <https://gymnasium.farama.org/>`_ is the standard collection of
+reinforcement learning environments -- classic control, Box2D, MuJoCo, Atari
+and a long tail of third-party ones. This bridge lets PyBrain's learners work
+on all of them::
+
+	$ pip install -e ".[gymnasium]"
+
+.. note::
+
+   This replaces what :mod:`pybrain.tools.rlgluebridge` was for: connecting
+   PyBrain agents to environments maintained elsewhere. RL-Glue, the protocol
+   it spoke, has had no maintained implementations for over a decade, so
+   reviving that bridge would have led nowhere. Gymnasium is where the
+   ecosystem went.
+
+
+How the two models meet
+-----------------------
+
+Gymnasium's ``step`` returns five values -- observation, reward, terminated,
+truncated, info. PyBrain splits the same information in two: an
+:class:`Environment` observes and acts, a :class:`Task` judges reward and
+decides when an episode ends. So does this bridge:
+:class:`GymnasiumEnvironment` keeps what the task needs, and
+:class:`GymnasiumTask` reads it back.
+
+.. doctest::
+	:skipif: not haveGymnasium
+
+	>>> from pybrain.rl.environments.gymnasium import GymnasiumEnvironment, GymnasiumTask
+	>>> env = GymnasiumEnvironment('CartPole-v1', seed=0)
+	>>> task = GymnasiumTask(env)
+	>>> env.indim, env.outdim
+	(2, 4)
+
+``indim`` is the number of actions for a discrete space, so a controller emits
+one value per action and the largest wins -- what PyBrain's
+:class:`ActionValueNetwork` already produces. For a continuous space it is the
+width of the action vector, and values outside the space are clipped rather
+than rejected:
+
+.. doctest::
+	:skipif: not haveGymnasium
+
+	>>> pendulum = GymnasiumEnvironment('Pendulum-v1', seed=0)
+	>>> pendulum.indim, pendulum.outdim
+	(1, 3)
+	>>> pendulum.performAction([99.0])       # outside Box(-2, 2), clipped
+
+Gymnasium distinguishes an episode that *terminated* -- reached a terminal
+state -- from one that was *truncated* by a time limit. PyBrain has one notion
+of finished, so both end the episode, and the distinction stays readable on the
+environment:
+
+.. doctest::
+	:skipif: not haveGymnasium
+
+	>>> while not task.isFinished():
+	...     task.performAction([1.0, 0.0])   # always action 0
+	>>> env.terminated, env.truncated
+	(True, False)
+
+Observations are scaled to (-1, 1) by the task where the observation space says
+what the bounds are. Several spaces are unbounded in some components --
+CartPole's pole velocity, for one -- and those are passed through untouched.
+Pass ``normalise=False`` to switch the scaling off entirely.
+
+
+A worked example
+----------------
+
+``examples/rl/environments/gymnasium/cartpole_hillclimber.py`` optimises a
+small network with :class:`HillClimber`::
+
+	environment = GymnasiumEnvironment('CartPole-v1', seed=0)
+	task = GymnasiumTask(environment)
+
+	controller = buildNetwork(task.outdim, 4, task.indim, bias=True)
+	agent = OptimizationAgent(controller, HillClimber(storeAllEvaluations=True))
+	experiment = EpisodicExperiment(task, agent)
+
+	for _ in range(60):
+	    experiment.doEpisodes(1)
+
+Starting from a network of zero weights, which holds the pole for 11 steps, 60
+episodes reach 59. Any of PyBrain's other learners work the same way; a
+value-based one wants an :class:`ActionValueTable` or
+:class:`ActionValueNetwork`, see :ref:`reinforcement-learning`.
+
+Passing ``render=True`` to the environment opens Gymnasium's own window, which
+is worth doing once the controller has learnt something.

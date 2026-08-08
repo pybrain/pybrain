@@ -22,6 +22,7 @@ they depended on.
 - [What is in it](#what-is-in-it)
 - [Documentation](#documentation)
 - [Physics environments](#physics-environments)
+- [Gymnasium environments](#gymnasium-environments)
 - [The fast cart-pole](#the-fast-cart-pole)
 - [Tests](#tests)
 - [Not available](#not-available)
@@ -37,8 +38,8 @@ they depended on.
 | SciPy | 1.11 – 1.18 |
 | Verified on | Ubuntu 22.04 / 24.04 / 26.04, macOS |
 
-379 of 382 modules import from a fresh clone, 37 tests pass and all 167 examples
-in the documentation execute against the library, on every combination above.
+387 of 390 modules import from a fresh clone, 37 tests pass, and all 176
+examples in the documentation execute, on every combination above.
 The three exceptions are under [Not available](#not-available).
 
 ## Installation
@@ -55,6 +56,7 @@ only for the part of the library that uses it:
 ```bash
 pip install -e ".[plotting]"       # matplotlib-based plotting tools
 pip install -e ".[svm]"            # support vector machines via scikit-learn
+pip install -e ".[gymnasium]"      # run learners on Gymnasium environments
 pip install -e ".[environments]"   # MuJoCo physics, Pillow, PyOpenGL
 pip install -e ".[test]"           # pytest
 ```
@@ -94,6 +96,8 @@ modules for building unusual topologies.
 **Reinforcement learning** with `Q`, `QLambda`, `SARSA`, `NFQ`, `ENAC`,
 `RWR` and `Reinforce`, over table- or network-based action values, with
 environments, tasks, agents, explorers and experiments as separate pieces.
+A bridge to [Gymnasium](https://gymnasium.farama.org/) opens the standard
+environment collections — see [Gymnasium environments](#gymnasium-environments).
 
 **Black-box optimisation** — 25 optimisers sharing one interface, from
 `HillClimber` and `RandomSearch` through evolutionary methods (`GA`, `ES`,
@@ -127,7 +131,7 @@ each other; both are rebuilt whenever the source changes. Building them:
 ```bash
 cd docs/sphinx
 python -m sphinx -b html    . ../html      # HTML
-python -m sphinx -b doctest . _doctest     # run all 167 examples
+python -m sphinx -b doctest . _doctest     # run all 176 examples
 python -m sphinx -b latexpdf . _pdf        # PDF, needs a LaTeX toolchain
 ```
 
@@ -159,6 +163,29 @@ useful where MuJoCo has no wheel, such as Intel macOS.
 > and any policy trained against it needs retraining. What is verified is
 > stability, reproducibility, joint limits and learnability — not numeric
 > equality.
+
+## Gymnasium environments
+
+PyBrain's learners run on [Gymnasium](https://gymnasium.farama.org/) — classic
+control, Box2D, MuJoCo, Atari and the third-party environments beyond them:
+
+```python
+from pybrain.rl.environments.gymnasium import GymnasiumEnvironment, GymnasiumTask
+
+env = GymnasiumEnvironment('CartPole-v1', seed=0)
+task = GymnasiumTask(env)          # indim 2, outdim 4
+```
+
+Gymnasium's five-value `step` is reconciled with PyBrain's split between an
+environment that observes and acts and a task that judges reward and episode
+end. Discrete action spaces take one value per action, the largest winning;
+continuous ones are clipped to their bounds. Observations are scaled where the
+space states its bounds.
+
+This replaces `tools.rlgluebridge`, which spoke a protocol with no maintained
+implementations for over a decade.
+`examples/rl/environments/gymnasium/cartpole_hillclimber.py` takes a network of
+zero weights from 11 steps to 59 over 60 episodes.
 
 ## The fast cart-pole
 

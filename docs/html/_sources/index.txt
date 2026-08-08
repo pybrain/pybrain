@@ -98,6 +98,7 @@ Advanced
 
    advanced/fast-pybrain
    advanced/ode
+   advanced/gymnasium
    advanced/status
    advanced/faq
 

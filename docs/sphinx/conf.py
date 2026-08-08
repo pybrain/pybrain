@@ -70,6 +70,11 @@ try:
     haveSklearn = True
 except ImportError:
     haveSklearn = False
+try:
+    import gymnasium
+    haveGymnasium = True
+except ImportError:
+    haveGymnasium = False
 ''' % os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 
 

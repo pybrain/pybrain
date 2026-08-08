@@ -58,7 +58,8 @@ Modules that are no longer available
 These raise an explanatory ``ImportError`` rather than failing obscurely:
 
 	* :mod:`pybrain.tools.rlgluebridge` needs the RL-Glue codec, last
-	  distributed in 2012.
+	  distributed in 2012. What it was for -- running PyBrain learners on
+	  environments maintained elsewhere -- is now :ref:`gymnasium`.
 	* :mod:`pybrain.rl.environments.ode` is superseded by
 	  :mod:`pybrain.rl.environments.mujoco`, see :ref:`ode`.
 	* ``pybrain.rl.environments.cartpole.fast_version`` has to be compiled
