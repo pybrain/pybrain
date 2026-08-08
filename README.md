@@ -4,7 +4,7 @@
 [![License](https://img.shields.io/badge/license-BSD--3--Clause-green)](LICENSE)
 
 A modular machine learning library for neural networks, reinforcement learning,
-unsupervised learning and black-box optimisation — 401 modules, about 36 000
+unsupervised learning and black-box optimisation — 404 modules, about 36 000
 lines, originally developed at IDSIA and the CogBotLab of TU Munich.
 
 This is a fork of [pybrain/pybrain](https://github.com/pybrain/pybrain) brought
@@ -135,7 +135,7 @@ real bug in `LoggingAgent` was found during this modernisation.
 |---|---|---|
 | [`docs/sphinx/`](docs/sphinx) | **the source** | reStructuredText — edit here |
 | [`docs/html/`](docs/html) | generated | open `index.html` to browse |
-| [`docs/documentation.pdf`](docs/documentation.pdf) | generated | 80 pages, printable |
+| [`docs/documentation.pdf`](docs/documentation.pdf) | generated | 82 pages, printable |
 
 The HTML and the PDF are two renderings of the same text, not alternatives to
 each other; both are rebuilt whenever the source changes. Building them:
