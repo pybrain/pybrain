@@ -29,6 +29,15 @@ Tests for Serializable
     >>> q.x
     2
 
+The same over a real file. Only the file-like variant used to be covered here,
+which is how a broken open() mode in loadFromFile went unnoticed:
+
+    >>> import os, tempfile
+    >>> path = os.path.join(tempfile.mkdtemp(), 'p.pkl')
+    >>> p.saveToFile(path)
+    >>> P.loadFromFile(path).x
+    2
+
 
 
 Tests for permute

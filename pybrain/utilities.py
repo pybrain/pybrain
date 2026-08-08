@@ -184,7 +184,9 @@ class Serializable(object):
         if format is None:
             # try to derive protocol from file extension
             format = formatFromExtension(filename)
-        with open(filename, 'rbU') as fp:
+        # plain 'rb': the 'U' flag asked for universal newline translation,
+        # which never applied to binary mode anyway, and Python 3.11 removed it
+        with open(filename, 'rb') as fp:
             obj = cls.loadFromFileLike(fp, format)
             obj.filename = filename
             return obj
