@@ -56,8 +56,14 @@ iterate over the linked fields and may fail if their number has changed::
   DS.setField('myfield', myarray)
   DS.linkFields('input','target','myfield') # must provide complete list here
 
-A useful utility method for quick generation of randomly picked training and testing data is also provided:
+A useful utility method for quick generation of randomly picked training and testing data is also provided.
+Assuming a dataset of 100 samples:
 
+    >>> from pybrain.datasets import SupervisedDataSet
+    >>> from numpy.random import random
+    >>> DS = SupervisedDataSet(3, 2)
+    >>> for _ in range(100):
+    ...     DS.addSample(random(3), random(2))
     >>> len(DS)
     100
     >>> TrainDS, TestDS = DS.splitWithProportion(0.8)

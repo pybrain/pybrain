@@ -43,7 +43,7 @@ The net is already initialized with random values - we can already calculate its
 output:
 
    >>> net.activate([2, 1])
-   array([-0.98646726])
+   array([...])
 
 For this we use the ``.activate()`` method, which expects a list, tuple or an
 array as input.
@@ -85,7 +85,7 @@ the output layer:
    >>> from pybrain.structure import SoftmaxLayer
    >>> net = buildNetwork(2, 3, 2, hiddenclass=TanhLayer, outclass=SoftmaxLayer)
    >>> net.activate((2, 3))
-   array([ 0.6656323,  0.3343677])
+   array([...])
 
 We can also tell the network to use a bias:
 

@@ -40,6 +40,7 @@ Continuous optimization
 Let's start by defining a simple objective function for (:mod:`numpy` arrays of) continuous variables,
 e.g. the sum of squares:
 
+	>>> from numpy import array
 	>>> def objF(x): return sum(x**2)
 
 and an initial guess for where to start looking:
@@ -76,8 +77,8 @@ Now that the optimizer is set up, all we need to use is the :meth:`learn` method
 attempt to optimize the variables until a stopping criterion is reached. It returns
 a tuple with the best evaluable (= array of variables) found, and the corresponding fitness:
 
-	>>> l.learn()
-	(array([ -1.59778097e-05,  -1.14434779e-03]), 1.3097871509722648e-06)
+	>>> _ = l.learn()
+	...
 
 
 
@@ -115,8 +116,8 @@ which can be optimized using, for example, :class:`~pybrain.optimization.hillcli
 	>>> from pybrain.optimization import HillClimber
 	>>> x0 = SimpleEvo(1.2)
 	>>> l = HillClimber(lambda x: x.x, x0, maxEvaluations = 50)
-	>>> l.learn()
-	(<-10.00->, 10)
+	>>> _ = l.learn()
+	...
 
 
 Optimization in Reinforcement Learning
@@ -140,14 +141,14 @@ and we choose any optimization algorithm, e.g. a simple :class:`HillClimber`.
 Now, we have 2 (equivalent) ways for connecting those:
 
 	1) using the same syntax as before, where the task plays the role of the objective function directly:
-		>>> HillClimber(task, net, maxEvaluations = 100).learn()
+		>>> _ = HillClimber(task, net, maxEvaluations = 100).learn()
 
 	2) or, using the agent-based framework:
 		>>> from pybrain.rl.agents import OptimizationAgent
 		>>> from pybrain.rl.experiments import EpisodicExperiment
 		>>> agent = OptimizationAgent(net, HillClimber())
 		>>> exp = EpisodicExperiment(task, agent)
-		>>> exp.doEpisodes(100)
+		>>> _ = exp.doEpisodes(100)
 
 .. note::
 	This is very similar to the typical (non-optimization) reinforcement learning setup,
@@ -157,5 +158,5 @@ Now, we have 2 (equivalent) ways for connecting those:
 		>>> from pybrain.rl.agents import LearningAgent
 		>>> agent = LearningAgent(net, ENAC())
 		>>> exp = EpisodicExperiment(task, agent)
-		>>> exp.doEpisodes(100)
+		>>> _ = exp.doEpisodes(100)
 

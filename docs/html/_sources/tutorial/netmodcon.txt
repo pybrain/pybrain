@@ -69,11 +69,11 @@ Examining a Network
 We can actually print networks and examine their structure:
 
    >>> print(n)
-   FeedForwardNetwork-6
+   FeedForwardNetwork-...
    Modules:
-    [<LinearLayer 'LinearLayer-3'>, <SigmoidLayer 'SigmoidLayer-7'>, <LinearLayer 'LinearLayer-8'>]
+    [<LinearLayer 'LinearLayer-...'>, <SigmoidLayer 'SigmoidLayer-...'>, <LinearLayer 'LinearLayer-...'>]
    Connections:
-    [<FullConnection 'FullConnection-4': 'LinearLayer-3' -> 'SigmoidLayer-7'>, <FullConnection 'FullConnection-5': 'SigmoidLayer-7' -> 'LinearLayer-8'>]
+    [<FullConnection 'FullConnection-...': 'LinearLayer-...' -> 'SigmoidLayer-...'>, <FullConnection 'FullConnection-...': 'SigmoidLayer-...' -> 'LinearLayer-...'>]
 
 Note that the output on your machine will not necessarily be the same.
 
@@ -81,7 +81,7 @@ One way of using the network is to call its 'activate()' method with an input to
 be transformed:
 
    >>> n.activate([1, 2])
-   array([-0.11302355])
+   array([...])
 
 Again, this might look different on your machine - the weights of the
 connections have already been initialized randomly. To have a look at those
@@ -91,16 +91,15 @@ We can access the trainable parameters (weights) of a connection directly, or
 read all weights of the network at once:
 
    >>> in_to_hidden.params
-   array([ 1.37751406,  1.39320901, -0.24052686, -0.67970042, -0.5999425 , -1.27774679])
+   array([...])
    >>> hidden_to_out.params
-   array([-0.32156782,  1.09338421,  0.48784924])
+   array([...])
 
 The network encapsulating the modules actually holds the parameters too. You can
 check them out here:
 
   >>> n.params
-  array([ 1.37751406,  1.39320901, -0.24052686, -0.67970042, -0.5999425 ,
-       -1.27774679, -0.32156782,  1.09338421,  0.48784924])
+  array([...])
 
 As you can see, the last three parameters of the network equal the parameters of
 the second connection.
@@ -117,7 +116,7 @@ identify it by. If no name is given, a new name will be generated automatically.
 Subclasses can also be named by passing the `name` argument on initialization:
 
    >>> LinearLayer(2)
-   <LinearLayer 'LinearLayer-11'>
+   <LinearLayer 'LinearLayer-...'>
    >>> LinearLayer(2, name="foo")
    <LinearLayer 'foo'>
 
@@ -164,22 +163,22 @@ If we now activate the network, we will get different outputs each time:
 
    >>> n.sortModules()
    >>> n.activate((2, 2))
-   array([-0.1959887])
+   array([...])
    >>> n.activate((2, 2))
-   array([-0.19623716])
+   array([...])
    >>> n.activate((2, 2))
-   array([-0.19675801])
+   array([...])
 
 Of course, we can clear the history of the network. This can be done by calling
 the `reset` method:
 
    >>> n.reset()
    >>> n.activate((2, 2))
-   array([-0.1959887])
+   array([...])
    >>> n.activate((2, 2))
-   array([-0.19623716])
+   array([...])
    >>> n.activate((2, 2))
-   array([-0.19675801])
+   array([...])
 
 After the call to ``.reset()``, we are getting the same outputs as just after
 the objects creation.

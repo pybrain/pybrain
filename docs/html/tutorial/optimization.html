@@ -71,7 +71,8 @@ because that case is simpler.</p>
 <h2>Continuous optimization<a class="headerlink" href="#continuous-optimization" title="Link to this heading">¶</a></h2>
 <p>Let’s start by defining a simple objective function for (<code class="xref py py-mod docutils literal notranslate"><span class="pre">numpy</span></code> arrays of) continuous variables,
 e.g. the sum of squares:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">objF</span><span class="p">(</span><span class="n">x</span><span class="p">):</span> <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">array</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">objF</span><span class="p">(</span><span class="n">x</span><span class="p">):</span> <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>and an initial guess for where to start looking:</p>
@@ -109,8 +110,8 @@ it is always possible to define the following ones:</p>
 <p>Now that the optimizer is set up, all we need to use is the <code class="xref py py-meth docutils literal notranslate"><span class="pre">learn()</span></code> method, which will
 attempt to optimize the variables until a stopping criterion is reached. It returns
 a tuple with the best evaluable (= array of variables) found, and the corresponding fitness:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">l</span><span class="o">.</span><span class="n">learn</span><span class="p">()</span>
-<span class="go">(array([ -1.59778097e-05,  -1.14434779e-03]), 1.3097871509722648e-06)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">l</span><span class="o">.</span><span class="n">learn</span><span class="p">()</span>
+<span class="gp">...</span>
 </pre></div>
 </div>
 </section>
@@ -144,8 +145,8 @@ and an objective function that can evaluate such instances.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pybrain.optimization</span><span class="w"> </span><span class="kn">import</span> <span class="n">HillClimber</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">x0</span> <span class="o">=</span> <span class="n">SimpleEvo</span><span class="p">(</span><span class="mf">1.2</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">l</span> <span class="o">=</span> <span class="n">HillClimber</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">maxEvaluations</span> <span class="o">=</span> <span class="mi">50</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">l</span><span class="o">.</span><span class="n">learn</span><span class="p">()</span>
-<span class="go">(&lt;-10.00-&gt;, 10)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">l</span><span class="o">.</span><span class="n">learn</span><span class="p">()</span>
+<span class="gp">...</span>
 </pre></div>
 </div>
 </section>
@@ -168,7 +169,7 @@ for example a neural network controller,</p>
 <blockquote>
 <div><ol class="arabic">
 <li><dl>
-<dt>using the same syntax as before, where the task plays the role of the objective function directly:</dt><dd><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">HillClimber</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">net</span><span class="p">,</span> <span class="n">maxEvaluations</span> <span class="o">=</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">learn</span><span class="p">()</span>
+<dt>using the same syntax as before, where the task plays the role of the objective function directly:</dt><dd><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">HillClimber</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">net</span><span class="p">,</span> <span class="n">maxEvaluations</span> <span class="o">=</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">learn</span><span class="p">()</span>
 </pre></div>
 </div>
 </dd>
@@ -179,7 +180,7 @@ for example a neural network controller,</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pybrain.rl.experiments</span><span class="w"> </span><span class="kn">import</span> <span class="n">EpisodicExperiment</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">agent</span> <span class="o">=</span> <span class="n">OptimizationAgent</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">HillClimber</span><span class="p">())</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">exp</span> <span class="o">=</span> <span class="n">EpisodicExperiment</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">agent</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">exp</span><span class="o">.</span><span class="n">doEpisodes</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">exp</span><span class="o">.</span><span class="n">doEpisodes</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd>
@@ -195,7 +196,7 @@ the key difference being the use of a <code class="xref py py-class docutils lit
 <span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pybrain.rl.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">LearningAgent</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">agent</span> <span class="o">=</span> <span class="n">LearningAgent</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">ENAC</span><span class="p">())</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">exp</span> <span class="o">=</span> <span class="n">EpisodicExperiment</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">agent</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">exp</span><span class="o">.</span><span class="n">doEpisodes</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">exp</span><span class="o">.</span><span class="n">doEpisodes</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>

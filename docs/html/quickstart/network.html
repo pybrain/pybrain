@@ -66,7 +66,7 @@ already connected with <code class="xref py py-class docutils literal notranslat
 <p>The net is already initialized with random values - we can already calculate its
 output:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">net</span><span class="o">.</span><span class="n">activate</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
-<span class="go">array([-0.98646726])</span>
+<span class="go">array([...])</span>
 </pre></div>
 </div>
 <p>For this we use the <code class="docutils literal notranslate"><span class="pre">.activate()</span></code> method, which expects a list, tuple or an
@@ -104,7 +104,7 @@ the output layer:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pybrain.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">SoftmaxLayer</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">net</span> <span class="o">=</span> <span class="n">buildNetwork</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">hiddenclass</span><span class="o">=</span><span class="n">TanhLayer</span><span class="p">,</span> <span class="n">outclass</span><span class="o">=</span><span class="n">SoftmaxLayer</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">net</span><span class="o">.</span><span class="n">activate</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
-<span class="go">array([ 0.6656323,  0.3343677])</span>
+<span class="go">array([...])</span>
 </pre></div>
 </div>
 <p>We can also tell the network to use a bias:</p>

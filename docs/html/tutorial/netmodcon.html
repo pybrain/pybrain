@@ -94,18 +94,18 @@ can finally be used: for example, the modules are sorted topologically.</p>
 <h2>Examining a Network<a class="headerlink" href="#examining-a-network" title="Link to this heading">¶</a></h2>
 <p>We can actually print networks and examine their structure:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-<span class="go">FeedForwardNetwork-6</span>
+<span class="go">FeedForwardNetwork-...</span>
 <span class="go">Modules:</span>
-<span class="go"> [&lt;LinearLayer &#39;LinearLayer-3&#39;&gt;, &lt;SigmoidLayer &#39;SigmoidLayer-7&#39;&gt;, &lt;LinearLayer &#39;LinearLayer-8&#39;&gt;]</span>
+<span class="go"> [&lt;LinearLayer &#39;LinearLayer-...&#39;&gt;, &lt;SigmoidLayer &#39;SigmoidLayer-...&#39;&gt;, &lt;LinearLayer &#39;LinearLayer-...&#39;&gt;]</span>
 <span class="go">Connections:</span>
-<span class="go"> [&lt;FullConnection &#39;FullConnection-4&#39;: &#39;LinearLayer-3&#39; -&gt; &#39;SigmoidLayer-7&#39;&gt;, &lt;FullConnection &#39;FullConnection-5&#39;: &#39;SigmoidLayer-7&#39; -&gt; &#39;LinearLayer-8&#39;&gt;]</span>
+<span class="go"> [&lt;FullConnection &#39;FullConnection-...&#39;: &#39;LinearLayer-...&#39; -&gt; &#39;SigmoidLayer-...&#39;&gt;, &lt;FullConnection &#39;FullConnection-...&#39;: &#39;SigmoidLayer-...&#39; -&gt; &#39;LinearLayer-...&#39;&gt;]</span>
 </pre></div>
 </div>
 <p>Note that the output on your machine will not necessarily be the same.</p>
 <p>One way of using the network is to call its ‘activate()’ method with an input to
 be transformed:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">n</span><span class="o">.</span><span class="n">activate</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
-<span class="go">array([-0.11302355])</span>
+<span class="go">array([...])</span>
 </pre></div>
 </div>
 <p>Again, this might look different on your machine - the weights of the
@@ -114,16 +114,15 @@ parameters, just check the <code class="docutils literal notranslate"><span clas
 <p>We can access the trainable parameters (weights) of a connection directly, or
 read all weights of the network at once:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">in_to_hidden</span><span class="o">.</span><span class="n">params</span>
-<span class="go">array([ 1.37751406,  1.39320901, -0.24052686, -0.67970042, -0.5999425 , -1.27774679])</span>
+<span class="go">array([...])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">hidden_to_out</span><span class="o">.</span><span class="n">params</span>
-<span class="go">array([-0.32156782,  1.09338421,  0.48784924])</span>
+<span class="go">array([...])</span>
 </pre></div>
 </div>
 <p>The network encapsulating the modules actually holds the parameters too. You can
 check them out here:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">n</span><span class="o">.</span><span class="n">params</span>
-<span class="go">array([ 1.37751406,  1.39320901, -0.24052686, -0.67970042, -0.5999425 ,</span>
-<span class="go">     -1.27774679, -0.32156782,  1.09338421,  0.48784924])</span>
+<span class="go">array([...])</span>
 </pre></div>
 </div>
 <p>As you can see, the last three parameters of the network equal the parameters of
@@ -137,7 +136,7 @@ class, which means that they have an attribute <cite>.name</cite> by which you c
 identify it by. If no name is given, a new name will be generated automatically.</p>
 <p>Subclasses can also be named by passing the <cite>name</cite> argument on initialization:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">LinearLayer</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<span class="go">&lt;LinearLayer &#39;LinearLayer-11&#39;&gt;</span>
+<span class="go">&lt;LinearLayer &#39;LinearLayer-...&#39;&gt;</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">LinearLayer</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;foo&quot;</span><span class="p">)</span>
 <span class="go">&lt;LinearLayer &#39;foo&#39;&gt;</span>
 </pre></div>
@@ -176,22 +175,22 @@ add one from the hidden to the hidden layer:</p>
 <p>If we now activate the network, we will get different outputs each time:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">n</span><span class="o">.</span><span class="n">sortModules</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">n</span><span class="o">.</span><span class="n">activate</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
-<span class="go">array([-0.1959887])</span>
+<span class="go">array([...])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">n</span><span class="o">.</span><span class="n">activate</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
-<span class="go">array([-0.19623716])</span>
+<span class="go">array([...])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">n</span><span class="o">.</span><span class="n">activate</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
-<span class="go">array([-0.19675801])</span>
+<span class="go">array([...])</span>
 </pre></div>
 </div>
 <p>Of course, we can clear the history of the network. This can be done by calling
 the <cite>reset</cite> method:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">n</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">n</span><span class="o">.</span><span class="n">activate</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
-<span class="go">array([-0.1959887])</span>
+<span class="go">array([...])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">n</span><span class="o">.</span><span class="n">activate</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
-<span class="go">array([-0.19623716])</span>
+<span class="go">array([...])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">n</span><span class="o">.</span><span class="n">activate</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
-<span class="go">array([-0.19675801])</span>
+<span class="go">array([...])</span>
 </pre></div>
 </div>
 <p>After the call to <code class="docutils literal notranslate"><span class="pre">.reset()</span></code>, we are getting the same outputs as just after
