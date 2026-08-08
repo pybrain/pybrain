@@ -16,3 +16,15 @@
 .. note::
 
    See the documentation of :class:`BackpropTrainer` for inherited methods.
+
+.. autoclass:: AdamTrainer
+   :members: __init__
+
+.. autoclass:: RMSPropTrainer
+   :members: __init__
+
+.. note::
+
+   Both keep everything else BackpropTrainer does and change only how the
+   accumulated gradient becomes a parameter update. See
+   :class:`BackpropTrainer` for inherited methods.
