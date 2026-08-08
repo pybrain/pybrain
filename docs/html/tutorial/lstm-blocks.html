@@ -63,35 +63,89 @@ all of them together.</p>
 <h2>What the sharing costs and buys<a class="headerlink" href="#what-the-sharing-costs-and-buys" title="Link to this heading">¶</a></h2>
 <p>A shared gate cannot be opened for one cell and closed for another. The cells
 of a block are written together, kept together and read together; only their
-cell inputs differ. That is a restriction, and whether it hurts depends
-entirely on the task.</p>
-<p>Two tasks make the point. Both give the network three values to remember over
-eight timesteps, and both models get three cells, so the comparison is at equal
+cell inputs differ. That is a restriction, and how much it costs is a question
+for measurement rather than argument.</p>
+<p>Two tasks put it to the test. Both give the network <em>n</em> values to remember over
+eight timesteps, and both layers get <em>n</em> cells, so the comparison is at equal
 memory and unequal parameter count:</p>
-<p><strong>Jointly gated.</strong> All three values arrive at the first timestep and are asked
-for at the last. One gating decision covers all of them – exactly what a
-shared gate expresses.</p>
+<p><strong>Jointly gated.</strong> All values arrive at the first timestep and are asked for
+thereafter. One gating decision covers all of them – exactly what a shared
+gate expresses.</p>
 <p><strong>Separately gated.</strong> Value <em>i</em> arrives at timestep <em>i</em>. The cells now have to
-be written at three different moments, which a shared input gate cannot do.</p>
-<p>Measured over three runs each, 120 epochs of RPROP:</p>
-<p>The multi-cell block does the jointly gated task slightly <em>better</em> on <strong>55 % of
-the parameters</strong>. On the separately gated task it comes out about 6 % worse –
-still on 55 % of the parameters, but the restriction now costs something.</p>
-<p>That is the whole trade. Where the things a model has to remember belong
-together – read at the same time, forgotten at the same time – one gate for
-all of them is the cheaper and the more pointed representation. Where they are
-independent, single-cell blocks keep the flexibility that the sharing gives up.</p>
-<p>The script producing these numbers is in
-<code class="docutils literal notranslate"><span class="pre">examples/supervised/lstm_block_comparison.py</span></code>.</p>
+be written at different moments, which a shared input gate cannot do.</p>
+<p>Measured on <em>held-out</em> sequences over ten seeds, 120 epochs of RPROP:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Task</p></th>
+<th class="head"><p>Cells</p></th>
+<th class="head"><p>Single-cell blocks</p></th>
+<th class="head"><p>One multi-cell block</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Jointly gated</p></td>
+<td><p>3</p></td>
+<td><p>93 par., 0.0326 +/- 0.0125</p></td>
+<td><p>51 par., 0.0393 +/- 0.0132</p></td>
+</tr>
+<tr class="row-odd"><td><p>Jointly gated</p></td>
+<td><p>5</p></td>
+<td><p>245 par., 0.0423 +/- 0.0098</p></td>
+<td><p>113 par., 0.0530 +/- 0.0199</p></td>
+</tr>
+<tr class="row-even"><td><p>Separately gated</p></td>
+<td><p>3</p></td>
+<td><p>93 par., 0.0413 +/- 0.0104</p></td>
+<td><p>51 par., 0.0451 +/- 0.0113</p></td>
+</tr>
+<tr class="row-odd"><td><p>Separately gated</p></td>
+<td><p>5</p></td>
+<td><p>245 par., 0.0517 +/- 0.0069</p></td>
+<td><p>113 par., 0.0586 +/- 0.0100</p></td>
+</tr>
+</tbody>
+</table>
+<p>Two things to read out of that table, and they are of different kinds.</p>
+<p><strong>The parameter saving is exact.</strong> 55 % of the parameters at three cells, 46 %
+at five, and the advantage grows with the cell count, because gating is paid
+for once per block rather than once per cell. This holds by construction, for
+any task, and needs no experiment.</p>
+<p><strong>The error differences are not measurable.</strong> Every one of them is smaller than
+the spread across seeds printed beside it. At this scale, on these tasks, which
+layer you choose does not measurably change what the network achieves –
+including on the separately gated task, which was built specifically to be hard
+for a shared gate. The restriction we expected to cost something did not cost a
+detectable amount.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>An earlier version of this page reported final <em>training</em> error over three
+runs and concluded that the multi-cell block was slightly ahead on the
+jointly gated task. That was measuring how well each network fitted data it
+had already seen, which is a different question. On held-out sequences the
+ordering reverses and the difference vanishes into the seed noise. The table
+above replaces those figures.</p>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">examples/supervised/lstm_block_comparison.py</span></code> runs a shortened version of
+this comparison – three seeds and 80 epochs, a few minutes rather than an hour.
+It prints the spread alongside every mean and says outright when a gap is
+smaller than it, so its last digits will differ from the table while its
+conclusion does not.</p>
 </section>
 <section id="choosing-between-them">
 <h2>Choosing between them<a class="headerlink" href="#choosing-between-them" title="Link to this heading">¶</a></h2>
-<p>Use <code class="xref py py-class docutils literal notranslate"><span class="pre">LSTMLayer</span></code> when in doubt: independent gating is the safer default,
-and it is what modern practice assumes. Reach for
-<code class="xref py py-class docutils literal notranslate"><span class="pre">MultiCellLSTMLayer</span></code> when the quantities being remembered form a group
-that is naturally gated as one – the components of a position, the fields of
-one observation, several views of the same event – or when the parameter
-count matters and the grouping is defensible.</p>
+<p>Since the measurement above does not separate the two on error, the parameter
+count is what is left to decide on, and it favours the multi-cell block.</p>
+<p>Use <code class="xref py py-class docutils literal notranslate"><span class="pre">LSTMLayer</span></code> when in doubt. Independent gating is the safer default,
+it is what modern practice assumes, and it commits to nothing about which cells
+belong together. Reach for <code class="xref py py-class docutils literal notranslate"><span class="pre">MultiCellLSTMLayer</span></code> when the quantities
+being remembered form a group that is naturally gated as one – the components
+of a position, the fields of one observation, several views of the same event
+– or simply when the parameter count matters and the grouping is defensible.</p>
+<p>Two cautions on how far the table above carries. The networks in it have
+between 51 and 245 parameters and the sequences are eight steps long; nothing
+there speaks to larger models, where a wrong grouping has more room to hurt.
+And both tasks are constructed, differing in one property by design. Where a
+real task falls between them is not something these two can tell you.</p>
 <p>Both take <code class="docutils literal notranslate"><span class="pre">peepholes=True</span></code>, which lets the gates see the cell states they
 control. In the multi-cell block each gate sees every state in its block and
 sums what it sees, so one peephole weight is learnt per cell per gate.</p>
