@@ -18,6 +18,10 @@
    :show-inheritance:
 
 
+.. autoclass:: GRULayer
+   :members: __init__
+   :show-inheritance:
+
 .. autoclass:: LSTMLayer
    :members: __init__
    :show-inheritance:

@@ -1,4 +1,5 @@
 from pybrain.structure.modules.biasunit import BiasUnit
+from pybrain.structure.modules.gru import GRULayer
 from pybrain.structure.modules.gate import GateLayer, DoubleGateLayer, MultiplicationLayer, SwitchLayer
 from pybrain.structure.modules.gaussianlayer import GaussianLayer
 from pybrain.structure.modules.linearlayer import LinearLayer
