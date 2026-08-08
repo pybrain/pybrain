@@ -95,7 +95,7 @@ entirely independently of the others, at the cost of a full set of gate
 weights per cell – 4n inputs for n cells.</p>
 <p>For blocks whose cells share one set of gates, as in the original memory
 block, see
-<code class="xref py py-class docutils literal notranslate"><span class="pre">MultiCellLSTMLayer</span></code>.</p>
+<a class="reference internal" href="#pybrain.structure.modules.MultiCellLSTMLayer" title="pybrain.structure.modules.lstm_multi_cell.MultiCellLSTMLayer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MultiCellLSTMLayer</span></code></a>.</p>
 <p>The input consists of 4 parts, in the following order:
 - input gate
 - forget gate
@@ -110,6 +110,32 @@ block, see
 </dd>
 <dt class="field-even">Key peepholes<span class="colon">:</span></dt>
 <dd class="field-even"><p>enable peephole connections (from state to gates)?</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.structure.modules.MultiCellLSTMLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.structure.modules.</span></span><span class="sig-name descname"><span class="pre">MultiCellLSTMLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cells</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peepholes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.MultiCellLSTMLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">NeuronLayer</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterContainer</span></code></p>
+<p>Long short-term memory blocks of several cells behind shared gates.</p>
+<p>The input is ordered by role rather than by block, matching LSTMLayer:
+first the <cite>blocks</cite> input-gate inputs, then the forget-gate inputs, then the
+<code class="docutils literal notranslate"><span class="pre">blocks</span> <span class="pre">*</span> <span class="pre">cells</span></code> cell inputs, then the output-gate inputs.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.structure.modules.MultiCellLSTMLayer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cells</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blocks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peepholes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.MultiCellLSTMLayer.__init__" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cells</strong> – number of cells sharing one set of gates</p>
+</dd>
+<dt class="field-even">Key blocks<span class="colon">:</span></dt>
+<dd class="field-even"><p>number of such blocks in this layer</p>
+</dd>
+<dt class="field-odd">Key peepholes<span class="colon">:</span></dt>
+<dd class="field-odd"><p>give the gates a weighted view of the cell states</p>
 </dd>
 </dl>
 </dd></dl>

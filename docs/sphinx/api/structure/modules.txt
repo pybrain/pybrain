@@ -22,6 +22,10 @@
    :members: __init__
    :show-inheritance:
 
+.. autoclass:: MultiCellLSTMLayer
+   :members: __init__
+   :show-inheritance:
+
 .. autoclass:: MDLSTMLayer
    :members: __init__
    :show-inheritance:

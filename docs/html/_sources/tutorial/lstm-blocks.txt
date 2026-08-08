@@ -7,7 +7,7 @@ PyBrain offers two long short-term memory layers, and the difference between
 them is what a *block* is.
 
 :class:`~pybrain.structure.modules.lstm.LSTMLayer` builds blocks of one cell
-each. :class:`~pybrain.structure.modules.multicelllstm.MultiCellLSTMLayer`
+each. :class:`~pybrain.structure.modules.lstm_multi_cell.MultiCellLSTMLayer`
 builds blocks of several cells that share their gates -- the memory block of
 the original formulation. Both hold the same number of cells; they differ in
 how those cells are gated.

@@ -19,7 +19,7 @@ class LSTMLayer(NeuronLayer, ParameterContainer):
 
     For blocks whose cells share one set of gates, as in the original memory
     block, see
-    :class:`~pybrain.structure.modules.multicelllstm.MultiCellLSTMLayer`.
+    :class:`~pybrain.structure.modules.lstm_multi_cell.MultiCellLSTMLayer`.
 
     The input consists of 4 parts, in the following order:
     - input gate
