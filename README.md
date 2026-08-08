@@ -36,11 +36,23 @@ they depended on.
 | Python | 3.10 – 3.14 |
 | numpy | 1.26 – 2.5 |
 | SciPy | 1.11 – 1.18 |
-| Verified on | Ubuntu 22.04 / 24.04 / 26.04, macOS |
+| Tested on | Linux x86_64, macOS x86_64 |
+| Not tested | Windows, arm64 (Apple Silicon) |
 
 387 of 390 modules import from a fresh clone, 37 tests pass, and all 176
-examples in the documentation execute, on every combination above.
-The three exceptions are under [Not available](#not-available).
+examples in the documentation execute, across Python 3.10, 3.13 and 3.14 with
+numpy 1.26–2.5 and SciPy 1.11–1.18. The three exceptions are under
+[Not available](#not-available).
+
+**Windows and arm64 are untested** — not known to fail, simply never run. The
+sources carry nothing platform-specific beyond `signal.SIGKILL` in
+`tools.rlgluebridge`, which is unavailable anyway, and every path goes through
+`os.path.join`. Two things to expect on Windows: the C++ cart-pole needs the
+Visual C++ build tools, and its build script no longer carries the mingw32
+workaround it used to. On Apple Silicon the situation is better than on Intel
+Macs, where MuJoCo ships no wheel at all — the physics environments were
+verified in a Linux container for that reason. Reports from either platform
+are welcome.
 
 ## Installation
 

@@ -19,8 +19,16 @@ numpy          1.26 -- 2.5
 SciPy          1.11 -- 1.18
 =============  =============
 
-Verified on Ubuntu 22.04, 24.04 and 26.04 and on macOS. 374 of 379 modules
-import; the exceptions are listed under :ref:`unavailable`.
+Tested on Linux x86_64 and macOS x86_64, across Python 3.10, 3.13 and 3.14.
+387 of 390 modules import from a fresh clone; the exceptions are listed under
+:ref:`unavailable`.
+
+Windows and arm64 are untested -- not known to fail, simply never run. Nothing
+in the sources is platform-specific beyond ``signal.SIGKILL`` in
+:mod:`pybrain.tools.rlgluebridge`, which is unavailable in any case, and paths
+go through ``os.path.join`` throughout. On Windows expect to need the Visual
+C++ build tools for the cart-pole extension. On Apple Silicon MuJoCo ships a
+wheel, which it does not for Intel Macs.
 
 
 What had to change
