@@ -153,7 +153,7 @@ update.
 Creating your own scene
 -----------------------
 
-Scenes are XODE files. ``pybrain/rl/environments/ode/tools/xodetools.py``
+Scenes are XODE files. ``pybrain/rl/environments/mujoco/tools/xodetools.py``
 generates them programmatically; look at ``class XODEJohnnie(XODEfile)`` for a
 worked example. A body is inserted like this::
 

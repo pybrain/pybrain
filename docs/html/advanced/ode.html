@@ -171,7 +171,7 @@ update.</p>
 </section>
 <section id="creating-your-own-scene">
 <span id="createinstance"></span><h2>Creating your own scene<a class="headerlink" href="#creating-your-own-scene" title="Link to this heading">¶</a></h2>
-<p>Scenes are XODE files. <code class="docutils literal notranslate"><span class="pre">pybrain/rl/environments/ode/tools/xodetools.py</span></code>
+<p>Scenes are XODE files. <code class="docutils literal notranslate"><span class="pre">pybrain/rl/environments/mujoco/tools/xodetools.py</span></code>
 generates them programmatically; look at <code class="docutils literal notranslate"><span class="pre">class</span> <span class="pre">XODEJohnnie(XODEfile)</span></code> for a
 worked example. A body is inserted like this:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">insertBody</span><span class="p">(</span><span class="s1">&#39;arm_left&#39;</span><span class="p">,</span> <span class="s1">&#39;cappedCylinder&#39;</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">7.5</span><span class="p">],</span> <span class="mi">5</span><span class="p">,</span> <span class="n">pos</span><span class="o">=</span><span class="p">[</span><span class="mf">2.06</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.89</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>

@@ -281,7 +281,10 @@ class XODEfile(XMLstruct):
         """writes the created structure (plus header and footer) to file with
         the given basename (.xode is appended)"""
         if filename is None: filename = self._xodename
-        f = open(filename + '.xode', 'wb')  # <-- wb here ensures Linux compatibility
+        # newline='\n' rather than the binary mode this used: under Python 2
+        # 'wb' kept the line endings unix-style while still taking strings,
+        # which Python 3 refuses
+        f = open(filename + '.xode', 'w', newline='\n')
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
         f.write('<xode version="1.0r23" name="' + self._xodename + '"\n')
         f.write('xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://tanksoftware.com/xode/1.0r23/xode.xsd">\n\n')
