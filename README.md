@@ -39,7 +39,7 @@ they depended on.
 | Tested on | Linux x86_64, macOS x86_64 |
 | Not tested | Windows, arm64 (Apple Silicon) |
 
-387 of 390 modules import from a fresh clone, 37 tests pass, and all 176
+389 of 392 modules import from a fresh clone, 38 tests pass, and all 182
 examples in the documentation execute, across Python 3.10, 3.13 and 3.14 with
 numpy 1.26–2.5 and SciPy 1.11–1.18. The three exceptions are under
 [Not available](#not-available).
@@ -101,6 +101,12 @@ graph — feed-forward or recurrent. Layer types include `LinearLayer`,
 `LSTMLayer` and `MDLSTMLayer`, alongside gate, switch and multiplication
 modules for building unusual topologies.
 
+Two flavours of long short-term memory are available: `LSTMLayer` for blocks
+of a single cell each, and `MultiCellLSTMLayer` for blocks whose cells share
+one set of gates — cheaper, and a better fit where the remembered quantities
+are gated together. The tutorial `tutorial/lstm-blocks` compares them with
+numbers.
+
 **Supervised learning** with `BackpropTrainer` and `RPropMinusTrainer`, over
 `SupervisedDataSet`, `ClassificationDataSet`, `SequentialDataSet`,
 `SequenceClassificationDataSet` and `ImportanceDataSet`.
@@ -135,7 +141,7 @@ real bug in `LoggingAgent` was found during this modernisation.
 |---|---|---|
 | [`docs/sphinx/`](docs/sphinx) | **the source** | reStructuredText — edit here |
 | [`docs/html/`](docs/html) | generated | open `index.html` to browse |
-| [`docs/documentation.pdf`](docs/documentation.pdf) | generated | 82 pages, printable |
+| [`docs/documentation.pdf`](docs/documentation.pdf) | generated | 84 pages, printable |
 
 The HTML and the PDF are two renderings of the same text, not alternatives to
 each other; both are rebuilt whenever the source changes. Building them:
@@ -143,7 +149,7 @@ each other; both are rebuilt whenever the source changes. Building them:
 ```bash
 cd docs/sphinx
 python -m sphinx -b html    . ../html      # HTML
-python -m sphinx -b doctest . _doctest     # run all 176 examples
+python -m sphinx -b doctest . _doctest     # run all 182 examples
 python -m sphinx -b latexpdf . _pdf        # PDF, needs a LaTeX toolchain
 ```
 

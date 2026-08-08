@@ -87,7 +87,15 @@ certain value.</p>
 <dt class="sig sig-object py" id="pybrain.structure.modules.LSTMLayer">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.structure.modules.</span></span><span class="sig-name descname"><span class="pre">LSTMLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peepholes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.LSTMLayer" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">NeuronLayer</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterContainer</span></code></p>
-<p>Long short-term memory cell layer.</p>
+<p>A layer of single-cell long short-term memory blocks.</p>
+<p><code class="docutils literal notranslate"><span class="pre">LSTMLayer(n)</span></code> is n blocks of <em>one</em> cell each, not one block of n cells:
+every cell carries its own input, forget and output gate, and the whole
+layer works elementwise. Each cell can therefore be written, kept and read
+entirely independently of the others, at the cost of a full set of gate
+weights per cell – 4n inputs for n cells.</p>
+<p>For blocks whose cells share one set of gates, as in the original memory
+block, see
+<code class="xref py py-class docutils literal notranslate"><span class="pre">MultiCellLSTMLayer</span></code>.</p>
 <p>The input consists of 4 parts, in the following order:
 - input gate
 - forget gate
@@ -228,6 +236,7 @@ multi-dim networks, and so its connections have always to be sliced!</p>
 <li class="toctree-l1"><a class="reference internal" href="../../tutorial/fnn.html">Classification with Feed-Forward Neural Networks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../tutorial/datasets.html">Using Datasets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../tutorial/optimization.html">Black-box Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/lstm-blocks.html">Memory blocks: one cell or several?</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../tutorial/reinforcement-learning.html">Reinforcement Learning</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../tutorial/extending-structure.html">Extending PyBrain’s structure</a></li>
 </ul>

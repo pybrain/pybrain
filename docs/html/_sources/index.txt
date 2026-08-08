@@ -86,6 +86,7 @@ Tutorials
    tutorial/fnn
    tutorial/datasets
    tutorial/optimization
+   tutorial/lstm-blocks
    tutorial/reinforcement-learning
    tutorial/extending-structure
 
