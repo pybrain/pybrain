@@ -34,6 +34,10 @@
    :members: __init__
    :show-inheritance:
 
+.. autoclass:: ZoneoutLSTMLayer
+   :members: __init__
+   :show-inheritance:
+
 .. autoclass:: MDLSTMLayer
    :members: __init__
    :show-inheritance:

@@ -6,6 +6,7 @@ from pybrain.structure.modules.linearlayer import LinearLayer
 from pybrain.structure.modules.lstm import LSTMLayer
 from pybrain.structure.modules.lstm_coupled import CoupledLSTMLayer
 from pybrain.structure.modules.lstm_multi_cell import MultiCellLSTMLayer
+from pybrain.structure.modules.lstm_zoneout import ZoneoutLSTMLayer
 from pybrain.structure.modules.mdlstm import MDLSTMLayer
 from pybrain.structure.modules.mdrnnlayer import MdrnnLayer
 from pybrain.structure.modules.sigmoidlayer import SigmoidLayer
