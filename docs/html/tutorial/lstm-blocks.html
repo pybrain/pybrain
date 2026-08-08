@@ -255,9 +255,17 @@ sums what it sees, so one peephole weight is learnt per cell per gate.</p>
 Hochreiter and Schmidhuber describe blocks of <em>S</em> cells sharing gates in the
 1997 paper that introduced LSTM, and <em>S</em> = 1 is the special case. Most later
 work, and every current framework, uses <em>S</em> = 1 – which is what PyBrain
-implemented and what <code class="xref py py-class docutils literal notranslate"><span class="pre">LSTMLayer</span></code> still is. What
-<code class="xref py py-class docutils literal notranslate"><span class="pre">MultiCellLSTMLayer</span></code> adds to this library is the general case that was
-missing from it, not a new idea about recurrent networks.</p>
+implemented and what <code class="xref py py-class docutils literal notranslate"><span class="pre">LSTMLayer</span></code> still is.</p>
+<p>The result above is not new either. Table 1 of that same 1997 paper compares
+four blocks of one cell (264 weights) against three blocks of two cells
+(276 weights) on the embedded Reber grammar, and the multi-cell arrangement
+reaches the criterion in 21 730 sequence presentations against 39 740 – about
+1.8 times faster, at nearly the same weight count. The measurements on this
+page agree with that, twenty-nine years later, on different tasks and with
+held-out error instead of training time.</p>
+<p>What <code class="xref py py-class docutils literal notranslate"><span class="pre">MultiCellLSTMLayer</span></code> adds to this library is the general case that
+was missing from it – not a new idea about recurrent networks, and not a new
+finding about them either.</p>
 </section>
 </section>
 

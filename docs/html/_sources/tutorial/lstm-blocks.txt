@@ -198,6 +198,16 @@ Multi-cell memory blocks are not a new architecture. They are the original one:
 Hochreiter and Schmidhuber describe blocks of *S* cells sharing gates in the
 1997 paper that introduced LSTM, and *S* = 1 is the special case. Most later
 work, and every current framework, uses *S* = 1 -- which is what PyBrain
-implemented and what :class:`LSTMLayer` still is. What
-:class:`MultiCellLSTMLayer` adds to this library is the general case that was
-missing from it, not a new idea about recurrent networks.
+implemented and what :class:`LSTMLayer` still is.
+
+The result above is not new either. Table 1 of that same 1997 paper compares
+four blocks of one cell (264 weights) against three blocks of two cells
+(276 weights) on the embedded Reber grammar, and the multi-cell arrangement
+reaches the criterion in 21 730 sequence presentations against 39 740 -- about
+1.8 times faster, at nearly the same weight count. The measurements on this
+page agree with that, twenty-nine years later, on different tasks and with
+held-out error instead of training time.
+
+What :class:`MultiCellLSTMLayer` adds to this library is the general case that
+was missing from it -- not a new idea about recurrent networks, and not a new
+finding about them either.
