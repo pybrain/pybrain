@@ -9,7 +9,17 @@ from pybrain.tools.functions import sigmoid, sigmoidPrime, tanhPrime
 
 
 class LSTMLayer(NeuronLayer, ParameterContainer):
-    """Long short-term memory cell layer.
+    """A layer of single-cell long short-term memory blocks.
+
+    ``LSTMLayer(n)`` is n blocks of *one* cell each, not one block of n cells:
+    every cell carries its own input, forget and output gate, and the whole
+    layer works elementwise. Each cell can therefore be written, kept and read
+    entirely independently of the others, at the cost of a full set of gate
+    weights per cell -- 4n inputs for n cells.
+
+    For blocks whose cells share one set of gates, as in the original memory
+    block, see
+    :class:`~pybrain.structure.modules.multicelllstm.MultiCellLSTMLayer`.
 
     The input consists of 4 parts, in the following order:
     - input gate
