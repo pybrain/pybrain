@@ -1,14 +1,32 @@
 # PyBrain — the Python Machine Learning Library
 
-A fork of [pybrain/pybrain](https://github.com/pybrain/pybrain) brought back to
-life on a current Python and scientific stack.
+[![Python](https://img.shields.io/badge/python-3.10%20–%203.14-blue)](https://www.python.org/)
+[![License](https://img.shields.io/badge/license-BSD--3--Clause-green)](LICENSE)
 
-The upstream sources stopped installing some years ago. SciPy 1.12 removed the
-numpy aliases from its namespace ([scipy#19067](https://github.com/scipy/scipy/pull/19067)),
-which broke `from scipy import array` on 165 lines across 144 files — the
-library could not even be imported. numpy 2 removed more, Python 3.12 dropped
-`imp` and `distutils`, and several physics dependencies stopped existing
-altogether.
+A modular machine learning library for neural networks, reinforcement learning,
+unsupervised learning and black-box optimisation — 401 modules, about 36 000
+lines, originally developed at IDSIA and the CogBotLab of TU Munich.
+
+This is a fork of [pybrain/pybrain](https://github.com/pybrain/pybrain) brought
+back to life on a current Python and scientific stack. The upstream sources
+stopped installing some years ago: SciPy 1.12 removed the numpy aliases from
+its namespace ([scipy#19067](https://github.com/scipy/scipy/pull/19067)), which
+broke `from scipy import array` on 165 lines across 144 files — the library
+could not be imported at all. numpy 2 removed several more names, Python 3.12
+dropped `imp` and `distutils`, and the physics environments lost both packages
+they depended on.
+
+- [Status](#status)
+- [Installation](#installation)
+- [Quick start](#quick-start)
+- [What is in it](#what-is-in-it)
+- [Documentation](#documentation)
+- [Physics environments](#physics-environments)
+- [The fast cart-pole](#the-fast-cart-pole)
+- [Tests](#tests)
+- [Not available](#not-available)
+- [Contributing](#contributing)
+- [License and credits](#license-and-credits)
 
 ## Status
 
@@ -19,19 +37,23 @@ altogether.
 | SciPy | 1.11 – 1.18 |
 | Verified on | Ubuntu 22.04 / 24.04 / 26.04, macOS |
 
-374 of 379 modules import; 37 tests pass on every combination above. The five
-exceptions are listed under [Not available](#not-available).
+377 of 382 modules import, 37 tests pass and all 149 examples in the
+documentation execute against the library, on every combination above. The five
+exceptions are under [Not available](#not-available).
 
 ## Installation
 
 ```bash
+git clone https://github.com/MarcusGrum/pybrain.git
+cd pybrain
 pip install -e .
 ```
 
-Optional extras:
+numpy and SciPy are installed as dependencies. Optional extras, each needed
+only for the part of the library that uses it:
 
 ```bash
-pip install -e ".[plotting]"       # matplotlib-based tools
+pip install -e ".[plotting]"       # matplotlib-based plotting tools
 pip install -e ".[environments]"   # MuJoCo physics, Pillow, PyOpenGL
 pip install -e ".[test]"           # pytest
 ```
@@ -56,17 +78,66 @@ for _ in range(600):
 print(net.activate((1, 0)))        # close to 1.0
 ```
 
+## What is in it
+
+**Networks** are built from modules connected by connections, as a directed
+graph — feed-forward or recurrent. Layer types include `LinearLayer`,
+`SigmoidLayer`, `TanhLayer`, `SoftmaxLayer`, `ReluLayer`, `GaussianLayer`,
+`LSTMLayer` and `MDLSTMLayer`, alongside gate, switch and multiplication
+modules for building unusual topologies.
+
+**Supervised learning** with `BackpropTrainer` and `RPropMinusTrainer`, over
+`SupervisedDataSet`, `ClassificationDataSet`, `SequentialDataSet`,
+`SequenceClassificationDataSet` and `ImportanceDataSet`.
+
+**Reinforcement learning** with `Q`, `QLambda`, `SARSA`, `NFQ`, `ENAC`,
+`RWR` and `Reinforce`, over table- or network-based action values, with
+environments, tasks, agents, explorers and experiments as separate pieces.
+
+**Black-box optimisation** — 25 optimisers sharing one interface, from
+`HillClimber` and `RandomSearch` through evolutionary methods (`GA`, `ES`,
+memetic search, multi-objective variants) to distribution-based ones
+(`CMAES`, `XNES`, `SNES`, `ExactNES`, `FEM`, `PGPE`) and `NelderMead`.
+They optimise any evaluable — a network's weights or an arbitrary function.
+
+**Unsupervised learning**, PCA, k-means, restricted Boltzmann machines and
+locality-sensitive hashing for approximate nearest neighbours.
+
+## Documentation
+
+The documentation lives in this repository. There is deliberately **no wiki**:
+a GitHub wiki is a separate repository that is not versioned with the code, and
+its examples cannot be executed. Everything below comes from one source, and
+every example in it is run against the library on each build — which is how a
+real bug in `LoggingAgent` was found during this modernisation.
+
+| | | |
+|---|---|---|
+| [`docs/sphinx/`](docs/sphinx) | **the source** | reStructuredText — edit here |
+| [`docs/html/`](docs/html) | generated | open `index.html` to browse |
+| [`docs/documentation.pdf`](docs/documentation.pdf) | generated | 80 pages, printable |
+
+The HTML and the PDF are two renderings of the same text, not alternatives to
+each other; both are rebuilt whenever the source changes. Building them:
+
+```bash
+cd docs/sphinx
+python -m sphinx -b html    . ../html      # HTML
+python -m sphinx -b doctest . _doctest     # run all 149 examples
+python -m sphinx -b latexpdf . _pdf        # PDF, needs a LaTeX toolchain
+```
+
+Worth reading first: the quickstart, then `advanced/status` for what changed in
+this fork and `advanced/faq` for the questions that come up most.
+
 ## Physics environments
 
-The ODE environments — the CCRL gripper arm, the Johnnie walking robot and the
-acrobot — depended on two packages that no longer exist: `py-ode` (last
-released 2012) and `xode`, the parser of its scene format, which is not
-distributed anywhere any more.
-
-They now run on [MuJoCo](https://mujoco.org/) under
+The CCRL gripper arm, the Johnnie walking robot and the acrobot used to run on
+ODE. Both packages they needed are gone: `py-ode`, last released in 2012, and
+`xode`, the parser of their scene format, which is not distributed anywhere any
+more. They now run on [MuJoCo](https://mujoco.org/) under
 `pybrain.rl.environments.mujoco`, with the same environment, sensor and
-actuator classes as before. The `.xode` scene files are still the input:
-`xodeconvert` translates them to MuJoCo's MJCF on load.
+actuator classes as before.
 
 ```python
 from pybrain.rl.environments.mujoco.instances.johnnie import JohnnieEnvironment
@@ -75,19 +146,22 @@ env = JohnnieEnvironment()         # 11 actuated joints, 22 sensor values
 env.performAction([0.2] * env.indim)
 ```
 
-Physics does not carry over numerically. MuJoCo uses different solvers, contact
-models and integrators, so trajectories differ from the ODE original and
-policies trained against it need retraining. What is verified is stability,
-reproducibility, joint limits and learnability, not numeric equality.
+The `.xode` scene files are unchanged and still the input; `xodeconvert`
+translates them to MuJoCo's MJCF on load, and works without MuJoCo installed —
+useful where MuJoCo has no wheel, such as Intel macOS.
 
-`xodeconvert` works without MuJoCo installed, which is useful where MuJoCo has
-no wheel — Intel macOS, for one.
+> **Physics does not carry over numerically.** MuJoCo uses different solvers,
+> contact models and integrators, so trajectories differ from the ODE original
+> and any policy trained against it needs retraining. What is verified is
+> stability, reproducibility, joint limits and learnability — not numeric
+> equality.
 
 ## The fast cart-pole
 
 `pybrain.rl.environments.cartpole.fast_version` wraps a C++ implementation that
-runs roughly 45 times faster than the pure-Python task. It has to be compiled
-once:
+runs roughly 45 times faster than the pure-Python task — 162 000 against 3 600
+steps per second in one measurement. That matters for reinforcement learning,
+where runs are millions of steps. It has to be compiled once:
 
 ```bash
 pip install setuptools cython
@@ -103,33 +177,33 @@ python -m pytest
 ```
 
 The suite is doctest-driven. `conftest.py` restores numpy's pre-2.0 number
-formatting for its duration, so the expected values written against numpy 1.x
-still hold.
+formatting while it runs, so values written against numpy 1.x still hold, and
+it honours the `_dependencies` convention: a test module declaring what it
+needs is skipped with a reason rather than failing.
 
 ## Not available
 
-These modules raise an explanatory `ImportError` rather than failing obscurely:
+These raise an explanatory `ImportError` rather than failing obscurely:
 
 - `structure.modules.svmunit`, `supervised.trainers.svmtrainer` — need the old
-  LIBSVM Python bindings
+  LIBSVM Python bindings, whose interface has since changed
 - `tools.rlgluebridge` — needs the RL-Glue codec, undistributed since 2012
 - `rl.environments.ode` — superseded by `rl.environments.mujoco` above
 - `rl.environments.cartpole.fast_version` — until compiled, see above
 
 The `arac` acceleration bridge is optional throughout and degrades silently.
 
-## Documentation
+> Older material refers to `pybrain.org`. That domain no longer belongs to the
+> project and serves unrelated content — do not follow such links.
 
-The upstream website is gone; the domain now serves unrelated content, so do
-not follow old `pybrain.org` links. The documentation that shipped with the
-sources is still here:
+## Contributing
 
-- `docs/documentation.pdf`
-- `docs/html/`
-- `docs/tutorials/`
-- `examples/`
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and what a change
+should bring with it.
 
-## License
+## License and credits
 
-BSD, see [LICENSE](LICENSE). Credits for the original work are in
-[acknowledgements.txt](acknowledgements.txt).
+BSD 3-Clause, see [LICENSE](LICENSE). PyBrain was developed originally as a
+joint project between PhD students at IDSIA and at the CogBotLab of TU Munich;
+[acknowledgements.txt](acknowledgements.txt) records the original credits, the
+funding behind them, and the maintenance of this fork.
