@@ -103,11 +103,15 @@ modules for building unusual topologies.
 
 Two flavours of long short-term memory are available: `LSTMLayer` for blocks
 of a single cell each, and `MultiCellLSTMLayer` for blocks whose cells share
-one set of gates, as in the original 1997 formulation. Sharing needs 55 % of
-the parameters at three cells and 46 % at five, and costs a little accuracy:
-over ten paired seeds it was the worse of the two in nine of ten comparisons,
-by margins too small for any single one to resolve. The tutorial
-`tutorial/lstm-blocks` gives the numbers and the caveats.
+one set of gates, as in the original 1997 formulation. Because gating is paid
+for once per block rather than once per cell, a block of *S* cells costs
+`3 + S` inputs instead of `4S`. At equal cell count that saves 46–55 % of the
+parameters and costs a little accuracy; at equal *parameter budget* it buys
+nearly twice the cells and comes out ahead — 45 % lower held-out error on 8 %
+fewer parameters in the sharpest case, with roughly 44 % of the parameters
+droppable before this measurement can tell the difference. The tutorial
+`tutorial/lstm-blocks` gives both comparisons, the confidence intervals and
+the caveats.
 
 **Supervised learning** with `BackpropTrainer` and `RPropMinusTrainer`, over
 `SupervisedDataSet`, `ClassificationDataSet`, `SequentialDataSet`,

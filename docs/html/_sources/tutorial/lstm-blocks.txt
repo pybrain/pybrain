@@ -88,6 +88,54 @@ So: a small penalty for sharing, present everywhere, too small for ten seeds
 per condition to pin down, against a parameter count reduced by up to 56 %.
 That is a trade, not a free choice -- but a mild one.
 
+
+Spending the saving instead
+---------------------------
+
+The comparison above holds the *cell count* equal, which is what isolates the
+effect of sharing. It is not the comparison you usually face. A parameter or
+energy budget is the thing that is fixed in practice, and the cell count is
+what you choose.
+
+Asked that way the answer changes sign. ``LSTMLayer(5)`` costs 245 parameters
+here. A shared-gate block of nine cells costs 225 -- **8 % less for nearly
+twice the memory**, because gating is paid for once per block:
+
+================  ===============  =====  =============  ========  =======
+Task              Layer            Cells  Par. (budget)  Held-out  Diff
+================  ===============  =====  =============  ========  =======
+Jointly gated     LSTMLayer(5)     5      245 (100 %)    0.0423    --
+                  MultiCell(6, 1)  6      138 (56 %)     0.0380    -0.0043
+                  MultiCell(9, 1)  9      225 (92 %)     0.0234    -0.0188
+Separately gated  LSTMLayer(5)     5      245 (100 %)    0.0517    --
+                  MultiCell(6, 1)  6      138 (56 %)     0.0523    +0.0006
+                  MultiCell(9, 1)  9      225 (92 %)     0.0491    -0.0026
+================  ===============  =====  =============  ========  =======
+
+On the jointly gated task the nine-cell block reaches **45 % lower error on
+8 % fewer parameters**, and the paired confidence interval lies entirely below
+zero (*p* = 0.0008) -- this one is not a near miss. On the separately gated
+task it is ahead too, though there the margin stays within the noise.
+
+Turning it around: how few cells suffice? Sweeping a single block from three
+to nine cells, the point from which nothing larger is measurably behind the
+reference is **six cells at 138 parameters -- 56 % of the budget**, on both
+tasks. In other words, roughly **44 % of the parameters can be dropped**
+without this experiment being able to detect a difference.
+
+Two cautions, both important:
+
+* An interval containing zero means equality was not ruled out, not that it
+  holds. At ten seeds those intervals are wide, and 44 % is where this
+  experiment stops being able to tell -- not where a difference stops being.
+* Fewer parameters means less arithmetic per timestep, which is a *proxy* for
+  energy and not a measurement of it. An elementwise layer also vectorises
+  more readily than a block-structured one, which pushes the other way.
+
+The two sections do not contradict each other. At equal cells, sharing costs a
+little. At equal cost, sharing buys cells, and the cells are worth more than
+the sharing costs.
+
 .. note::
 
    An earlier version of this page reported final *training* error over three
@@ -107,21 +155,24 @@ conclusion does not.
 Choosing between them
 ---------------------
 
-The measurement above puts a small but consistent penalty on sharing, so the
-question is what you get for it.
+It depends on which of the two comparisons above matches your situation.
 
-Use :class:`LSTMLayer` when in doubt. Independent gating is the safer default,
-it is what modern practice assumes, it commits to nothing about which cells
-belong together, and it was ahead in nine of the ten comparisons.
+**If the cell count is what you fix**, use :class:`LSTMLayer`. Independent
+gating is the safer default, it commits to nothing about which cells belong
+together, and it was ahead in nine of ten comparisons at equal capacity.
 
-Reach for :class:`MultiCellLSTMLayer` when the parameter count is worth a
-little error -- roughly half the parameters for a penalty the experiments could
-not resolve per condition -- or when the quantities being remembered genuinely
-form a group that is gated as one: the components of a position, the fields of
-one observation, several views of the same event. Note that the tasks below did
-*not* show the grouping paying off even when the grouping was true by
-construction, so treat that second reason as a hypothesis about your data
-rather than as something these measurements support.
+**If a parameter, memory or energy budget is what you fix** -- which is the
+more common case -- :class:`MultiCellLSTMLayer` is worth trying, and give it
+the extra cells the saving pays for. Sizing it to match rather than undercut
+the budget is the whole point; a shared-gate block with the *same* cell count
+as the layer it replaces gives away its only advantage.
+
+The grouping argument -- that a block suits quantities gated as one, such as
+the components of a position or the fields of one observation -- is a plausible
+reason to reach for this layer, but these tasks did not confirm it: the
+advantage showed up regardless of whether the values were gated together, and
+was in fact larger where they were. Treat it as a hypothesis about your data
+rather than as something measured here.
 
 Two cautions on how far the table above carries. The networks in it have
 between 51 and 245 parameters and the sequences are eight steps long; nothing

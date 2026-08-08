@@ -125,6 +125,84 @@ nine of them. A fair coin does that with probability 0.021.</p>
 <p>So: a small penalty for sharing, present everywhere, too small for ten seeds
 per condition to pin down, against a parameter count reduced by up to 56 %.
 That is a trade, not a free choice – but a mild one.</p>
+</section>
+<section id="spending-the-saving-instead">
+<h2>Spending the saving instead<a class="headerlink" href="#spending-the-saving-instead" title="Link to this heading">¶</a></h2>
+<p>The comparison above holds the <em>cell count</em> equal, which is what isolates the
+effect of sharing. It is not the comparison you usually face. A parameter or
+energy budget is the thing that is fixed in practice, and the cell count is
+what you choose.</p>
+<p>Asked that way the answer changes sign. <code class="docutils literal notranslate"><span class="pre">LSTMLayer(5)</span></code> costs 245 parameters
+here. A shared-gate block of nine cells costs 225 – <strong>8 % less for nearly
+twice the memory</strong>, because gating is paid for once per block:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Task</p></th>
+<th class="head"><p>Layer</p></th>
+<th class="head"><p>Cells</p></th>
+<th class="head"><p>Par. (budget)</p></th>
+<th class="head"><p>Held-out</p></th>
+<th class="head"><p>Diff</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Jointly gated</p></td>
+<td><p>LSTMLayer(5)
+MultiCell(6, 1)
+MultiCell(9, 1)</p></td>
+<td><p>5
+6
+9</p></td>
+<td><p>245 (100 %)
+138 (56 %)
+225 (92 %)</p></td>
+<td><p>0.0423
+0.0380
+0.0234</p></td>
+<td><p>–
+-0.0043
+-0.0188</p></td>
+</tr>
+<tr class="row-odd"><td><p>Separately gated</p></td>
+<td><p>LSTMLayer(5)
+MultiCell(6, 1)
+MultiCell(9, 1)</p></td>
+<td><p>5
+6
+9</p></td>
+<td><p>245 (100 %)
+138 (56 %)
+225 (92 %)</p></td>
+<td><p>0.0517
+0.0523
+0.0491</p></td>
+<td><p>–
++0.0006
+-0.0026</p></td>
+</tr>
+</tbody>
+</table>
+<p>On the jointly gated task the nine-cell block reaches <strong>45 % lower error on
+8 % fewer parameters</strong>, and the paired confidence interval lies entirely below
+zero (<em>p</em> = 0.0008) – this one is not a near miss. On the separately gated
+task it is ahead too, though there the margin stays within the noise.</p>
+<p>Turning it around: how few cells suffice? Sweeping a single block from three
+to nine cells, the point from which nothing larger is measurably behind the
+reference is <strong>six cells at 138 parameters – 56 % of the budget</strong>, on both
+tasks. In other words, roughly <strong>44 % of the parameters can be dropped</strong>
+without this experiment being able to detect a difference.</p>
+<p>Two cautions, both important:</p>
+<ul class="simple">
+<li><p>An interval containing zero means equality was not ruled out, not that it
+holds. At ten seeds those intervals are wide, and 44 % is where this
+experiment stops being able to tell – not where a difference stops being.</p></li>
+<li><p>Fewer parameters means less arithmetic per timestep, which is a <em>proxy</em> for
+energy and not a measurement of it. An elementwise layer also vectorises
+more readily than a block-structured one, which pushes the other way.</p></li>
+</ul>
+<p>The two sections do not contradict each other. At equal cells, sharing costs a
+little. At equal cost, sharing buys cells, and the cells are worth more than
+the sharing costs.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>An earlier version of this page reported final <em>training</em> error over three
@@ -142,19 +220,21 @@ conclusion does not.</p>
 </section>
 <section id="choosing-between-them">
 <h2>Choosing between them<a class="headerlink" href="#choosing-between-them" title="Link to this heading">¶</a></h2>
-<p>The measurement above puts a small but consistent penalty on sharing, so the
-question is what you get for it.</p>
-<p>Use <code class="xref py py-class docutils literal notranslate"><span class="pre">LSTMLayer</span></code> when in doubt. Independent gating is the safer default,
-it is what modern practice assumes, it commits to nothing about which cells
-belong together, and it was ahead in nine of the ten comparisons.</p>
-<p>Reach for <code class="xref py py-class docutils literal notranslate"><span class="pre">MultiCellLSTMLayer</span></code> when the parameter count is worth a
-little error – roughly half the parameters for a penalty the experiments could
-not resolve per condition – or when the quantities being remembered genuinely
-form a group that is gated as one: the components of a position, the fields of
-one observation, several views of the same event. Note that the tasks below did
-<em>not</em> show the grouping paying off even when the grouping was true by
-construction, so treat that second reason as a hypothesis about your data
-rather than as something these measurements support.</p>
+<p>It depends on which of the two comparisons above matches your situation.</p>
+<p><strong>If the cell count is what you fix</strong>, use <code class="xref py py-class docutils literal notranslate"><span class="pre">LSTMLayer</span></code>. Independent
+gating is the safer default, it commits to nothing about which cells belong
+together, and it was ahead in nine of ten comparisons at equal capacity.</p>
+<p><strong>If a parameter, memory or energy budget is what you fix</strong> – which is the
+more common case – <code class="xref py py-class docutils literal notranslate"><span class="pre">MultiCellLSTMLayer</span></code> is worth trying, and give it
+the extra cells the saving pays for. Sizing it to match rather than undercut
+the budget is the whole point; a shared-gate block with the <em>same</em> cell count
+as the layer it replaces gives away its only advantage.</p>
+<p>The grouping argument – that a block suits quantities gated as one, such as
+the components of a position or the fields of one observation – is a plausible
+reason to reach for this layer, but these tasks did not confirm it: the
+advantage showed up regardless of whether the values were gated together, and
+was in fact larger where they were. Treat it as a hypothesis about your data
+rather than as something measured here.</p>
 <p>Two cautions on how far the table above carries. The networks in it have
 between 51 and 245 parameters and the sequences are eight steps long; nothing
 there speaks to larger models, where a wrong grouping has more room to hurt.
@@ -223,6 +303,7 @@ missing from it, not a new idea about recurrent networks.</p>
 <li class="toctree-l1"><a class="reference internal" href="optimization.html">Black-box Optimization</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Memory blocks: one cell or several?</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#what-the-sharing-costs-and-buys">What the sharing costs and buys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#spending-the-saving-instead">Spending the saving instead</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#choosing-between-them">Choosing between them</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#a-note-on-where-this-comes-from">A note on where this comes from</a></li>
 </ul>
