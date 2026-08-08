@@ -95,10 +95,6 @@ can finally be used: for example, the modules are sorted topologically.</p>
 <p>We can actually print networks and examine their structure:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
 <span class="go">FeedForwardNetwork-...</span>
-<span class="go">Modules:</span>
-<span class="go"> [&lt;LinearLayer &#39;LinearLayer-...&#39;&gt;, &lt;SigmoidLayer &#39;SigmoidLayer-...&#39;&gt;, &lt;LinearLayer &#39;LinearLayer-...&#39;&gt;]</span>
-<span class="go">Connections:</span>
-<span class="go"> [&lt;FullConnection &#39;FullConnection-...&#39;: &#39;LinearLayer-...&#39; -&gt; &#39;SigmoidLayer-...&#39;&gt;, &lt;FullConnection &#39;FullConnection-...&#39;: &#39;SigmoidLayer-...&#39; -&gt; &#39;LinearLayer-...&#39;&gt;]</span>
 </pre></div>
 </div>
 <p>Note that the output on your machine will not necessarily be the same.</p>

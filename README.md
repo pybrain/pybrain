@@ -37,9 +37,9 @@ they depended on.
 | SciPy | 1.11 – 1.18 |
 | Verified on | Ubuntu 22.04 / 24.04 / 26.04, macOS |
 
-377 of 382 modules import, 37 tests pass and all 149 examples in the
-documentation execute against the library, on every combination above. The five
-exceptions are under [Not available](#not-available).
+379 of 382 modules import from a fresh clone, 37 tests pass and all 167 examples
+in the documentation execute against the library, on every combination above.
+The three exceptions are under [Not available](#not-available).
 
 ## Installation
 
@@ -54,6 +54,7 @@ only for the part of the library that uses it:
 
 ```bash
 pip install -e ".[plotting]"       # matplotlib-based plotting tools
+pip install -e ".[svm]"            # support vector machines via scikit-learn
 pip install -e ".[environments]"   # MuJoCo physics, Pillow, PyOpenGL
 pip install -e ".[test]"           # pytest
 ```
@@ -100,6 +101,9 @@ memetic search, multi-objective variants) to distribution-based ones
 (`CMAES`, `XNES`, `SNES`, `ExactNES`, `FEM`, `PGPE`) and `NelderMead`.
 They optimise any evaluable — a network's weights or an arbitrary function.
 
+**Support vector machines** through `SVMUnit` and `SVMTrainer`, backed by
+scikit-learn, with cross-validated search over the cost and kernel width.
+
 **Unsupervised learning**, PCA, k-means, restricted Boltzmann machines and
 locality-sensitive hashing for approximate nearest neighbours.
 
@@ -123,7 +127,7 @@ each other; both are rebuilt whenever the source changes. Building them:
 ```bash
 cd docs/sphinx
 python -m sphinx -b html    . ../html      # HTML
-python -m sphinx -b doctest . _doctest     # run all 149 examples
+python -m sphinx -b doctest . _doctest     # run all 167 examples
 python -m sphinx -b latexpdf . _pdf        # PDF, needs a LaTeX toolchain
 ```
 
@@ -185,8 +189,6 @@ needs is skipped with a reason rather than failing.
 
 These raise an explanatory `ImportError` rather than failing obscurely:
 
-- `structure.modules.svmunit`, `supervised.trainers.svmtrainer` — need the old
-  LIBSVM Python bindings, whose interface has since changed
 - `tools.rlgluebridge` — needs the RL-Glue codec, undistributed since 2012
 - `rl.environments.ode` — superseded by `rl.environments.mujoco` above
 - `rl.environments.cartpole.fast_version` — until compiled, see above

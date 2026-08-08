@@ -1,5 +1,5 @@
-__author__ = 'Marcus Grum'
 from __future__ import print_function
+__author__ = 'Marcus Grum'
 
 #########################################################################
 # Reinforcement Tools for printing, saving and loading for RL examples 

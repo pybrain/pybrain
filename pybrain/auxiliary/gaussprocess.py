@@ -153,14 +153,14 @@ class GaussianProcess:
         return self.pred_mean + random.multivariate_normal(zeros(len(self.testx)), self.pred_cov)
 
     def plotCurves(self, showSamples=False, force2D=True):
-        from pylab import clf, hold, plot, fill, title, gcf, pcolor, gray
+        from pylab import clf, plot, fill, title, gcf, pcolor, gray
 
         if not self.calculated:
             self._calculate()
 
         if self.indim == 1:
             clf()
-            hold(True)
+            # hold() was removed in matplotlib 3.0; overlaying is the default now
             if showSamples:
                 # plot samples (gray)
                 for _ in range(5):

@@ -36,37 +36,77 @@
             
   <section id="support-vector-machines">
 <span id="svm"></span><h1>Support Vector Machines<a class="headerlink" href="#support-vector-machines" title="Link to this heading">¶</a></h1>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>These modules are not available. They import the old LIBSVM Python
-bindings, which expose <code class="docutils literal notranslate"><span class="pre">svm_model</span></code>, <code class="docutils literal notranslate"><span class="pre">svm_parameter</span></code>, <code class="docutils literal notranslate"><span class="pre">svm_problem</span></code>
-and <code class="docutils literal notranslate"><span class="pre">cross_validation</span></code> as module-level names. Current LIBSVM releases
-moved the constants into an options string and replaced
-<code class="docutils literal notranslate"><span class="pre">cross_validation</span></code> with a flag to <code class="docutils literal notranslate"><span class="pre">svm_train</span></code>, so the wrapper no longer
-fits. Importing either module raises an explanatory <code class="docutils literal notranslate"><span class="pre">ImportError</span></code>.</p>
-<p>The original documentation already noted that combining <code class="docutils literal notranslate"><span class="pre">SVMUnit</span></code> with
-other PyBrain models was discouraged and that its main purpose was
-comparison against feed-forward network classifications. For support vector
-machines in new work, scikit-learn is the better starting point.</p>
+<p>PyBrain wraps a support vector machine as a module that behaves somewhat like
+a Network, so it can be compared against feed-forward classification on the
+same dataset. You cannot get or set model parameters, and sequential data and
+backward passes are not supported.</p>
+<p>The backend is <a class="reference external" href="https://scikit-learn.org/">scikit-learn</a>, which builds on
+LIBSVM itself:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ pip install scikit-learn
+</pre></div>
 </div>
-<p>The classes below remain in the sources for reference.</p>
-<section id="svmunit-libsvm-support-vector-machine-unit">
-<h2><code class="xref py py-mod docutils literal notranslate"><span class="pre">svmunit</span></code> – LIBSVM Support Vector Machine Unit<a class="headerlink" href="#svmunit-libsvm-support-vector-machine-unit" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">pybrain.structure.modules.svmunit.SVMUnit</span></code> represents a support vector
-machine. It functions somewhat like a Model or a Network: you cannot get or set
-model parameters, but you can load and save the entire model in LIBSVM format.
-Sequential data and backward passes are not supported. Its methods are
-<code class="docutils literal notranslate"><span class="pre">__init__</span></code>, <code class="docutils literal notranslate"><span class="pre">forwardPass</span></code>, <code class="docutils literal notranslate"><span class="pre">activateOnDataset</span></code>, <code class="docutils literal notranslate"><span class="pre">getNbClasses</span></code>,
-<code class="docutils literal notranslate"><span class="pre">reset</span></code>, <code class="docutils literal notranslate"><span class="pre">setModel</span></code>, <code class="docutils literal notranslate"><span class="pre">loadModel</span></code> and <code class="docutils literal notranslate"><span class="pre">saveModel</span></code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This used to drive the LIBSVM Python bindings directly. Those exposed
+<code class="docutils literal notranslate"><span class="pre">svm_model</span></code>, <code class="docutils literal notranslate"><span class="pre">svm_parameter</span></code> and <code class="docutils literal notranslate"><span class="pre">svm_problem</span></code> as module-level names;
+current LIBSVM moved the parameters into an option string, so the wrapper
+no longer fitted. The PyBrain-facing interface is unchanged, but two things
+differ underneath: <code class="xref py py-meth docutils literal notranslate"><span class="pre">saveModel()</span></code> writes a pickle rather than LIBSVM’s
+text format, so old <code class="docutils literal notranslate"><span class="pre">.model</span></code> files cannot be read back; and
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">forwardPass()</span></code> with <code class="docutils literal notranslate"><span class="pre">values='raw'</span></code> returns an array of decision
+values where LIBSVM returned a dictionary keyed by class pair.</p>
+</div>
+<section id="training-and-classifying">
+<h2>Training and classifying<a class="headerlink" href="#training-and-classifying" title="Link to this heading">¶</a></h2>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">numpy.random</span><span class="w"> </span><span class="kn">import</span> <span class="n">randn</span><span class="p">,</span> <span class="n">seed</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pybrain.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassificationDataSet</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pybrain.structure.modules.svmunit</span><span class="w"> </span><span class="kn">import</span> <span class="n">SVMUnit</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pybrain.supervised.trainers.svmtrainer</span><span class="w"> </span><span class="kn">import</span> <span class="n">SVMTrainer</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">data</span> <span class="o">=</span> <span class="n">ClassificationDataSet</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">nb_classes</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">90</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">label</span> <span class="o">=</span> <span class="n">i</span> <span class="o">%</span> <span class="mi">3</span>
+<span class="gp">... </span>    <span class="n">data</span><span class="o">.</span><span class="n">addSample</span><span class="p">(</span><span class="n">randn</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.4</span> <span class="o">+</span> <span class="p">[</span><span class="n">label</span><span class="p">,</span> <span class="n">label</span> <span class="o">*</span> <span class="mf">0.5</span><span class="p">],</span> <span class="p">[</span><span class="n">label</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">unit</span> <span class="o">=</span> <span class="n">SVMUnit</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">SVMTrainer</span><span class="p">(</span><span class="n">unit</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">unit</span><span class="o">.</span><span class="n">getNbClasses</span><span class="p">()</span>
+<span class="go">3</span>
+</pre></div>
+</div>
+<p><code class="xref py py-meth docutils literal notranslate"><span class="pre">activateOnDataset()</span></code> runs the whole set through:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">predictions</span> <span class="o">=</span> <span class="n">unit</span><span class="o">.</span><span class="n">activateOnDataset</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">correct</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">p</span> <span class="o">==</span> <span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">predictions</span><span class="p">,</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;target&#39;</span><span class="p">]))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">correct</span> <span class="o">&gt;</span> <span class="mi">70</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p>For a single sample, set <code class="xref py py-attr docutils literal notranslate"><span class="pre">input</span></code> and call <code class="xref py py-meth docutils literal notranslate"><span class="pre">forwardPass()</span></code>. Passing
+<code class="docutils literal notranslate"><span class="pre">values='raw'</span></code> gives the distances from the decision boundary instead of the
+class, and <code class="docutils literal notranslate"><span class="pre">values='prob'</span></code> class probabilities – the latter requires the SVM
+to have been trained with <code class="docutils literal notranslate"><span class="pre">probability=True</span></code>.</p>
 </section>
-<section id="svmtrainer-libsvm-support-vector-machine-trainer">
-<h2><code class="xref py py-mod docutils literal notranslate"><span class="pre">svmtrainer</span></code> – LIBSVM Support Vector Machine Trainer<a class="headerlink" href="#svmtrainer-libsvm-support-vector-machine-trainer" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">pybrain.supervised.trainers.svmtrainer</span></code> holds <code class="docutils literal notranslate"><span class="pre">SVMTrainer</span></code>, which trains
-such a unit, plus <code class="docutils literal notranslate"><span class="pre">GridSearch</span></code> and <code class="docutils literal notranslate"><span class="pre">GridSearchDOE</span></code> for hyperparameter
-search over cost and gamma.</p>
-<p>A grid search that does not depend on LIBSVM is available separately in
-<code class="xref py py-mod docutils literal notranslate"><span class="pre">pybrain.tools.gridsearch</span></code>, which provides <code class="docutils literal notranslate"><span class="pre">GridSearch2D</span></code> and
-<code class="docutils literal notranslate"><span class="pre">GridSearchDOE</span></code> over arbitrary two-dimensional parameter spaces.</p>
+<section id="choosing-the-meta-parameters">
+<h2>Choosing the meta-parameters<a class="headerlink" href="#choosing-the-meta-parameters" title="Link to this heading">¶</a></h2>
+<p>Set them directly, in the base-2 logarithms the older interface used:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">trainer</span> <span class="o">=</span> <span class="n">SVMTrainer</span><span class="p">(</span><span class="n">SVMUnit</span><span class="p">(),</span> <span class="n">data</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">trainer</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">log2C</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">log2g</span><span class="o">=-</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>or search them by cross-validation over cost and kernel width:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">unit</span> <span class="o">=</span> <span class="n">SVMUnit</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">SVMTrainer</span><span class="p">(</span><span class="n">unit</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">train</span><span class="p">(</span><span class="n">search</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">unit</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">C</span> <span class="o">&gt;</span> <span class="mi">0</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<p>The search writes what it tried to the file named by the trainer’s
+<code class="xref py py-attr docutils literal notranslate"><span class="pre">searchlog</span></code> attribute. <code class="docutils literal notranslate"><span class="pre">GridSearch</span></code> and <code class="docutils literal notranslate"><span class="pre">GridSearchDOE</span></code> remain as
+names for a trainer that always searches; the hand-written grid and its
+design-of-experiments variant they used to implement are now scikit-learn’s
+<code class="docutils literal notranslate"><span class="pre">GridSearchCV</span></code>, which cross-validates, parallelises and refits on the best
+parameters found.</p>
+<p>A worked example with a plotted decision surface is in
+<code class="docutils literal notranslate"><span class="pre">examples/supervised/neuralnets+svm/example_svm.py</span></code>.</p>
 </section>
 </section>
 

@@ -65,6 +65,11 @@ try:
     haveMuJoCo = True
 except ImportError:
     haveMuJoCo = False
+try:
+    import sklearn.svm
+    haveSklearn = True
+except ImportError:
+    haveSklearn = False
 ''' % os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 
 

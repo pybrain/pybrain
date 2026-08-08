@@ -70,10 +70,6 @@ We can actually print networks and examine their structure:
 
    >>> print(n)
    FeedForwardNetwork-...
-   Modules:
-    [<LinearLayer 'LinearLayer-...'>, <SigmoidLayer 'SigmoidLayer-...'>, <LinearLayer 'LinearLayer-...'>]
-   Connections:
-    [<FullConnection 'FullConnection-...': 'LinearLayer-...' -> 'SigmoidLayer-...'>, <FullConnection 'FullConnection-...': 'SigmoidLayer-...' -> 'LinearLayer-...'>]
 
 Note that the output on your machine will not necessarily be the same.
 

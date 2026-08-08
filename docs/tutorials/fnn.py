@@ -1,5 +1,5 @@
-__author__ = 'Marcus Grum'
 from __future__ import print_function
+__author__ = 'Marcus Grum'
 
 ############################################################################
 # PyBrain Tutorial "Classification with Feed-Forward Neural Networks"
@@ -20,7 +20,7 @@ from pybrain.supervised.trainers import BackpropTrainer
 from pybrain.structure.modules   import SoftmaxLayer
 
 """ Furthermore, pylab is needed for the graphical output. """
-from pylab import ion, ioff, figure, draw, contourf, clf, show, hold, plot
+from pylab import ion, ioff, figure, draw, contourf, clf, show, plot
 from numpy import diag, arange, meshgrid, where
 from numpy.random import multivariate_normal
 
@@ -113,7 +113,8 @@ for i in range(20):
     figure(1)
     ioff()  # interactive graphics off
     clf()   # clear the plot
-    hold(True) # overplot on
+    # hold() was removed in matplotlib 3.0; overlaying is the default now
+
     for c in [0, 1, 2]:
         here, _ = where(tstdata['class'] == c)
         plot(tstdata['input'][here, 0], tstdata['input'][here, 1], 'o')

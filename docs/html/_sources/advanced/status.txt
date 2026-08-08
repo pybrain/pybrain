@@ -57,10 +57,6 @@ Modules that are no longer available
 
 These raise an explanatory ``ImportError`` rather than failing obscurely:
 
-	* :mod:`pybrain.structure.modules.svmunit` and
-	  :mod:`pybrain.supervised.trainers.svmtrainer` need the old LIBSVM Python
-	  bindings. Modern LIBSVM has a different interface, and the module was
-	  always a benchmark aid rather than core functionality.
 	* :mod:`pybrain.tools.rlgluebridge` needs the RL-Glue codec, last
 	  distributed in 2012.
 	* :mod:`pybrain.rl.environments.ode` is superseded by
