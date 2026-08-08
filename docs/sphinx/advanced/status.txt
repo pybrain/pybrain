@@ -94,7 +94,9 @@ The examples in this documentation are executable too::
 Contributing
 ------------
 
-Useful conventions inherited from the original project:
+``CONTRIBUTING.md`` in the repository root covers the workflow -- forking,
+branches, pull requests, and what a change should bring with it. The
+conventions it relies on, inherited from the original project:
 
 	* Keep to the existing naming style -- ``mixedCase`` for methods and
 	  attributes, ``CapWords`` for classes.

@@ -99,6 +99,7 @@ Advanced
    advanced/fast-pybrain
    advanced/ode
    advanced/status
+   advanced/faq
 
 
 API

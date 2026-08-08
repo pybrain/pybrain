@@ -1,4 +1,4 @@
-.. training:
+.. _training:
 
 Training your Network on your Dataset
 =====================================

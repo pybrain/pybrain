@@ -1,0 +1,125 @@
+.. _faq:
+
+Frequently asked questions
+==========================
+
+Carried over from the project's wiki and brought up to date. The parameter
+values below are PyBrain's own, checked against the current sources.
+
+
+Choosing learningrate and momentum
+----------------------------------
+
+The larger the learning rate, the larger the weight changes on each epoch and
+the quicker the network learns. The size of the learning rate also decides
+whether the network reaches a stable solution at all: if it grows too large,
+the weight changes no longer approximate gradient descent -- true gradient
+descent takes infinitesimal steps -- and the weights start to oscillate.
+Ideally you use the largest learning rate that does not trigger oscillation.
+
+Momentum lets previous weight changes influence the current direction of
+movement through weight space. Once the weights start moving one way they tend
+to keep going, like a ball rolling downhill: given enough momentum it rolls
+through a depression halfway down instead of stopping in it. That helps a
+network past a local minimum, and speeds up learning along long flat stretches
+of the error surface.
+
+PyBrain's defaults are deliberately cautious:
+
+.. doctest::
+
+	>>> from pybrain.supervised.trainers import BackpropTrainer
+	>>> import inspect
+	>>> p = inspect.signature(BackpropTrainer.__init__).parameters
+	>>> p['learningrate'].default, p['momentum'].default
+	(0.01, 0.0)
+
+.. note::
+
+   The wiki this answer comes from quoted 0.25 and 0.9. Those were the
+   defaults of BrainWave, a different tool the explanation was borrowed from,
+   not PyBrain's. PyBrain starts at 0.01 with no momentum.
+
+0.01 without momentum is a reasonable starting point for a difficult task.
+For an easy one -- the XOR problem in :ref:`training`, say -- a much larger
+rate converges far quicker:
+
+.. doctest::
+
+	>>> from pybrain.datasets import SupervisedDataSet
+	>>> from pybrain.tools.shortcuts import buildNetwork
+	>>> ds = SupervisedDataSet(2, 1)
+	>>> for inputs, target in [((0, 0), (0,)), ((0, 1), (1,)),
+	...                        ((1, 0), (1,)), ((1, 1), (0,))]:
+	...     ds.addSample(inputs, target)
+	>>> net = buildNetwork(2, 6, 1, bias=True)
+	>>> trainer = BackpropTrainer(net, ds, learningrate=0.1, momentum=0.9)
+	>>> errors = [trainer.train() for _ in range(600)]
+	>>> errors[-1] < 0.01
+	True
+
+Two further knobs on the same trainer are worth knowing: ``lrdecay``
+multiplies the learning rate after every epoch, which lets you start fast and
+settle down; and ``weightdecay`` penalises large weights, which can help
+against overfitting.
+
+
+Choosing a reinforcement learner
+--------------------------------
+
+**Q** is the classical off-policy choice. **SARSA** learns on-policy and so
+behaves more cautiously -- it takes the exploration it actually performs into
+account, where Q assumes the best action will be taken next. Q always
+converges; SARSA may diverge. **NFQ** fits a neural network to the Q function
+rather than a table, so it generalises across states and reaches problems the
+tabular methods cannot; whether it is faster than Q depends on the case.
+
+All three share the same interface:
+
+.. doctest::
+
+	>>> from pybrain.rl.learners import Q, SARSA, NFQ
+	>>> import inspect
+	>>> p = inspect.signature(Q.__init__).parameters
+	>>> p['alpha'].default, p['gamma'].default
+	(0.5, 0.99)
+
+``alpha`` is the learning rate, ``gamma`` the discount factor for future
+reward. A table-based learner needs an :class:`ActionValueTable`, NFQ an
+:class:`ActionValueNetwork`; see :ref:`reinforcement-learning`.
+
+
+Why did my existing PyBrain code stop working?
+----------------------------------------------
+
+Most likely ``ImportError: cannot import name 'array' from 'scipy'``. SciPy
+1.12 removed the numpy aliases from its own namespace, and the original
+sources used them on 165 lines. Import those names from numpy instead. The
+same release removed ``scipy.linalg.pinv2``; ``pinv`` replaces it and has used
+the same algorithm since SciPy 1.7. :ref:`status` lists the rest.
+
+
+Where did the ODE environments go?
+----------------------------------
+
+They run on MuJoCo now, under :mod:`pybrain.rl.environments.mujoco`, with the
+same class names. Both packages they used to need -- ``py-ode`` and the
+``xode`` scene parser -- ceased to be distributed. The ``.xode`` scene files
+are unchanged and still the input. See :ref:`ode`, including the warning that
+trajectories do not carry over numerically.
+
+
+Can I still use the fast networks?
+----------------------------------
+
+The arac bridge is gone; see :ref:`fast`. The C++ cart-pole is not, and is
+worth compiling if you run long reinforcement learning experiments -- it is
+roughly 45 times faster than the pure-Python task.
+
+
+Where should I ask something not answered here?
+-----------------------------------------------
+
+The original project's mailing list and website are no longer active, and the
+``pybrain.org`` domain now serves unrelated content. Open an issue on the
+repository instead.
