@@ -89,6 +89,12 @@ latex_documents = [
 latex_elements = {
     'papersize': 'a4paper',
     'pointsize': '10pt',
+    # List the sections under each chapter in the printed table of contents,
+    # the way the 2009 PDF had them: 33 entries, chapter plus section, nothing
+    # deeper. Sphinx used to derive this from the toctree maxdepth and now
+    # emits \setcounter{tocdepth}{0} regardless, so the counter is set here --
+    # a :tocdepth: field in the master document no longer reaches LaTeX.
+    'tableofcontents': r'\setcounter{tocdepth}{1}\sphinxtableofcontents',
 }
 
 # latex_use_modindex was renamed to latex_domain_indices in Sphinx 1.0
