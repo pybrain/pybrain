@@ -26,6 +26,10 @@
    :members: __init__
    :show-inheritance:
 
+.. autoclass:: CoupledLSTMLayer
+   :members: __init__
+   :show-inheritance:
+
 .. autoclass:: MultiCellLSTMLayer
    :members: __init__
    :show-inheritance:
