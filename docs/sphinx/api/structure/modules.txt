@@ -18,6 +18,10 @@
    :show-inheritance:
 
 
+.. autoclass:: MGULayer
+   :members: __init__
+   :show-inheritance:
+
 .. autoclass:: GRULayer
    :members: __init__
    :show-inheritance:
