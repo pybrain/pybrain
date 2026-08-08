@@ -18,6 +18,14 @@ The spread across seeds is printed next to every mean, because at this scale it
 is larger than the gap between the layers, and a mean without it invites a
 conclusion the data does not support.
 
+Note what that does *not* license. Seeds are paired here -- seed k gives both
+layers the same sequences -- so the honest comparison is of the per-seed
+differences, which is more sensitive than holding the two means apart and
+asking whether their spreads overlap. Done properly, over more seeds and more
+configurations than this script runs, the multi-cell block comes out slightly
+behind rather than level; see the tutorial. Three seeds cannot show that, which
+is why this script says only whether its own run separates the two.
+
 Runs in a few minutes.
 """
 __author__ = 'Marcus Grum'

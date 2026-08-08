@@ -110,12 +110,21 @@ be written at different moments, which a shared input gate cannot do.</p>
 at five, and the advantage grows with the cell count, because gating is paid
 for once per block rather than once per cell. This holds by construction, for
 any task, and needs no experiment.</p>
-<p><strong>The error differences are not measurable.</strong> Every one of them is smaller than
-the spread across seeds printed beside it. At this scale, on these tasks, which
-layer you choose does not measurably change what the network achieves –
-including on the separately gated task, which was built specifically to be hard
-for a shared gate. The restriction we expected to cost something did not cost a
-detectable amount.</p>
+<p><strong>The error cost is small, real, and smaller than a single condition can
+measure.</strong> Each spread above is wide enough to swallow the gap beside it, and
+on that basis one would call the four comparisons ties. They are not. The seeds
+are <em>paired</em> – seed <em>k</em> gives both layers the same sequences – so the
+difference can be taken seed by seed, which is far more sensitive. Done that
+way, the multi-cell block is behind in all four, and in one of them (separately
+gated, five cells) significantly so at <em>p</em> = 0.037, though that does not
+survive correcting for the number of comparisons made.</p>
+<p>The evidence is in the consistency rather than in any one result. Extending the
+comparison to a block-size sweep – six cells arranged as 6x1, 3x2, 2x3 and
+1x6 – gives ten paired comparisons in total, and sharing comes out worse in
+nine of them. A fair coin does that with probability 0.021.</p>
+<p>So: a small penalty for sharing, present everywhere, too small for ten seeds
+per condition to pin down, against a parameter count reduced by up to 56 %.
+That is a trade, not a free choice – but a mild one.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>An earlier version of this page reported final <em>training</em> error over three
@@ -133,14 +142,19 @@ conclusion does not.</p>
 </section>
 <section id="choosing-between-them">
 <h2>Choosing between them<a class="headerlink" href="#choosing-between-them" title="Link to this heading">¶</a></h2>
-<p>Since the measurement above does not separate the two on error, the parameter
-count is what is left to decide on, and it favours the multi-cell block.</p>
+<p>The measurement above puts a small but consistent penalty on sharing, so the
+question is what you get for it.</p>
 <p>Use <code class="xref py py-class docutils literal notranslate"><span class="pre">LSTMLayer</span></code> when in doubt. Independent gating is the safer default,
-it is what modern practice assumes, and it commits to nothing about which cells
-belong together. Reach for <code class="xref py py-class docutils literal notranslate"><span class="pre">MultiCellLSTMLayer</span></code> when the quantities
-being remembered form a group that is naturally gated as one – the components
-of a position, the fields of one observation, several views of the same event
-– or simply when the parameter count matters and the grouping is defensible.</p>
+it is what modern practice assumes, it commits to nothing about which cells
+belong together, and it was ahead in nine of the ten comparisons.</p>
+<p>Reach for <code class="xref py py-class docutils literal notranslate"><span class="pre">MultiCellLSTMLayer</span></code> when the parameter count is worth a
+little error – roughly half the parameters for a penalty the experiments could
+not resolve per condition – or when the quantities being remembered genuinely
+form a group that is gated as one: the components of a position, the fields of
+one observation, several views of the same event. Note that the tasks below did
+<em>not</em> show the grouping paying off even when the grouping was true by
+construction, so treat that second reason as a hypothesis about your data
+rather than as something these measurements support.</p>
 <p>Two cautions on how far the table above carries. The networks in it have
 between 51 and 245 parameters and the sequences are eight steps long; nothing
 there speaks to larger models, where a wrong grouping has more room to hurt.
