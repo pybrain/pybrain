@@ -1,0 +1,107 @@
+.. _lstm-blocks:
+
+Memory blocks: one cell or several?
+===================================
+
+PyBrain offers two long short-term memory layers, and the difference between
+them is what a *block* is.
+
+:class:`~pybrain.structure.modules.lstm.LSTMLayer` builds blocks of one cell
+each. :class:`~pybrain.structure.modules.multicelllstm.MultiCellLSTMLayer`
+builds blocks of several cells that share their gates -- the memory block of
+the original formulation. Both hold the same number of cells; they differ in
+how those cells are gated.
+
+.. doctest::
+
+	>>> from pybrain.structure import LSTMLayer, MultiCellLSTMLayer
+	>>> LSTMLayer(3).indim, LSTMLayer(3).outdim
+	(12, 3)
+	>>> MultiCellLSTMLayer(3, 1).indim, MultiCellLSTMLayer(3, 1).outdim
+	(6, 3)
+
+Three cells either way. The single-cell version needs twelve inputs -- four per
+cell, being the cell input and its three gates. The multi-cell block needs six:
+three cell inputs plus one input gate, one forget gate and one output gate for
+all of them together.
+
+``cells=1`` makes the two coincide, which is worth knowing when comparing them:
+
+.. doctest::
+
+	>>> MultiCellLSTMLayer(1, 3).indim, MultiCellLSTMLayer(1, 3).outdim
+	(12, 3)
+
+
+What the sharing costs and buys
+-------------------------------
+
+A shared gate cannot be opened for one cell and closed for another. The cells
+of a block are written together, kept together and read together; only their
+cell inputs differ. That is a restriction, and whether it hurts depends
+entirely on the task.
+
+Two tasks make the point. Both give the network three values to remember over
+eight timesteps, and both models get three cells, so the comparison is at equal
+memory and unequal parameter count:
+
+**Jointly gated.** All three values arrive at the first timestep and are asked
+for at the last. One gating decision covers all of them -- exactly what a
+shared gate expresses.
+
+**Separately gated.** Value *i* arrives at timestep *i*. The cells now have to
+be written at three different moments, which a shared input gate cannot do.
+
+Measured over three runs each, 120 epochs of RPROP:
+
+=========================  ==========  ================  ================
+Task                       Parameters  Single-cell       Multi-cell
+=========================  ==========  ================  ================
+Jointly gated              93 vs 51    error 0.01295     error **0.01229**
+Separately gated           93 vs 51    error **0.01585** error 0.01686
+=========================  ==========  ================  ================
+
+The multi-cell block does the jointly gated task slightly *better* on **55 % of
+the parameters**. On the separately gated task it comes out about 6 % worse --
+still on 55 % of the parameters, but the restriction now costs something.
+
+That is the whole trade. Where the things a model has to remember belong
+together -- read at the same time, forgotten at the same time -- one gate for
+all of them is the cheaper and the more pointed representation. Where they are
+independent, single-cell blocks keep the flexibility that the sharing gives up.
+
+The script producing these numbers is in
+``examples/supervised/lstm_block_comparison.py``.
+
+
+Choosing between them
+---------------------
+
+Use :class:`LSTMLayer` when in doubt: independent gating is the safer default,
+and it is what modern practice assumes. Reach for
+:class:`MultiCellLSTMLayer` when the quantities being remembered form a group
+that is naturally gated as one -- the components of a position, the fields of
+one observation, several views of the same event -- or when the parameter
+count matters and the grouping is defensible.
+
+Both take ``peepholes=True``, which lets the gates see the cell states they
+control. In the multi-cell block each gate sees every state in its block and
+sums what it sees, so one peephole weight is learnt per cell per gate.
+
+.. doctest::
+
+	>>> layer = MultiCellLSTMLayer(3, 2, peepholes=True)
+	>>> layer.paramdim            # 3 gates x 2 blocks x 3 cells
+	18
+
+
+A note on where this comes from
+-------------------------------
+
+Multi-cell memory blocks are not a new architecture. They are the original one:
+Hochreiter and Schmidhuber describe blocks of *S* cells sharing gates in the
+1997 paper that introduced LSTM, and *S* = 1 is the special case. Most later
+work, and every current framework, uses *S* = 1 -- which is what PyBrain
+implemented and what :class:`LSTMLayer` still is. What
+:class:`MultiCellLSTMLayer` adds to this library is the general case that was
+missing from it, not a new idea about recurrent networks.
