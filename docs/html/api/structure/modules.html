@@ -84,8 +84,47 @@ certain value.</p>
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="pybrain.structure.modules.MGULayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.structure.modules.</span></span><span class="sig-name descname"><span class="pre">MGULayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.MGULayer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">NeuronLayer</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterContainer</span></code></p>
+<p>A layer of minimal gated units.</p>
+<p>The input is ordered by role: first the <cite>dim</cite> gate inputs, then the
+candidate inputs.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.structure.modules.MGULayer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.MGULayer.__init__" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dim</strong> – number of units</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.structure.modules.GRULayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.structure.modules.</span></span><span class="sig-name descname"><span class="pre">GRULayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.GRULayer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">NeuronLayer</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterContainer</span></code></p>
+<p>A layer of gated recurrent units.</p>
+<p>The input is ordered by role: first the <cite>dim</cite> reset-gate inputs, then the
+update-gate inputs, then the candidate inputs – 3 inputs per unit against
+the 4 an LSTM cell needs.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.structure.modules.GRULayer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.GRULayer.__init__" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dim</strong> – number of units</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="pybrain.structure.modules.LSTMLayer">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.structure.modules.</span></span><span class="sig-name descname"><span class="pre">LSTMLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peepholes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.LSTMLayer" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.structure.modules.</span></span><span class="sig-name descname"><span class="pre">LSTMLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peepholes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forgetgate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.LSTMLayer" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">NeuronLayer</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterContainer</span></code></p>
 <p>A layer of single-cell long short-term memory blocks.</p>
 <p><code class="docutils literal notranslate"><span class="pre">LSTMLayer(n)</span></code> is n blocks of <em>one</em> cell each, not one block of n cells:
@@ -101,15 +140,49 @@ block, see
 - forget gate
 - cell input
 - output gate</p>
+<p>Passing <code class="docutils literal notranslate"><span class="pre">forgetgate=False</span></code> drops the second of those, giving the cell as
+it was first published in 1997: the state is a pure accumulator, kept
+unchanged from one timestep to the next and never decayed. The layer then
+takes 3n inputs rather than 4n, in the order input gate, cell input, output
+gate. The forget gate was added three years later by Gers, Schmidhuber and
+Cummins, who showed that on continual streams an unbounded state eventually
+saturates the squashing function and stops carrying information; the option
+is here for teaching and for comparison, not as a recommendation.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="pybrain.structure.modules.LSTMLayer.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peepholes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.LSTMLayer.__init__" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peepholes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">forgetgate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.LSTMLayer.__init__" title="Link to this definition">¶</a></dt>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>dim</strong> – number of cells</p>
 </dd>
 <dt class="field-even">Key peepholes<span class="colon">:</span></dt>
 <dd class="field-even"><p>enable peephole connections (from state to gates)?</p>
+</dd>
+<dt class="field-odd">Key forgetgate<span class="colon">:</span></dt>
+<dd class="field-odd"><p>include a forget gate? Without one the state is never
+decayed, which is the 1997 formulation.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.structure.modules.CoupledLSTMLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.structure.modules.</span></span><span class="sig-name descname"><span class="pre">CoupledLSTMLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peepholes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.CoupledLSTMLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">NeuronLayer</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterContainer</span></code></p>
+<p>Long short-term memory with a coupled input and forget gate.</p>
+<p>The input is ordered by role: first the <cite>dim</cite> input-gate inputs, then the
+cell inputs, then the output-gate inputs.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.structure.modules.CoupledLSTMLayer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peepholes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.CoupledLSTMLayer.__init__" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dim</strong> – number of cells</p>
+</dd>
+<dt class="field-even">Key peepholes<span class="colon">:</span></dt>
+<dd class="field-even"><p>give the gates a weighted view of the cell state</p>
 </dd>
 </dl>
 </dd></dl>
@@ -136,6 +209,128 @@ first the <cite>blocks</cite> input-gate inputs, then the forget-gate inputs, th
 </dd>
 <dt class="field-odd">Key peepholes<span class="colon">:</span></dt>
 <dd class="field-odd"><p>give the gates a weighted view of the cell states</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.structure.modules.MogrifierLSTMLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.structure.modules.</span></span><span class="sig-name descname"><span class="pre">MogrifierLSTMLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inputSize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cells</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.MogrifierLSTMLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">NeuronLayer</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterContainer</span></code></p>
+<p>An LSTM cell whose input and previous output modulate each other first.</p>
+<p>Odd rounds scale the input by a gate read off the previous output; even
+rounds scale the previous output by a gate read off the input.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.structure.modules.MogrifierLSTMLayer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inputSize</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cells</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.MogrifierLSTMLayer.__init__" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>inputSize</strong> – width of the raw input</p></li>
+<li><p><strong>cells</strong> – number of memory cells</p></li>
+</ul>
+</dd>
+<dt class="field-even">Key rounds<span class="colon">:</span></dt>
+<dd class="field-even"><p>mogrifier rounds; 0 gives a plain LSTM cell</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.structure.modules.LayerNormLSTMLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.structure.modules.</span></span><span class="sig-name descname"><span class="pre">LayerNormLSTMLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.LayerNormLSTMLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">NeuronLayer</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterContainer</span></code></p>
+<p>Long short-term memory with layer normalisation.</p>
+<p>The input is ordered as in LSTMLayer: input gate, forget gate, cell input,
+output gate.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.structure.modules.LayerNormLSTMLayer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.LayerNormLSTMLayer.__init__" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dim</strong> – number of cells</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.structure.modules.PhasedLSTMLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.structure.modules.</span></span><span class="sig-name descname"><span class="pre">PhasedLSTMLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">onRatio</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">leak</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.PhasedLSTMLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">NeuronLayer</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterContainer</span></code></p>
+<p>Long short-term memory with a rhythmic time gate.</p>
+<p>The input is ordered as in LSTMLayer – input gate, forget gate, cell
+input, output gate – with the current time appended as one further value.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.structure.modules.PhasedLSTMLayer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">onRatio</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">leak</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.PhasedLSTMLayer.__init__" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dim</strong> – number of cells</p>
+</dd>
+<dt class="field-even">Key onRatio<span class="colon">:</span></dt>
+<dd class="field-even"><p>fraction of each cycle the gate is open</p>
+</dd>
+<dt class="field-odd">Key leak<span class="colon">:</span></dt>
+<dd class="field-odd"><p>how much passes while the gate is shut</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.structure.modules.ProjectedLSTMLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.structure.modules.</span></span><span class="sig-name descname"><span class="pre">ProjectedLSTMLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cells</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">projection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peepholes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.ProjectedLSTMLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">NeuronLayer</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterContainer</span></code></p>
+<p>Long short-term memory with a linear projection on the output.</p>
+<p>The input is ordered as in LSTMLayer: input gate, forget gate, cell input,
+output gate – <cite>cells</cite> of each.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.structure.modules.ProjectedLSTMLayer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cells</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">projection</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peepholes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.ProjectedLSTMLayer.__init__" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cells</strong> – number of memory cells</p></li>
+<li><p><strong>projection</strong> – size of the projected output, normally below <cite>cells</cite></p></li>
+</ul>
+</dd>
+<dt class="field-even">Key peepholes<span class="colon">:</span></dt>
+<dd class="field-even"><p>give the gates a weighted view of the cell state</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.structure.modules.ZoneoutLSTMLayer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.structure.modules.</span></span><span class="sig-name descname"><span class="pre">ZoneoutLSTMLayer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zoneoutStates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zoneoutOutputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peepholes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.ZoneoutLSTMLayer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">NeuronLayer</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterContainer</span></code></p>
+<p>Long short-term memory with zoneout on the state and on the output.</p>
+<p>The input is ordered as in LSTMLayer: input gate, forget gate, cell input,
+output gate.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.structure.modules.ZoneoutLSTMLayer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zoneoutStates</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zoneoutOutputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.05</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peepholes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.modules.ZoneoutLSTMLayer.__init__" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dim</strong> – number of cells</p>
+</dd>
+<dt class="field-even">Key zoneoutStates<span class="colon">:</span></dt>
+<dd class="field-even"><p>probability of carrying the cell state forward</p>
+</dd>
+<dt class="field-odd">Key zoneoutOutputs<span class="colon">:</span></dt>
+<dd class="field-odd"><p>probability of carrying the output forward</p>
+</dd>
+<dt class="field-even">Key peepholes<span class="colon">:</span></dt>
+<dd class="field-even"><p>give the gates a weighted view of the cell state</p>
 </dd>
 </dl>
 </dd></dl>
@@ -262,6 +457,8 @@ multi-dim networks, and so its connections have always to be sliced!</p>
 <li class="toctree-l1"><a class="reference internal" href="../../tutorial/fnn.html">Classification with Feed-Forward Neural Networks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../tutorial/datasets.html">Using Datasets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../tutorial/optimization.html">Black-box Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/trainers.html">Choosing a trainer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/recurrent-layers.html">The recurrent layers, and what each gate buys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../tutorial/lstm-blocks.html">Memory blocks: one cell or several?</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../tutorial/reinforcement-learning.html">Reinforcement Learning</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../tutorial/extending-structure.html">Extending PyBrain’s structure</a></li>

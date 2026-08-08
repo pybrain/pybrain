@@ -18,11 +18,43 @@
    :show-inheritance:
 
 
+.. autoclass:: MGULayer
+   :members: __init__
+   :show-inheritance:
+
+.. autoclass:: GRULayer
+   :members: __init__
+   :show-inheritance:
+
 .. autoclass:: LSTMLayer
    :members: __init__
    :show-inheritance:
 
+.. autoclass:: CoupledLSTMLayer
+   :members: __init__
+   :show-inheritance:
+
 .. autoclass:: MultiCellLSTMLayer
+   :members: __init__
+   :show-inheritance:
+
+.. autoclass:: MogrifierLSTMLayer
+   :members: __init__
+   :show-inheritance:
+
+.. autoclass:: LayerNormLSTMLayer
+   :members: __init__
+   :show-inheritance:
+
+.. autoclass:: PhasedLSTMLayer
+   :members: __init__
+   :show-inheritance:
+
+.. autoclass:: ProjectedLSTMLayer
+   :members: __init__
+   :show-inheritance:
+
+.. autoclass:: ZoneoutLSTMLayer
    :members: __init__
    :show-inheritance:
 

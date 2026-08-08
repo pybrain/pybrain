@@ -1,0 +1,108 @@
+.. _trainers:
+
+Choosing a trainer
+==================
+
+Four trainers do supervised gradient learning in PyBrain. They differ only in
+how an accumulated gradient becomes a parameter update -- the forward pass,
+backpropagation through time and the dataset handling are the same code in all
+four.
+
+:class:`~pybrain.supervised.trainers.backprop.BackpropTrainer`
+    Stochastic gradient descent, with momentum, weight decay and a decaying
+    learning rate. Updates per pattern by default, or once per epoch with
+    ``batchlearning=True``.
+
+:class:`~pybrain.supervised.trainers.rprop.RPropMinusTrainer`
+    Ignores the gradient's magnitude and adapts a step width per parameter from
+    its sign alone. Very effective, and a full-batch method: the sign has to be
+    reliable, which it is not on small batches.
+
+:class:`~pybrain.supervised.trainers.adam.AdamTrainer`
+    Keeps a running mean of the gradient and a running mean of its square, and
+    steps proportionally to the first over the root of the second.
+
+:class:`~pybrain.supervised.trainers.adam.RMSPropTrainer`
+    Adam without the first moment. One running vector fewer, and without the
+    smoothing the gradient mean provides.
+
+
+Why Adam is not sensitive to scaling
+------------------------------------
+
+Both moments start at zero and are corrected for that bias, which has a
+consequence that is easy to check and explains most of what the method is for:
+
+.. doctest::
+
+	>>> from pybrain.auxiliary import AdaptiveMoments
+	>>> from numpy import array, zeros
+	>>> def firstStep(gradient, alpha=0.1):
+	...     descent = AdaptiveMoments(alpha=alpha)
+	...     descent.init(zeros(len(gradient)))
+	...     return descent(array(gradient)).round(6)
+	>>> firstStep([1.0, -1.0])
+	array([ 0.1, -0.1])
+	>>> firstStep([1e-2, -1e6])
+	array([ 0.1, -0.1])
+
+A gradient of a hundredth and one of a million move the same distance. Plain
+gradient descent would move by a hundredth of alpha and by a million times it,
+which is why its learning rate has to be chosen for the problem and Adam's
+mostly does not.
+
+The scale-freeness has a floor. Epsilon guards the division, so a gradient near
+epsilon is no longer large by comparison and the step shrinks:
+
+.. doctest::
+
+	>>> firstStep([1e-8])
+	array([ 0.05])
+
+At a gradient of epsilon the step is half of alpha. That is deliberate -- it
+keeps a parameter with no real gradient from being moved a full step by noise
+-- but epsilon has to sit below the gradients that matter.
+
+
+What to pick
+------------
+
+**Full batch, no noise:** :class:`RPropMinusTrainer`. It is hard to beat when
+its assumption holds, and it has no learning rate to tune.
+
+**Anything with sampling noise, or a model of any size:**
+:class:`AdamTrainer`. Note its default step size of 0.001 is meant for large
+problems. On a four-sample task like XOR it is too cautious to finish in a few
+hundred epochs, and 0.01 to 0.05 is the sensible range:
+
+.. doctest::
+
+	>>> import contextlib, io
+	>>> from numpy import random
+	>>> from pybrain.datasets import SupervisedDataSet
+	>>> from pybrain.tools.shortcuts import buildNetwork
+	>>> from pybrain.supervised import AdamTrainer
+	>>> data = SupervisedDataSet(2, 1)
+	>>> for a in (0.0, 1.0):
+	...     for b in (0.0, 1.0):
+	...         data.addSample([a, b], [float(a != b)])
+	>>> random.seed(0)
+	>>> net = buildNetwork(2, 4, 1, bias=True)
+	>>> trainer = AdamTrainer(net, alpha=0.05, dataset=data)
+	>>> with contextlib.redirect_stdout(io.StringIO()):
+	...     for _ in range(400):
+	...         error = trainer.train()
+	>>> bool(error < 1e-6)
+	True
+
+**A reason to avoid the extra running vector:** :class:`RMSPropTrainer`.
+It improves on plain gradient descent without matching Adam.
+
+**Teaching, or a baseline:** :class:`BackpropTrainer`, which is the only one
+here whose update fits in a line.
+
+On XOR over three seeds and 400 epochs, RProp and Adam at ``alpha=0.05`` both
+reach zero error; RMSProp at ``alpha=0.01`` reaches about 0.016; plain
+backpropagation reaches 0.13 at its default rate and 0.088 at ten times it.
+Those numbers are one small task and should be read as an illustration of the
+shape of the differences, not as a benchmark.

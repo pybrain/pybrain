@@ -155,6 +155,68 @@ and without ponderation, ie. all training samples have the same weight.</p>
 <p class="admonition-title">Note</p>
 <p>See the documentation of <a class="reference internal" href="#pybrain.supervised.trainers.BackpropTrainer" title="pybrain.supervised.trainers.BackpropTrainer"><code class="xref py py-class docutils literal notranslate"><span class="pre">BackpropTrainer</span></code></a> for inherited methods.</p>
 </div>
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.supervised.trainers.AdamTrainer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.supervised.trainers.</span></span><span class="sig-name descname"><span class="pre">AdamTrainer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">module</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.999</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.supervised.trainers.AdamTrainer" title="Link to this definition">¶</a></dt>
+<dd><p>Train a module by Adam (Kingma and Ba, 2015).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.supervised.trainers.AdamTrainer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">module</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta2</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.999</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.supervised.trainers.AdamTrainer.__init__" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>module</strong> – the module whose parameters should be trained</p>
+</dd>
+<dt class="field-even">Key alpha<span class="colon">:</span></dt>
+<dd class="field-even"><p>step size (0.001)</p>
+</dd>
+<dt class="field-odd">Key beta1<span class="colon">:</span></dt>
+<dd class="field-odd"><p>decay of the running gradient mean (0.9)</p>
+</dd>
+<dt class="field-even">Key beta2<span class="colon">:</span></dt>
+<dd class="field-even"><p>decay of the running mean of the squared gradient (0.999)</p>
+</dd>
+<dt class="field-odd">Key epsilon<span class="colon">:</span></dt>
+<dd class="field-odd"><p>guards the division by the second moment (1e-8)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.supervised.trainers.RMSPropTrainer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.supervised.trainers.</span></span><span class="sig-name descname"><span class="pre">RMSPropTrainer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">module</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.supervised.trainers.RMSPropTrainer" title="Link to this definition">¶</a></dt>
+<dd><p>Train a module by RMSProp.</p>
+<p>Adam without the first moment: the step follows the raw gradient, scaled by
+the root of its running mean square. Cheaper by one running vector, and
+without the smoothing that the gradient mean provides.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.supervised.trainers.RMSPropTrainer.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">module</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-08</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.supervised.trainers.RMSPropTrainer.__init__" title="Link to this definition">¶</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>module</strong> – the module whose parameters should be trained</p>
+</dd>
+<dt class="field-even">Key alpha<span class="colon">:</span></dt>
+<dd class="field-even"><p>step size (0.001)</p>
+</dd>
+<dt class="field-odd">Key decay<span class="colon">:</span></dt>
+<dd class="field-odd"><p>decay of the running mean of the squared gradient (0.9)</p>
+</dd>
+<dt class="field-even">Key epsilon<span class="colon">:</span></dt>
+<dd class="field-even"><p>guards the division (1e-8)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Both keep everything else BackpropTrainer does and change only how the
+accumulated gradient becomes a parameter update. See
+<a class="reference internal" href="#pybrain.supervised.trainers.BackpropTrainer" title="pybrain.supervised.trainers.BackpropTrainer"><code class="xref py py-class docutils literal notranslate"><span class="pre">BackpropTrainer</span></code></a> for inherited methods.</p>
+</div>
 </section>
 
 
@@ -197,6 +259,8 @@ and without ponderation, ie. all training samples have the same weight.</p>
 <li class="toctree-l1"><a class="reference internal" href="../../tutorial/fnn.html">Classification with Feed-Forward Neural Networks</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../tutorial/datasets.html">Using Datasets</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../tutorial/optimization.html">Black-box Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/trainers.html">Choosing a trainer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/recurrent-layers.html">The recurrent layers, and what each gate buys</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../tutorial/lstm-blocks.html">Memory blocks: one cell or several?</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../tutorial/reinforcement-learning.html">Reinforcement Learning</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../tutorial/extending-structure.html">Extending PyBrain’s structure</a></li>

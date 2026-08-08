@@ -4,7 +4,7 @@
 [![License](https://img.shields.io/badge/license-BSD--3--Clause-green)](LICENSE)
 
 A modular machine learning library for neural networks, reinforcement learning,
-unsupervised learning and black-box optimisation — 404 modules, about 36 000
+unsupervised learning and black-box optimisation — 411 modules, about 39 500
 lines, originally developed at IDSIA and the CogBotLab of TU Munich.
 
 This is a fork of [pybrain/pybrain](https://github.com/pybrain/pybrain) brought
@@ -39,7 +39,7 @@ they depended on.
 | Tested on | Linux x86_64, macOS x86_64 |
 | Not tested | Windows, arm64 (Apple Silicon) |
 
-389 of 392 modules import from a fresh clone, 38 tests pass, and all 182
+408 of 411 modules import from a fresh clone, 48 tests pass, and all 203
 examples in the documentation execute, across Python 3.10, 3.13 and 3.14 with
 numpy 1.26–2.5 and SciPy 1.11–1.18. The three exceptions are under
 [Not available](#not-available).
@@ -97,12 +97,22 @@ print(net.activate((1, 0)))        # close to 1.0
 
 **Networks** are built from modules connected by connections, as a directed
 graph — feed-forward or recurrent. Layer types include `LinearLayer`,
-`SigmoidLayer`, `TanhLayer`, `SoftmaxLayer`, `ReluLayer`, `GaussianLayer`,
-`LSTMLayer` and `MDLSTMLayer`, alongside gate, switch and multiplication
-modules for building unusual topologies.
+`SigmoidLayer`, `TanhLayer`, `SoftmaxLayer`, `ReluLayer`, `GaussianLayer` and
+`MDLSTMLayer`, alongside gate, switch and multiplication modules for building
+unusual topologies.
 
-Two flavours of long short-term memory are available: `LSTMLayer` for blocks
-of a single cell each, and `MultiCellLSTMLayer` for blocks whose cells share
+**Gated recurrent layers** come in nine variants, differing in how many gates
+they spend per unit and what those gates may do: `LSTMLayer` (four gates, and
+`forgetgate=False` for the 1997 cell), `CoupledLSTMLayer` (input and forget
+tied), `MultiCellLSTMLayer` (cells sharing one set of gates), `GRULayer` (two
+gates), `MGULayer` (one), plus `LayerNormLSTMLayer`, `ZoneoutLSTMLayer`,
+`ProjectedLSTMLayer`, `PhasedLSTMLayer` and `MogrifierLSTMLayer`. Every one is
+verified against numerical gradients. The tutorial `tutorial/recurrent-layers`
+measures them side by side and says where the measurement separates them and
+where it does not.
+
+On the memory-block question specifically — `LSTMLayer` builds blocks of a
+single cell each, `MultiCellLSTMLayer` blocks whose cells share
 one set of gates, as in the original 1997 formulation. Because gating is paid
 for once per block rather than once per cell, a block of *S* cells costs
 `3 + S` inputs instead of `4S`. At equal cell count that saves 46–55 % of the
@@ -113,9 +123,14 @@ droppable before this measurement can tell the difference. The tutorial
 `tutorial/lstm-blocks` gives both comparisons, the confidence intervals and
 the caveats.
 
-**Supervised learning** with `BackpropTrainer` and `RPropMinusTrainer`, over
-`SupervisedDataSet`, `ClassificationDataSet`, `SequentialDataSet`,
-`SequenceClassificationDataSet` and `ImportanceDataSet`.
+**Training** is by `BackpropTrainer`, `RPropMinusTrainer`, `AdamTrainer` or
+`RMSPropTrainer`; the last two adapt a step size per parameter from running
+moments of the gradient, which makes them usable where RProp's full-batch
+assumption does not hold. See `tutorial/trainers`.
+
+**Supervised learning** over `SupervisedDataSet`, `ClassificationDataSet`,
+`SequentialDataSet`, `SequenceClassificationDataSet` and `ImportanceDataSet`,
+with any of the four trainers above.
 
 **Reinforcement learning** with `Q`, `QLambda`, `SARSA`, `NFQ`, `ENAC`,
 `RWR` and `Reinforce`, over table- or network-based action values, with
@@ -147,7 +162,7 @@ real bug in `LoggingAgent` was found during this modernisation.
 |---|---|---|
 | [`docs/sphinx/`](docs/sphinx) | **the source** | reStructuredText — edit here |
 | [`docs/html/`](docs/html) | generated | open `index.html` to browse |
-| [`docs/documentation.pdf`](docs/documentation.pdf) | generated | 84 pages, printable |
+| [`docs/documentation.pdf`](docs/documentation.pdf) | generated | 92 pages, printable |
 
 The HTML and the PDF are two renderings of the same text, not alternatives to
 each other; both are rebuilt whenever the source changes. Building them:
@@ -155,7 +170,7 @@ each other; both are rebuilt whenever the source changes. Building them:
 ```bash
 cd docs/sphinx
 python -m sphinx -b html    . ../html      # HTML
-python -m sphinx -b doctest . _doctest     # run all 182 examples
+python -m sphinx -b doctest . _doctest     # run all 203 examples
 python -m sphinx -b latexpdf . _pdf        # PDF, needs a LaTeX toolchain
 ```
 
