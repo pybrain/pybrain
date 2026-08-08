@@ -46,6 +46,10 @@
    :members: __init__
    :show-inheritance:
 
+.. autoclass:: PhasedLSTMLayer
+   :members: __init__
+   :show-inheritance:
+
 .. autoclass:: ProjectedLSTMLayer
    :members: __init__
    :show-inheritance:
