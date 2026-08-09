@@ -67,8 +67,11 @@ keeps a parameter with no real gradient from being moved a full step by noise
 What to pick
 ------------
 
-**Full batch, no noise:** :class:`RPropMinusTrainer`. It is hard to beat when
-its assumption holds, and it has no learning rate to tune.
+**No learning rate to tune:** :class:`RPropMinusTrainer`. That is its real
+advantage, and it is a large one. It is not, however, unbeatable even in the
+full-batch setting it assumes: on the recall task below Adam reaches 0.0040
+against its 0.0245, over twenty paired seeds with the interval well clear of
+zero (*p* < 0.0001).
 
 **Anything with sampling noise, or a model of any size:**
 :class:`AdamTrainer`. Note its default step size of 0.001 is meant for large
@@ -101,8 +104,32 @@ It improves on plain gradient descent without matching Adam.
 **Teaching, or a baseline:** :class:`BackpropTrainer`, which is the only one
 here whose update fits in a line.
 
-On XOR over three seeds and 400 epochs, RProp and Adam at ``alpha=0.05`` both
-reach zero error; RMSProp at ``alpha=0.01`` reaches about 0.016; plain
-backpropagation reaches 0.13 at its default rate and 0.088 at ten times it.
-Those numbers are one small task and should be read as an illustration of the
-shape of the differences, not as a benchmark.
+Measured
+--------
+
+Twenty seeds, every trainer on the same starting networks so the comparisons
+can be paired, each compared against plain :class:`BackpropTrainer` and
+Holm-corrected together. Two tasks: XOR, and the eight-step recall task from
+:ref:`recurrent-layers` with an LSTM layer, because the update rule is
+independent of what produced the gradient and a library used mostly for
+sequences should be measured on one.
+
+====================  ================  ==================
+Trainer               XOR               Recall (held-out)
+====================  ================  ==================
+Adam (alpha 0.05)     **0.00000**       **0.00395**
+RPROP-                **0.00000**       0.02446
+RMSProp (alpha 0.01)  0.00439           0.01232
+Backprop (lr 0.1)     0.06169           0.03545
+Backprop (default)    0.12384           0.06971
+====================  ================  ==================
+
+All four beat plain backpropagation at its default rate on both tasks, and all
+four survive the correction. The ordering between them differs by task, which
+is the reason for showing two: on XOR RProp and Adam are exactly level, and on
+the recurrent task Adam is ahead of RProp by more than the seed-to-seed
+variation.
+
+One number is worth not over-reading. The two zeros on XOR are exact -- both
+trainers drive a four-sample problem to machine precision -- so the task has
+stopped discriminating between them rather than found them equal.

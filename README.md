@@ -108,7 +108,8 @@ tied), `MultiCellLSTMLayer` (cells sharing one set of gates), `GRULayer` (two
 gates), `MGULayer` (one), plus `LayerNormLSTMLayer`, `ZoneoutLSTMLayer`,
 `ProjectedLSTMLayer`, `PhasedLSTMLayer` and `MogrifierLSTMLayer`. Every one is
 verified against numerical gradients. The tutorial `tutorial/recurrent-layers`
-measures them side by side and says where the measurement separates them and
+measures them side by side over twenty paired seeds, with the comparisons
+corrected for multiplicity, and says where the measurement separates them and
 where it does not.
 
 On the memory-block question specifically — `LSTMLayer` builds blocks of a

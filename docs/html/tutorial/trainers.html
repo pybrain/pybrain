@@ -88,8 +88,11 @@ keeps a parameter with no real gradient from being moved a full step by noise
 </section>
 <section id="what-to-pick">
 <h2>What to pick<a class="headerlink" href="#what-to-pick" title="Link to this heading">¶</a></h2>
-<p><strong>Full batch, no noise:</strong> <code class="xref py py-class docutils literal notranslate"><span class="pre">RPropMinusTrainer</span></code>. It is hard to beat when
-its assumption holds, and it has no learning rate to tune.</p>
+<p><strong>No learning rate to tune:</strong> <code class="xref py py-class docutils literal notranslate"><span class="pre">RPropMinusTrainer</span></code>. That is its real
+advantage, and it is a large one. It is not, however, unbeatable even in the
+full-batch setting it assumes: on the recall task below Adam reaches 0.0040
+against its 0.0245, over twenty paired seeds with the interval well clear of
+zero (<em>p</em> &lt; 0.0001).</p>
 <p><strong>Anything with sampling noise, or a model of any size:</strong>
 <code class="xref py py-class docutils literal notranslate"><span class="pre">AdamTrainer</span></code>. Note its default step size of 0.001 is meant for large
 problems. On a four-sample task like XOR it is too cautious to finish in a few
@@ -117,11 +120,53 @@ hundred epochs, and 0.01 to 0.05 is the sensible range:</p>
 It improves on plain gradient descent without matching Adam.</p>
 <p><strong>Teaching, or a baseline:</strong> <code class="xref py py-class docutils literal notranslate"><span class="pre">BackpropTrainer</span></code>, which is the only one
 here whose update fits in a line.</p>
-<p>On XOR over three seeds and 400 epochs, RProp and Adam at <code class="docutils literal notranslate"><span class="pre">alpha=0.05</span></code> both
-reach zero error; RMSProp at <code class="docutils literal notranslate"><span class="pre">alpha=0.01</span></code> reaches about 0.016; plain
-backpropagation reaches 0.13 at its default rate and 0.088 at ten times it.
-Those numbers are one small task and should be read as an illustration of the
-shape of the differences, not as a benchmark.</p>
+</section>
+<section id="measured">
+<h2>Measured<a class="headerlink" href="#measured" title="Link to this heading">¶</a></h2>
+<p>Twenty seeds, every trainer on the same starting networks so the comparisons
+can be paired, each compared against plain <code class="xref py py-class docutils literal notranslate"><span class="pre">BackpropTrainer</span></code> and
+Holm-corrected together. Two tasks: XOR, and the eight-step recall task from
+<a class="reference internal" href="recurrent-layers.html#recurrent-layers"><span class="std std-ref">The recurrent layers, and what each gate buys</span></a> with an LSTM layer, because the update rule is
+independent of what produced the gradient and a library used mostly for
+sequences should be measured on one.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Trainer</p></th>
+<th class="head"><p>XOR</p></th>
+<th class="head"><p>Recall (held-out)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Adam (alpha 0.05)</p></td>
+<td><p><strong>0.00000</strong></p></td>
+<td><p><strong>0.00395</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>RPROP-</p></td>
+<td><p><strong>0.00000</strong></p></td>
+<td><p>0.02446</p></td>
+</tr>
+<tr class="row-even"><td><p>RMSProp (alpha 0.01)</p></td>
+<td><p>0.00439</p></td>
+<td><p>0.01232</p></td>
+</tr>
+<tr class="row-odd"><td><p>Backprop (lr 0.1)</p></td>
+<td><p>0.06169</p></td>
+<td><p>0.03545</p></td>
+</tr>
+<tr class="row-even"><td><p>Backprop (default)</p></td>
+<td><p>0.12384</p></td>
+<td><p>0.06971</p></td>
+</tr>
+</tbody>
+</table>
+<p>All four beat plain backpropagation at its default rate on both tasks, and all
+four survive the correction. The ordering between them differs by task, which
+is the reason for showing two: on XOR RProp and Adam are exactly level, and on
+the recurrent task Adam is ahead of RProp by more than the seed-to-seed
+variation.</p>
+<p>One number is worth not over-reading. The two zeros on XOR are exact – both
+trainers drive a four-sample problem to machine precision – so the task has
+stopped discriminating between them rather than found them equal.</p>
 </section>
 </section>
 
@@ -168,6 +213,7 @@ shape of the differences, not as a benchmark.</p>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Choosing a trainer</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#why-adam-is-not-sensitive-to-scaling">Why Adam is not sensitive to scaling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#what-to-pick">What to pick</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#measured">Measured</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="recurrent-layers.html">The recurrent layers, and what each gate buys</a></li>
