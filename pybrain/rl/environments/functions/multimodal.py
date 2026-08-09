@@ -2,9 +2,10 @@ from __future__ import print_function
 
 """ The functions implemented here are standard benchmarks from literature. """
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
-from scipy import power, exp, cos, sqrt, rand, sin, floor, dot, ones, sign, randn, prod
+from numpy import power, exp, cos, sqrt, sin, floor, dot, ones, sign, prod
+from numpy.random import rand, randn
 from scipy.linalg import orth
 from math import pi
 from random import shuffle

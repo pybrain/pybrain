@@ -1,7 +1,7 @@
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from pybrain.utilities import blockCombine
-from scipy import mat, dot, outer
+from numpy import asmatrix, dot, outer
 from scipy.linalg import inv, cholesky
 
 
@@ -33,7 +33,7 @@ def calcInvFisher(sigma, invSigma=None, factorSigma=None):
         factorSigma = cholesky(sigma)
     dim = sigma.shape[0]
 
-    invF = [mat(1 / (invSigma[-1, -1] + factorSigma[-1, -1] ** -2))]
+    invF = [asmatrix(1 / (invSigma[-1, -1] + factorSigma[-1, -1] ** -2))]
     invD = 1 / invSigma[-1, -1]
     for k in reversed(list(range(dim - 1))):
         v = invSigma[k + 1:, k]
@@ -45,8 +45,8 @@ def calcInvFisher(sigma, invSigma=None, factorSigma=None):
         qr = 1 / (wr - s)
         t = -(1 + q * s) / w
         tr = -(1 + qr * s) / wr
-        invF.append(blockCombine([[qr, tr * u], [mat(tr * u).T, invD + qr * outer(u, u)]]))
-        invD = blockCombine([[q , t * u], [mat(t * u).T, invD + q * outer(u, u)]])
+        invF.append(blockCombine([[qr, tr * u], [asmatrix(tr * u).T, invD + qr * outer(u, u)]]))
+        invD = blockCombine([[q , t * u], [asmatrix(t * u).T, invD + q * outer(u, u)]])
 
     invF.append(sigma)
     invF.reverse()

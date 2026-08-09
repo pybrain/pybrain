@@ -1,6 +1,9 @@
 # try importing the external dependencies
+# (the renderer imported below draws via pylab)
+
+__author__ = 'Marcus Grum'
 try:
-    from matplotlib.mlab import rk4
+    import pylab #@UnusedImport
 except ImportError:
     raise ImportError('This environment needs the matplotlib library installed.')
 

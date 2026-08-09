@@ -1,228 +1,262 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en" data-content_root="../../">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    
-    <title>connections – Structural Components: Connections &mdash; PyBrain v0.3 documentation</title>
-    <link rel="stylesheet" href="../../_static/default.css" type="text/css" />
-    <link rel="stylesheet" href="../../_static/pygments.css" type="text/css" />
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../../',
-        VERSION:     '0.3',
-        COLLAPSE_MODINDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  true
-      };
-    </script>
-    <script type="text/javascript" src="../../_static/jquery.js"></script>
-    <script type="text/javascript" src="../../_static/doctools.js"></script>
-    <link rel="top" title="PyBrain v0.3 documentation" href="../../index.html" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>connections – Structural Components: Connections &#8212; PyBrain 0.3.3 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=27fed22d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <script src="../../_static/documentation_options.js?v=d5a15cff"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="evolvable – Container Component: Evolvable" href="evolvables.html" />
-    <link rel="prev" title="Using ODE Environments" href="../../advanced/ode.html" /> 
-  </head>
-  <body>
-    <div class="related">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="../../genindex.html" title="General Index"
-             accesskey="I">index</a></li>
-        <li class="right" >
-          <a href="../../modindex.html" title="Global Module Index"
-             accesskey="M">modules</a> |</li>
-        <li class="right" >
-          <a href="evolvables.html" title="evolvable – Container Component: Evolvable"
-             accesskey="N">next</a> |</li>
-        <li class="right" >
-          <a href="../../advanced/ode.html" title="Using ODE Environments"
-             accesskey="P">previous</a> |</li>
-        <li><a href="../../index.html">PyBrain v0.3 documentation</a> &raquo;</li> 
-      </ul>
-    </div>  
+    <link rel="prev" title="Frequently asked questions" href="../../advanced/faq.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
 
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
-          <div class="body">
+          
+
+          <div class="body" role="main">
             
-  <div class="section" id="module-pybrain.structure.connections">
-<h1><tt class="xref docutils literal"><span class="pre">connections</span></tt> &#8211; Structural Components: Connections<a class="headerlink" href="#module-pybrain.structure.connections" title="Permalink to this headline">¶</a></h1>
-<dl class="class">
-<dt id="pybrain.structure.connections.connection.Connection">
-<em class="property">class </em><tt class="descclassname">pybrain.structure.connections.connection.</tt><tt class="descname">Connection</tt><big>(</big><em>inmod</em>, <em>outmod</em>, <em>name=None</em>, <em>inSliceFrom=0</em>, <em>inSliceTo=None</em>, <em>outSliceFrom=0</em>, <em>outSliceTo=None</em><big>)</big><a class="headerlink" href="#pybrain.structure.connections.connection.Connection" title="Permalink to this definition">¶</a></dt>
+  <section id="module-pybrain.structure.connections.connection">
+<span id="connections-structural-components-connections"></span><h1><code class="xref py py-mod docutils literal notranslate"><span class="pre">connections</span></code> – Structural Components: Connections<a class="headerlink" href="#module-pybrain.structure.connections.connection" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.structure.connections.connection.Connection">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.structure.connections.connection.</span></span><span class="sig-name descname"><span class="pre">Connection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inmod</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outmod</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inSliceFrom</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inSliceTo</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outSliceFrom</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outSliceTo</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.connections.connection.Connection" title="Link to this definition">¶</a></dt>
 <dd><p>A connection links 2 modules, more precisely: the output of the first module
-to the input of the second. It can potentially transform the information on the way. 
+to the input of the second. It can potentially transform the information on the way.
 It also transmits errors backwards between the same modules.</p>
-<dl class="method">
-<dt id="pybrain.structure.connections.connection.Connection.__init__">
-<tt class="descname">__init__</tt><big>(</big><em>inmod</em>, <em>outmod</em>, <em>name=None</em>, <em>inSliceFrom=0</em>, <em>inSliceTo=None</em>, <em>outSliceFrom=0</em>, <em>outSliceTo=None</em><big>)</big><a class="headerlink" href="#pybrain.structure.connections.connection.Connection.__init__" title="Permalink to this definition">¶</a></dt>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.structure.connections.connection.Connection.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inmod</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outmod</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inSliceFrom</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inSliceTo</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outSliceFrom</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outSliceTo</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.connections.connection.Connection.__init__" title="Link to this definition">¶</a></dt>
 <dd><p>Every connection requires an input and an output module. Optionally, it is possible to define slices on the buffers.</p>
-<table class="docutils field-list" frame="void" rules="none">
-<col class="field-name" />
-<col class="field-body" />
-<tbody valign="top">
-<tr class="field"><th class="field-name">Parameters:</th><td class="field-body"><ul class="first simple">
-<li><em>inmod</em> &#8211; input module</li>
-<li><em>outmod</em> &#8211; output module</li>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>inmod</strong> – input module</p></li>
+<li><p><strong>outmod</strong> – output module</p></li>
 </ul>
-</td>
-</tr>
-<tr class="field"><th class="field-name" colspan="2">Key inslicefrom:</th></tr>
-<tr><td>&nbsp;</td><td class="field-body"><p class="first">starting index on the buffer of inmod (default = 0)</p>
-</td>
-</tr>
-<tr class="field"><th class="field-name">Key insliceto:</th><td class="field-body"><p class="first">ending index on the buffer of inmod (default = last)</p>
-</td>
-</tr>
-<tr class="field"><th class="field-name" colspan="2">Key outslicefrom:</th></tr>
-<tr><td>&nbsp;</td><td class="field-body"><p class="first">starting index on the buffer of outmod (default = 0)</p>
-</td>
-</tr>
-<tr class="field"><th class="field-name">Key outsliceto:</th><td class="field-body"><p class="first last">ending index on the buffer of outmod (default = last)</p>
-</td>
-</tr>
-</tbody>
-</table>
+</dd>
+<dt class="field-even">Key inSliceFrom<span class="colon">:</span></dt>
+<dd class="field-even"><p>starting index on the buffer of inmod (default = 0)</p>
+</dd>
+<dt class="field-odd">Key inSliceTo<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ending index on the buffer of inmod (default = last)</p>
+</dd>
+<dt class="field-even">Key outSliceFrom<span class="colon">:</span></dt>
+<dd class="field-even"><p>starting index on the buffer of outmod (default = 0)</p>
+</dd>
+<dt class="field-odd">Key outSliceTo<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ending index on the buffer of outmod (default = last)</p>
+</dd>
+</dl>
 </dd></dl>
 
-<dl class="method">
-<dt id="pybrain.structure.connections.connection.Connection.forward">
-<tt class="descname">forward</tt><big>(</big><em>inmodOffset=0</em>, <em>outmodOffset=0</em><big>)</big><a class="headerlink" href="#pybrain.structure.connections.connection.Connection.forward" title="Permalink to this definition">¶</a></dt>
-<dd><p>Propagate the information from the incoming module&#8217;s output buffer, 
-adding it to the outgoing node&#8217;s input buffer, and possibly transforming
-it on the way.</p>
-<p>For this transformation use inmodOffset as an offset for the inmod and
-outmodOffset as an offset for the outmodules offset.</p>
-</dd></dl>
-
-<dl class="method">
-<dt id="pybrain.structure.connections.connection.Connection.backward">
-<tt class="descname">backward</tt><big>(</big><em>inmodOffset=0</em>, <em>outmodOffset=0</em><big>)</big><a class="headerlink" href="#pybrain.structure.connections.connection.Connection.backward" title="Permalink to this definition">¶</a></dt>
-<dd><p>Propagate the error found at the outgoing module, adding it to the 
-incoming module&#8217;s output-error buffer and doing the inverse 
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.structure.connections.connection.Connection.backward">
+<span class="sig-name descname"><span class="pre">backward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inmodOffset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outmodOffset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.connections.connection.Connection.backward" title="Link to this definition">¶</a></dt>
+<dd><p>Propagate the error found at the outgoing module, adding it to the
+incoming module’s output-error buffer and doing the inverse
 transformation of forward propagation.</p>
 <p>For this transformation use inmodOffset as an offset for the inmod and
 outmodOffset as an offset for the outmodules offset.</p>
 <p>If appropriate, also compute the parameter derivatives.</p>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.structure.connections.connection.Connection.forward">
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inmodOffset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outmodOffset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.connections.connection.Connection.forward" title="Link to this definition">¶</a></dt>
+<dd><p>Propagate the information from the incoming module’s output buffer,
+adding it to the outgoing node’s input buffer, and possibly transforming
+it on the way.</p>
+<p>For this transformation use inmodOffset as an offset for the inmod and
+outmodOffset as an offset for the outmodules offset.</p>
 </dd></dl>
 
-<dl class="class">
-<dt id="pybrain.structure.connections.FullConnection">
-<em class="property">class </em><tt class="descclassname">pybrain.structure.connections.</tt><tt class="descname">FullConnection</tt><big>(</big><em>*args</em>, <em>**kwargs</em><big>)</big><a class="headerlink" href="#pybrain.structure.connections.FullConnection" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <a title="pybrain.structure.connections.connection.Connection" class="reference internal" href="#pybrain.structure.connections.connection.Connection"><tt class="xref docutils literal"><span class="pre">pybrain.structure.connections.connection.Connection</span></tt></a>, <tt class="xref docutils literal"><span class="pre">pybrain.structure.parametercontainer.ParameterContainer</span></tt></p>
-<p>Connection which fully connects every element from the first module&#8217;s 
-output buffer to the second module&#8217;s input buffer in a matrix multiplicative
+</dd></dl>
+
+<dl class="py class" id="module-pybrain.structure.connections">
+<dt class="sig sig-object py" id="pybrain.structure.connections.FullConnection">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.structure.connections.</span></span><span class="sig-name descname"><span class="pre">FullConnection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.connections.FullConnection" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#pybrain.structure.connections.connection.Connection" title="pybrain.structure.connections.connection.Connection"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connection</span></code></a>, <code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterContainer</span></code></p>
+<p>Connection which fully connects every element from the first module’s
+output buffer to the second module’s input buffer in a matrix multiplicative
 manner.</p>
-<dl class="method">
-<dt id="pybrain.structure.connections.FullConnection.whichBuffers">
-<tt class="descname">whichBuffers</tt><big>(</big><em>paramIndex</em><big>)</big><a class="headerlink" href="#pybrain.structure.connections.FullConnection.whichBuffers" title="Permalink to this definition">¶</a></dt>
-<dd>Return the index of the input module&#8217;s output buffer and
-the output module&#8217;s input buffer for the given weight.</dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="pybrain.structure.connections.FullConnection.whichBuffers">
+<span class="sig-name descname"><span class="pre">whichBuffers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">paramIndex</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.connections.FullConnection.whichBuffers" title="Link to this definition">¶</a></dt>
+<dd><p>Return the index of the input module’s output buffer and
+the output module’s input buffer for the given weight.</p>
+</dd></dl>
 
 </dd></dl>
 
-<dl class="class">
-<dt id="pybrain.structure.connections.IdentityConnection">
-<em class="property">class </em><tt class="descclassname">pybrain.structure.connections.</tt><tt class="descname">IdentityConnection</tt><big>(</big><em>*args</em>, <em>**kwargs</em><big>)</big><a class="headerlink" href="#pybrain.structure.connections.IdentityConnection" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <a title="pybrain.structure.connections.connection.Connection" class="reference internal" href="#pybrain.structure.connections.connection.Connection"><tt class="xref docutils literal"><span class="pre">pybrain.structure.connections.connection.Connection</span></tt></a></p>
-<p>Connection which connects the i&#8217;th element from the first module&#8217;s output
-buffer to the i&#8217;th element of the second module&#8217;s input buffer.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.structure.connections.IdentityConnection">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.structure.connections.</span></span><span class="sig-name descname"><span class="pre">IdentityConnection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.connections.IdentityConnection" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#pybrain.structure.connections.connection.Connection" title="pybrain.structure.connections.connection.Connection"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connection</span></code></a></p>
+<p>Connection which connects the i’th element from the first module’s output
+buffer to the i’th element of the second module’s input buffer.</p>
 </dd></dl>
 
-<dl class="class">
-<dt id="pybrain.structure.connections.MotherConnection">
-<em class="property">class </em><tt class="descclassname">pybrain.structure.connections.</tt><tt class="descname">MotherConnection</tt><big>(</big><em>nbparams</em>, <em>**args</em><big>)</big><a class="headerlink" href="#pybrain.structure.connections.MotherConnection" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <tt class="xref docutils literal"><span class="pre">pybrain.structure.parametercontainer.ParameterContainer</span></tt></p>
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.structure.connections.MotherConnection">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.structure.connections.</span></span><span class="sig-name descname"><span class="pre">MotherConnection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nbparams</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.connections.MotherConnection" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ParameterContainer</span></code></p>
 <p>The container for the shared parameters of connections (just a container
 with a constructor, actually).</p>
 </dd></dl>
 
-<dl class="class">
-<dt id="pybrain.structure.connections.SharedConnection">
-<em class="property">class </em><tt class="descclassname">pybrain.structure.connections.</tt><tt class="descname">SharedConnection</tt><big>(</big><em>mother</em>, <em>*args</em>, <em>**kwargs</em><big>)</big><a class="headerlink" href="#pybrain.structure.connections.SharedConnection" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <a title="pybrain.structure.connections.connection.Connection" class="reference internal" href="#pybrain.structure.connections.connection.Connection"><tt class="xref docutils literal"><span class="pre">pybrain.structure.connections.connection.Connection</span></tt></a></p>
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.structure.connections.SharedConnection">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.structure.connections.</span></span><span class="sig-name descname"><span class="pre">SharedConnection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mother</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.connections.SharedConnection" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#pybrain.structure.connections.connection.Connection" title="pybrain.structure.connections.connection.Connection"><code class="xref py py-class docutils literal notranslate"><span class="pre">Connection</span></code></a></p>
 <p>A shared connection can link different couples of modules, with a single
 set of parameters (encapsulated in a MotherConnection).</p>
-<dl class="attribute">
-<dt id="pybrain.structure.connections.SharedConnection.mother">
-<tt class="descname">mother</tt><a class="headerlink" href="#pybrain.structure.connections.SharedConnection.mother" title="Permalink to this definition">¶</a></dt>
-<dd>pointer to MotherConnection</dd></dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="pybrain.structure.connections.SharedConnection.mother">
+<span class="sig-name descname"><span class="pre">mother</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#pybrain.structure.connections.SharedConnection.mother" title="Link to this definition">¶</a></dt>
+<dd><p>pointer to MotherConnection</p>
+</dd></dl>
 
 </dd></dl>
 
-<dl class="class">
-<dt id="pybrain.structure.connections.SharedFullConnection">
-<em class="property">class </em><tt class="descclassname">pybrain.structure.connections.</tt><tt class="descname">SharedFullConnection</tt><big>(</big><em>mother</em>, <em>*args</em>, <em>**kwargs</em><big>)</big><a class="headerlink" href="#pybrain.structure.connections.SharedFullConnection" title="Permalink to this definition">¶</a></dt>
-<dd><p>Bases: <tt class="xref docutils literal"><span class="pre">pybrain.structure.connections.shared.SharedConnection</span></tt>, <tt class="xref docutils literal"><span class="pre">pybrain.structure.connections.full.FullConnection</span></tt></p>
+<dl class="py class">
+<dt class="sig sig-object py" id="pybrain.structure.connections.SharedFullConnection">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pybrain.structure.connections.</span></span><span class="sig-name descname"><span class="pre">SharedFullConnection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mother</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pybrain.structure.connections.SharedFullConnection" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#pybrain.structure.connections.SharedConnection" title="pybrain.structure.connections.shared.SharedConnection"><code class="xref py py-class docutils literal notranslate"><span class="pre">SharedConnection</span></code></a>, <a class="reference internal" href="#pybrain.structure.connections.FullConnection" title="pybrain.structure.connections.full.FullConnection"><code class="xref py py-class docutils literal notranslate"><span class="pre">FullConnection</span></code></a></p>
 <p>Shared version of FullConnection.</p>
 </dd></dl>
 
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../../index.html">
+              <img class="logo" src="../../_static/pybrain_logo.gif" alt="Logo of PyBrain"/>
+            </a></p>
+<h1 class="logo"><a href="../../index.html">PyBrain</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart/network.html">Building a Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart/dataset.html">Building a DataSet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart/training.html">Training your Network on your Dataset</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/netmodcon.html">Building Networks with Modules and Connections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/fnn.html">Classification with Feed-Forward Neural Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/datasets.html">Using Datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/optimization.html">Black-box Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/trainers.html">Choosing a trainer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/recurrent-layers.html">The recurrent layers, and what each gate buys</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/lstm-blocks.html">Memory blocks: one cell or several?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/reinforcement-learning.html">Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/extending-structure.html">Extending PyBrain’s structure</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../advanced/fast-pybrain.html">Making PyBrain faster</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../advanced/ode.html">Using the physics environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../advanced/gymnasium.html">Running on Gymnasium environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../advanced/status.html">State of this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../advanced/faq.html">Frequently asked questions</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#"><code class="xref py py-mod docutils literal notranslate"><span class="pre">connections</span></code> – Structural Components: Connections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evolvables.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">evolvable</span></code> – Container Component: Evolvable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="modules.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">modules</span></code> – Structural Components: Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="networks.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">networks</span></code> – Structural Components: Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rl/actionvalues.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">actionvalues</span></code> – RL Components: ActionValues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rl/agents.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">agents</span></code> – RL Components: Agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rl/experiments.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">experiments</span></code> – RL Components: Experiments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rl/explorers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">explorers</span></code> – RL Components: Explorers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rl/learners.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">learners</span></code> – RL Components: Learners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rl/tasks.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tasks</span></code> – RL Components: Tasks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../optimization/optimization.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">optimization</span></code> – Black-box Optimization Algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets/classificationdataset.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">classification</span></code> – Datasets for Supervised Classification Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets/importancedatasets.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">importance</span></code> – Datasets for Weighted Supervised Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets/sequentialdataset.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sequential</span></code> – Dataset for Supervised Sequences Regression Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../datasets/superviseddataset.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">supervised</span></code> – Dataset for Supervised Regression Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supervised/svm.html">Support Vector Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supervised/trainers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">trainers</span></code> – Supervised Training for Networks and other Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tools</span></code> – Some Useful Tools and Macros</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../utilities.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">utilities</span></code> – Simple but useful Utility Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../supervised/knn/lsh/nearoptimal.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">nearoptimal</span></code> – Near Optimal Locality Sensitive Hashing</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="../../advanced/faq.html" title="previous chapter">Frequently asked questions</a></li>
+      <li>Next: <a href="evolvables.html" title="next chapter"><code class="xref py py-mod docutils literal notranslate"><span class="pre">evolvable</span></code> – Container Component: Evolvable</a></li>
+  </ul></li>
+</ul>
 </div>
 
 
-          </div>
-        </div>
-      </div>
-      <div class="sphinxsidebar">
-        <div class="sphinxsidebarwrapper">
-            <p class="logo"><a href="../../index.html">
-              <img class="logo" src="../../_static/pybrain_logo.gif" alt="Logo"/>
-            </a></p>
-            <h4>Previous topic</h4>
-            <p class="topless"><a href="../../advanced/ode.html"
-                                  title="previous chapter">Using ODE Environments</a></p>
-            <h4>Next topic</h4>
-            <p class="topless"><a href="evolvables.html"
-                                  title="next chapter"><tt class="docutils literal"><span class="pre">evolvable</span></tt> &#8211; Container Component: Evolvable</a></p>
-            <h3>This Page</h3>
-            <ul class="this-page-menu">
-              <li><a href="../../_sources/api/structure/connections.txt"
-                     rel="nofollow">Show Source</a></li>
-            </ul>
-          <div id="searchbox" style="display: none">
-            <h3>Quick search</h3>
-              <form class="search" action="../../search.html" method="get">
-                <input type="text" name="q" size="18" />
-                <input type="submit" value="Go" />
-                <input type="hidden" name="check_keywords" value="yes" />
-                <input type="hidden" name="area" value="default" />
-              </form>
-              <p class="searchtip" style="font-size: 90%">
-              Enter search terms or a module, class or function name.
-              </p>
-          </div>
-          <script type="text/javascript">$('#searchbox').show(0);</script>
+
+
+
+
+
+
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="../../genindex.html" title="General Index"
-             >index</a></li>
-        <li class="right" >
-          <a href="../../modindex.html" title="Global Module Index"
-             >modules</a> |</li>
-        <li class="right" >
-          <a href="evolvables.html" title="evolvable – Container Component: Evolvable"
-             >next</a> |</li>
-        <li class="right" >
-          <a href="../../advanced/ode.html" title="Using ODE Environments"
-             >previous</a> |</li>
-        <li><a href="../../index.html">PyBrain v0.3 documentation</a> &raquo;</li> 
-      </ul>
-    </div>
     <div class="footer">
-      &copy; Copyright 2009, CogBotLab &amp; Idsia.
-      Last updated on Nov 12, 2009.
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 0.6.3.
+      &#169;2009, CogBotLab & IDSIA; 2022-2026, Marcus Grum.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../../_sources/api/structure/connections.txt"
+          rel="nofollow">Page source</a>
     </div>
+
+    
+
+    
   </body>
 </html>

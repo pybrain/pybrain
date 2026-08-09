@@ -4,13 +4,13 @@ from __future__ import print_function
 """ An illustration of using the NSGA-II multi-objective optimization algorithm
 on Constrained Multi-Objective Optimization benchmark function. """
 
-__author__ = 'Jean Pierre Queau, jeanpierre.queau@sbmoffshore.com'
+__author__ = 'Jean Pierre Queau, jeanpierre.queau@sbmoffshore.com and Marcus Grum'
 
 from pybrain.optimization import ConstMultiObjectiveGA
 from pybrain.rl.environments.functions.multiobjective import ConstDeb,ConstSrn, \
      ConstOsy,ConstTnk,ConstBnh
 import pylab
-from scipy import zeros, array
+from numpy import zeros, array
 
 # The Deb function
 #f = ConstDeb()

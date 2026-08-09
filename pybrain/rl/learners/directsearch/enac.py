@@ -1,9 +1,9 @@
 from __future__ import print_function
 
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum'
 
 from pybrain.rl.learners.directsearch.policygradient import PolicyGradientLearner
-from scipy import ones, dot, ravel
+from numpy import ones, dot, ravel
 from scipy.linalg import pinv
 
 

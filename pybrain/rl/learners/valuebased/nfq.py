@@ -1,4 +1,5 @@
-from scipy import r_
+__author__ = 'Marcus Grum'
+from numpy import r_
 
 from pybrain.rl.learners.valuebased.valuebased import ValueBasedLearner
 from pybrain.datasets import SupervisedDataSet

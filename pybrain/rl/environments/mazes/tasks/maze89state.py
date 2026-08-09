@@ -1,6 +1,6 @@
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
-from scipy import array
+from numpy import array
 
 from .maze import MazeTask
 from pybrain.rl.environments.mazes import PolarMaze

@@ -1,13 +1,14 @@
 from __future__ import print_function
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 
 from .handling import XMLHandling
 
 # those imports are necessary for the eval() commands to find the right classes
 import pybrain #@UnusedImport
-from scipy import array #@UnusedImport
+import numpy as np #@UnusedImport
+from numpy import array #@UnusedImport
 
 
 try:

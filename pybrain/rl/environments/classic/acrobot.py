@@ -1,4 +1,4 @@
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 """
 Adaptation of the Acrobot Environment
@@ -6,7 +6,7 @@ from the "FAReinforcement" library
 of Jose Antonio Martin H. (version 1.0).
 """
     
-from scipy import pi, array, cos, sin
+from numpy import pi, array, cos, sin
 from pybrain.rl.environments.episodic import EpisodicTask
 
 

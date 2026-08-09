@@ -1,6 +1,6 @@
 from __future__ import print_function
 
-__author__ = 'Tom Schaul, tom@idsia.ch; Justin Bayer, bayerj@in.tum.de'
+__author__ = 'Tom Schaul, tom@idsia.ch; Justin Bayer, bayerj@in.tum.de and Marcus Grum'
 
 import gc
 import pickle
@@ -13,7 +13,7 @@ from itertools import count
 from math import sqrt
 from random import random, choice
 
-from scipy import where, array, exp, zeros, size, mat, median
+from numpy import where, array, asarray, asmatrix, exp, zeros, size, median
 from functools import reduce
 
 # file extension for load/save protocol mapping
@@ -184,7 +184,9 @@ class Serializable(object):
         if format is None:
             # try to derive protocol from file extension
             format = formatFromExtension(filename)
-        with open(filename, 'rbU') as fp:
+        # plain 'rb': the 'U' flag asked for universal newline translation,
+        # which never applied to binary mode anyway, and Python 3.11 removed it
+        with open(filename, 'rb') as fp:
             obj = cls.loadFromFileLike(fp, format)
             obj.filename = filename
             return obj
@@ -234,9 +236,11 @@ class Named(XMLBuildable):
 
 def fListToString(a_list, a_precision=3):
     """ Returns a string representing a list of floats with a given precision """
-    from numpy import around
+    from numpy import around, ravel
+    # ravel because callers pass column vectors such as an LSTM state: numpy 2
+    # no longer converts a one-element array to a scalar for "%g".
     s_list = ", ".join(("%g" % around(x, a_precision)).ljust(a_precision+3)
-                      for x in a_list)
+                      for x in ravel(a_list))
     return "[%s]" % s_list
 
 def tupleRemoveItem(tup, index):
@@ -542,12 +546,14 @@ def permuteToBlocks2d(arr, blockheight, blockwidth):
     arr = arr.flatten()
     new = zeros(size(arr))
     for i in range(size(arr)):
-        blockx = (i % width) / blockwidth
-        blocky = i / width / blockheight
-        blockoffset = blocky * width / blockwidth + blockx
+        # all of these were integer divisions under Python 2; the results are
+        # block coordinates and feed the index j below
+        blockx = (i % width) // blockwidth
+        blocky = i // width // blockheight
+        blockoffset = blocky * width // blockwidth + blockx
         blockoffset *= blockwidth * blockheight
         inblockx = i % blockwidth
-        inblocky = (i / width) % blockheight
+        inblocky = (i // width) % blockheight
         j = blockoffset + inblocky * blockwidth + inblockx
         new[j] = arr[i]
     return new
@@ -557,7 +563,7 @@ def triu2flat(m):
     """ Flattens an upper triangular matrix, returning a vector of the
     non-zero elements. """
     dim = m.shape[0]
-    res = zeros(dim * (dim + 1) / 2)
+    res = zeros(dim * (dim + 1) // 2)
     index = 0
     for row in range(dim):
         res[index:index + dim - row] = m[row, row:]
@@ -591,7 +597,7 @@ def blockList2Matrix(l):
 
 def blockCombine(l):
     """ Produce a matrix from a list of lists of its components. """
-    l = [list(map(mat, row)) for row in l]
+    l = [list(map(asmatrix, row)) for row in l]
     hdims = [m.shape[1] for m in l[0]]
     hs = sum(hdims)
     vdims = [row[0].shape[0] for row in l]
@@ -612,7 +618,7 @@ def avgFoundAfter(decreasingTargetValues, listsOfActualValues, batchSize=1, useM
     given a list of value sequences.
     If a value is not always encountered, the length of the longest sequence is used.
     Returns an array. """
-    from scipy import sum
+    from numpy import sum
     numLists = len(listsOfActualValues)
     longest = max(list(map(len, listsOfActualValues)))
     # gather a list of indices of first encounters
@@ -667,6 +673,32 @@ def subDict(d, allowedkeys, flip=False):
     return res
 
 
+def asScalar(x):
+    """ Return x as a plain Python scalar.
+
+    PyBrain passes states, actions and rewards around as one-element arrays or
+    lists -- Task.denormalize returns a list, ReinforcementDataSet yields
+    arrays. numpy 2 no longer converts those to a scalar implicitly, so int(x)
+    and "%g" % x raise TypeError where they used to work. Going through asarray
+    covers array, list, tuple and scalar alike, and raises for more than one
+    element, which would be a bug at the call site. """
+    return asarray(x).item()
+
+
+def _sortedMixed(values, key=None):
+    """ Sort values that need not share a type.
+
+    Python 2 could order anything, Python 3 raises TypeError for mixed types.
+    Sort normally where that still works, so numbers keep their numeric order,
+    and only fall back to grouping by type name for genuinely mixed input --
+    which reproduces the Python 2 ordering for the int/str case. """
+    try:
+        return sorted(values, key=key)
+    except TypeError:
+        k = key if key is not None else (lambda v: v)
+        return sorted(values, key=lambda v: (type(k(v)).__name__, str(k(v))))
+
+
 def dictCombinations(listdict):
     """ Iterates over dictionaries that go through every possible combination
     of key-value pairs as specified in the lists of values for each key in listdict."""
@@ -675,10 +707,12 @@ def dictCombinations(listdict):
         return [{}]
     k, vs = listdict.popitem()
     res = dictCombinations(listdict)
+    # {**d, k: v} rather than dict(d, **{k: v}): the keys here are not
+    # necessarily strings, which ** requires in Python 3
     if isinstance(vs, list) or isinstance(vs, tuple):
-        res = [dict(d, **{k:v}) for d in res for v in sorted(set(vs))]
+        res = [{**d, k:v} for d in res for v in _sortedMixed(set(vs))]
     else:
-        res = [dict(d, **{k:vs}) for d in res]
+        res = [{**d, k:vs} for d in res]
     return res
 
 
@@ -697,7 +731,7 @@ def all_argmax(x):
 
 def dense_orth(dim):
     """ Constructs a dense orthogonal matrix. """
-    from scipy import rand
+    from numpy.random import rand
     from scipy.linalg import orth
     return orth(rand(dim, dim))
     
@@ -709,7 +743,7 @@ def sparse_orth(d):
     Bull. Korean Math. Soc 36 (1999) No.1 pp.199-129
     """
     from scipy.sparse import eye
-    from scipy import r_, pi, sin, cos
+    from numpy import r_, pi, sin, cos
     if d%2 == 0:
         seq = r_[0:d:2,1:d-1:2]
     else:
@@ -786,5 +820,40 @@ def weightedUtest(g1, w1, g2, w2):
     sigu = numpy.sqrt(n1*n2*(n1+n2+1)/12.)
     z = (u1 - mu) / sigu
     conf = norm.cdf(z)
-    return conf 
+    return conf
+
+
+def rk4(derivs, y0, t):
+    """ Integrate a 1D or ND system of ODEs using 4th-order Runge-Kutta.
+
+    `derivs` has the signature ``dy = derivs(yi, ti)``, `y0` is the initial
+    state vector and `t` the sample times. Returns an array of shape
+    ``(len(t), len(y0))``.
+
+    Formerly matplotlib.mlab.rk4, which was removed in matplotlib 3.1. Kept
+    verbatim rather than delegating to scipy.integrate so the numerics of the
+    environments that depend on it stay unchanged.
+    """
+    import numpy
+    try:
+        Ny = len(y0)
+    except TypeError:
+        yout = numpy.zeros((len(t),), float)
+    else:
+        yout = numpy.zeros((len(t), Ny), float)
+
+    yout[0] = y0
+
+    for i in numpy.arange(len(t) - 1):
+        thist = t[i]
+        dt = t[i + 1] - thist
+        dt2 = dt / 2.0
+        y0 = yout[i]
+
+        k1 = numpy.asarray(derivs(y0, thist))
+        k2 = numpy.asarray(derivs(y0 + dt2 * k1, thist + dt2))
+        k3 = numpy.asarray(derivs(y0 + dt2 * k2, thist + dt2))
+        k4 = numpy.asarray(derivs(y0 + dt * k3, thist + dt))
+        yout[i + 1] = y0 + dt / 6.0 * (k1 + 2 * k2 + 2 * k3 + k4)
+    return yout
 

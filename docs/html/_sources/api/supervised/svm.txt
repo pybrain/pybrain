@@ -1,25 +1,93 @@
 .. _svm:
 
-:mod:`svmunit` -- LIBSVM Support Vector Machine Unit
-====================================================
+Support Vector Machines
+=======================
 
-.. automodule:: pybrain.structure.modules.svmunit
+PyBrain wraps a support vector machine as a module that behaves somewhat like
+a Network, so it can be compared against feed-forward classification on the
+same dataset. You cannot get or set model parameters, and sequential data and
+backward passes are not supported.
 
-.. autoclass:: SVMUnit
-   :members: __init__, forwardPass, activateOnDataset, getNbClasses, reset, setModel, loadModel, saveModel
+The backend is `scikit-learn <https://scikit-learn.org/>`_, which builds on
+LIBSVM itself::
 
-:mod:`svmtrainer` -- LIBSVM Support Vector Machine Trainer
-==========================================================
+	$ pip install scikit-learn
 
-.. automodule:: pybrain.supervised.trainers.svmtrainer
+.. note::
 
-.. autoclass:: SVMTrainer
-   :members: __init__, train, setParams, load, save
+   This used to drive the LIBSVM Python bindings directly. Those exposed
+   ``svm_model``, ``svm_parameter`` and ``svm_problem`` as module-level names;
+   current LIBSVM moved the parameters into an option string, so the wrapper
+   no longer fitted. The PyBrain-facing interface is unchanged, but two things
+   differ underneath: :meth:`saveModel` writes a pickle rather than LIBSVM's
+   text format, so old ``.model`` files cannot be read back; and
+   :meth:`forwardPass` with ``values='raw'`` returns an array of decision
+   values where LIBSVM returned a dictionary keyed by class pair.
 
-.. autoclass:: GridSearch
-   :members: __init__, search, setParams
 
-.. autoclass:: GridSearchDOE
-   :members: search
+Training and classifying
+------------------------
+
+.. doctest::
+	:skipif: not haveSklearn
+
+	>>> from numpy.random import randn, seed
+	>>> from pybrain.datasets import ClassificationDataSet
+	>>> from pybrain.structure.modules.svmunit import SVMUnit
+	>>> from pybrain.supervised.trainers.svmtrainer import SVMTrainer
+	>>> seed(0)
+	>>> data = ClassificationDataSet(2, 1, nb_classes=3)
+	>>> for i in range(90):
+	...     label = i % 3
+	...     data.addSample(randn(2) * 0.4 + [label, label * 0.5], [label])
+	>>> unit = SVMUnit()
+	>>> SVMTrainer(unit, data).train()
+	>>> unit.getNbClasses()
+	3
+
+:meth:`activateOnDataset` runs the whole set through:
+
+.. doctest::
+	:skipif: not haveSklearn
+
+	>>> predictions = unit.activateOnDataset(data)
+	>>> correct = sum(int(p == t[0]) for p, t in zip(predictions, data['target']))
+	>>> correct > 70
+	True
+
+For a single sample, set :attr:`input` and call :meth:`forwardPass`. Passing
+``values='raw'`` gives the distances from the decision boundary instead of the
+class, and ``values='prob'`` class probabilities -- the latter requires the SVM
+to have been trained with ``probability=True``.
 
 
+Choosing the meta-parameters
+----------------------------
+
+Set them directly, in the base-2 logarithms the older interface used:
+
+.. doctest::
+	:skipif: not haveSklearn
+
+	>>> trainer = SVMTrainer(SVMUnit(), data)
+	>>> trainer.train(log2C=5, log2g=-3)
+
+or search them by cross-validation over cost and kernel width:
+
+.. doctest::
+	:skipif: not haveSklearn
+
+	>>> unit = SVMUnit()
+	>>> SVMTrainer(unit, data).train(search=True)
+	>>> unit.model.C > 0
+	True
+
+The search writes what it tried to the file named by the trainer's
+:attr:`searchlog` attribute. ``GridSearch`` and ``GridSearchDOE`` remain as
+names for a trainer that always searches; the hand-written grid and its
+design-of-experiments variant they used to implement are now scikit-learn's
+``GridSearchCV``, which cross-validates, parallelises and refits on the best
+parameters found.
+
+A worked example with a plotted decision surface is in
+``examples/supervised/neuralnets+svm/example_svm.py``.

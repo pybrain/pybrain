@@ -1,10 +1,10 @@
 from __future__ import print_function
 
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum'
 
 from numpy import random
 from random import sample
-from scipy import isscalar
+from numpy import isscalar
 
 from pybrain.datasets.dataset import DataSet
 from pybrain.utilities import fListToString

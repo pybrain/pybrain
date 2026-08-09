@@ -1,4 +1,4 @@
-__author__ = 'Tom Schaul and Thomas Rueckstiess'
+__author__ = 'Tom Schaul and Thomas Rueckstiess and Marcus Grum'
 
 
 from itertools import chain
@@ -47,6 +47,14 @@ def buildNetwork(*layers, **options):
         if key not in list(opt.keys()):
             raise NetworkError('buildNetwork unknown option: %s' % key)
         opt[key] = options[key]
+
+    # What the caller actually asked for. A sequential hidden or output class
+    # forces opt['recurrent'] to True further down, because such a network has
+    # to be a RecurrentNetwork to hold state across timesteps -- but that says
+    # nothing about whether the caller wants the hidden layer wired back into
+    # itself. Keeping the original request separate is what makes
+    # recurrent=False meaningful for an LSTM network.
+    requestedRecurrent = opt['recurrent']
 
     if len(layers) < 2:
         raise NetworkError('buildNetwork needs 2 arguments for input and output layers at least.')
@@ -100,7 +108,14 @@ def buildNetwork(*layers, **options):
         n.addConnection(FullConnection(n['hidden%i' % (len(layers) - 3)], n['out']))
 
     # recurrent connections
-    if issubclass(opt['hiddenclass'], LSTMLayer):
+    #
+    # requestedRecurrent, not opt['recurrent']: the latter has been forced to
+    # True above for any sequential layer class, so testing it here would wire
+    # the hidden layer back into itself unconditionally and leave no way to ask
+    # for an LSTM network without that self-connection. It matters more with
+    # several cells, where a full self-connection couples every output to every
+    # gate of every cell.
+    if issubclass(opt['hiddenclass'], LSTMLayer) and requestedRecurrent:
         if len(layers) > 3:
             errorexit("LSTM networks with > 1 hidden layers are not supported!")
         n.addRecurrentConnection(FullConnection(n['hidden0'], n['hidden0']))

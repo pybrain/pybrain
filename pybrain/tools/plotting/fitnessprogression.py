@@ -2,12 +2,12 @@ from __future__ import print_function
 
 """ a type of plots used so frequently that I think they merit their own utility """
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 
 import pylab
 from pylab import xlabel, ylabel, legend, plot, semilogy
-from scipy import array, zeros, power, log10
+from numpy import array, zeros, power, log10
 from pybrain.utilities import avgFoundAfter
 
 plotsymbols = ['-', ':', '-.']

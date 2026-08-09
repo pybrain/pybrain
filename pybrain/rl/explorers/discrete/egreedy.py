@@ -1,6 +1,7 @@
-__author__ = "Thomas Rueckstiess, ruecksti@in.tum.de"
+__author__ = "Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum"
 
-from scipy import random, array
+from numpy import array
+from numpy import random
 
 from pybrain.rl.explorers.discrete.discrete import DiscreteExplorer
 

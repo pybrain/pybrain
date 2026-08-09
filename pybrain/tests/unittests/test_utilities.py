@@ -19,14 +19,23 @@
 Tests for Serializable
 ======================
 
-    >>> from cStringIO import StringIO
-    >>> s = StringIO()
+    >>> from io import BytesIO
+    >>> s = BytesIO()
     >>> p = P()
     >>> p.x = 2
     >>> p.saveToFileLike(s)
-    >>> s.seek(0)
+    >>> _ = s.seek(0)
     >>> q = P.loadFromFileLike(s)
     >>> q.x
+    2
+
+The same over a real file. Only the file-like variant used to be covered here,
+which is how a broken open() mode in loadFromFile went unnoticed:
+
+    >>> import os, tempfile
+    >>> path = os.path.join(tempfile.mkdtemp(), 'p.pkl')
+    >>> p.saveToFile(path)
+    >>> P.loadFromFile(path).x
     2
 
 
@@ -58,8 +67,10 @@ Tests for permuteToBlocks
 
 """
 
+__author__ = 'Marcus Grum'
 
-from scipy import array #@UnusedImport
+
+from numpy import array #@UnusedImport
 from pybrain.utilities import Serializable
 from pybrain.tests import runModuleTestSuite
 

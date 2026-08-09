@@ -2,7 +2,7 @@
 
 Test the forward and backward passes through a linear network.
 
-    >>> from scipy import array
+    >>> from numpy import array
     >>> from pybrain import LinearLayer
     >>> from pybrain.tools.shortcuts import buildNetwork
     >>> n = buildNetwork(2, 4, 3, bias = False, hiddenclass = LinearLayer, recurrent=True)
@@ -28,7 +28,7 @@ Verify that the inputs and outputs are proportional
 
 """
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from pybrain.tests import runModuleTestSuite
 

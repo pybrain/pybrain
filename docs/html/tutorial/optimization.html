@@ -1,55 +1,41 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en" data-content_root="../">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    
-    <title>Black-box Optimization &mdash; PyBrain v0.3 documentation</title>
-    <link rel="stylesheet" href="../_static/default.css" type="text/css" />
-    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '0.3',
-        COLLAPSE_MODINDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  true
-      };
-    </script>
-    <script type="text/javascript" src="../_static/jquery.js"></script>
-    <script type="text/javascript" src="../_static/doctools.js"></script>
-    <link rel="top" title="PyBrain v0.3 documentation" href="../index.html" />
-    <link rel="next" title="Reinforcement Learning" href="reinforcement-learning.html" />
-    <link rel="prev" title="Using Datasets" href="datasets.html" /> 
-  </head>
-  <body>
-    <div class="related">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="../genindex.html" title="General Index"
-             accesskey="I">index</a></li>
-        <li class="right" >
-          <a href="../modindex.html" title="Global Module Index"
-             accesskey="M">modules</a> |</li>
-        <li class="right" >
-          <a href="reinforcement-learning.html" title="Reinforcement Learning"
-             accesskey="N">next</a> |</li>
-        <li class="right" >
-          <a href="datasets.html" title="Using Datasets"
-             accesskey="P">previous</a> |</li>
-        <li><a href="../index.html">PyBrain v0.3 documentation</a> &raquo;</li> 
-      </ul>
-    </div>  
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Black-box Optimization &#8212; PyBrain 0.3.3 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <script src="../_static/documentation_options.js?v=d5a15cff"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Choosing a trainer" href="trainers.html" />
+    <link rel="prev" title="Using Datasets" href="datasets.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
 
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
-          <div class="body">
+          
+
+          <div class="body" role="main">
             
-  <div class="section" id="black-box-optimization">
-<span id="optimization"></span><h1>Black-box Optimization<a class="headerlink" href="#black-box-optimization" title="Permalink to this headline">¶</a></h1>
+  <section id="black-box-optimization">
+<span id="optimization"></span><h1>Black-box Optimization<a class="headerlink" href="#black-box-optimization" title="Link to this heading">¶</a></h1>
 <p>This tutorial will illustrate how to use the optimization algorithms in PyBrain.</p>
 <p>Very many practical problems can be framed as optimization problems: finding the best settings for a controller,
 minimizing the risk of an investment portfolio, finding a good strategy in a game, etc.
@@ -59,14 +45,14 @@ that maximizing (or minimize) a given <em>objective function</em>.</p>
 <p>The main categories of optimization problems are based
 on the kinds of sets the variables are chosen from:</p>
 <blockquote>
-<ul class="simple">
-<li>all real numbers: continuous optimization</li>
-<li>real numbers with bounds: constrained optimization</li>
-<li>integers: integer programming</li>
-<li>combinations of the above</li>
-<li>others, e.g. graphs</li>
+<div><ul class="simple">
+<li><p>all real numbers: continuous optimization</p></li>
+<li><p>real numbers with bounds: constrained optimization</p></li>
+<li><p>integers: integer programming</p></li>
+<li><p>combinations of the above</p></li>
+<li><p>others, e.g. graphs</p></li>
 </ul>
-</blockquote>
+</div></blockquote>
 <p>These can be further classified according to properties of the objective function
 (e.g. continuity, explicit access to partial derivatives, quadratic form, etc.).
 In black-box optimization the objective function is a black box,
@@ -74,219 +60,265 @@ i.e. there are no conditions about it.
 The optimization tools that PyBrain provides are all for the most general, black-box case.
 They fall into 2 groups:</p>
 <blockquote>
-<ul class="simple">
-<li><a title="pybrain.optimization.optimizer.BlackBoxOptimizer" class="reference external" href="../api/optimization/optimization.html#pybrain.optimization.optimizer.BlackBoxOptimizer"><tt class="xref docutils literal"><span class="pre">BlackBoxOptimizer</span></tt></a> are applicable to all kinds of variable sets</li>
-<li><a title="pybrain.optimization.optimizer.ContinuousOptimizer" class="reference external" href="../api/optimization/optimization.html#pybrain.optimization.optimizer.ContinuousOptimizer"><tt class="xref docutils literal"><span class="pre">ContinuousOptimizer</span></tt></a> can only be used for continuous optimization</li>
+<div><ul class="simple">
+<li><p><a class="reference internal" href="../api/optimization/optimization.html#pybrain.optimization.optimizer.BlackBoxOptimizer" title="pybrain.optimization.optimizer.BlackBoxOptimizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">BlackBoxOptimizer</span></code></a> are applicable to all kinds of variable sets</p></li>
+<li><p><a class="reference internal" href="../api/optimization/optimization.html#pybrain.optimization.optimizer.ContinuousOptimizer" title="pybrain.optimization.optimizer.ContinuousOptimizer"><code class="xref py py-class docutils literal notranslate"><span class="pre">ContinuousOptimizer</span></code></a> can only be used for continuous optimization</p></li>
 </ul>
-</blockquote>
+</div></blockquote>
 <p>We will introduce the optimization framework for the more restrictive kind first,
 because that case is simpler.</p>
-<div class="section" id="continuous-optimization">
-<h2>Continuous optimization<a class="headerlink" href="#continuous-optimization" title="Permalink to this headline">¶</a></h2>
-<p>Let&#8217;s start by defining a simple objective function for (<tt class="xref docutils literal"><span class="pre">numpy</span></tt> arrays of) continuous variables,
+<section id="continuous-optimization">
+<h2>Continuous optimization<a class="headerlink" href="#continuous-optimization" title="Link to this heading">¶</a></h2>
+<p>Let’s start by defining a simple objective function for (<code class="xref py py-mod docutils literal notranslate"><span class="pre">numpy</span></code> arrays of) continuous variables,
 e.g. the sum of squares:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span> <span class="nf">objF</span><span class="p">(</span><span class="n">x</span><span class="p">):</span> <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mf">2</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">array</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">objF</span><span class="p">(</span><span class="n">x</span><span class="p">):</span> <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">x</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>and an initial guess for where to start looking:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">x0</span> <span class="o">=</span> <span class="n">array</span><span class="p">([</span><span class="mf">2.1</span><span class="p">,</span> <span class="o">-</span><span class="mf">1</span><span class="p">])</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">x0</span> <span class="o">=</span> <span class="n">array</span><span class="p">([</span><span class="mf">2.1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">])</span>
 </pre></div>
 </div>
 <p>Now we can initialize one of the optimization algorithms,
-e.g. <tt class="xref docutils literal"><span class="pre">CMAES</span></tt>:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="k">from</span> <span class="nn">pybrain.optimization</span> <span class="k">import</span> <span class="n">CMAES</span>
+e.g. <a class="reference internal" href="../api/optimization/optimization.html#pybrain.optimization.CMAES" title="pybrain.optimization.distributionbased.cmaes.CMAES"><code class="xref py py-class docutils literal notranslate"><span class="pre">CMAES</span></code></a>:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pybrain.optimization</span><span class="w"> </span><span class="kn">import</span> <span class="n">CMAES</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">l</span> <span class="o">=</span> <span class="n">CMAES</span><span class="p">(</span><span class="n">objF</span><span class="p">,</span> <span class="n">x0</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>By default, all optimization algorithms <em>maximize</em> the objective function,
-but you can change this by setting the <tt class="xref docutils literal"><span class="pre">minimize</span></tt> attribute:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">l</span><span class="o">.</span><span class="n">minimize</span> <span class="o">=</span> <span class="bp">True</span>
+but you can change this by setting the <code class="xref py py-attr docutils literal notranslate"><span class="pre">minimize</span></code> attribute:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">l</span><span class="o">.</span><span class="n">minimize</span> <span class="o">=</span> <span class="kc">True</span>
 </pre></div>
 </div>
 <div class="admonition note">
-<p class="first admonition-title">Note</p>
-<p class="last">We could also have done that upon construction:
-<tt class="docutils literal"><span class="pre">CMAES(objF,</span> <span class="pre">x0,</span> <span class="pre">minimize</span> <span class="pre">=</span> <span class="pre">True)</span></tt></p>
+<p class="admonition-title">Note</p>
+<p>We could also have done that upon construction:
+<code class="docutils literal notranslate"><span class="pre">CMAES(objF,</span> <span class="pre">x0,</span> <span class="pre">minimize</span> <span class="pre">=</span> <span class="pre">True)</span></code></p>
 </div>
 <p>Stopping criteria can be algorithm-specific, but in addition,
 it is always possible to define the following ones:</p>
 <blockquote>
-<ul class="simple">
-<li>maximal number of evaluations</li>
-<li>maximal number of learning steps</li>
-<li>reaching a desired value</li>
+<div><ul class="simple">
+<li><p>maximal number of evaluations</p></li>
+<li><p>maximal number of learning steps</p></li>
+<li><p>reaching a desired value</p></li>
 </ul>
-</blockquote>
-<div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">l</span><span class="o">.</span><span class="n">maxEvaluations</span> <span class="o">=</span> <span class="mf">200</span>
+</div></blockquote>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">l</span><span class="o">.</span><span class="n">maxEvaluations</span> <span class="o">=</span> <span class="mi">200</span>
 </pre></div>
 </div>
-<p>Now that the optimizer is set up, all we need to use is the <tt class="xref docutils literal"><span class="pre">learn()</span></tt> method, which will
+<p>Now that the optimizer is set up, all we need to use is the <code class="xref py py-meth docutils literal notranslate"><span class="pre">learn()</span></code> method, which will
 attempt to optimize the variables until a stopping criterion is reached. It returns
 a tuple with the best evaluable (= array of variables) found, and the corresponding fitness:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">l</span><span class="o">.</span><span class="n">learn</span><span class="p">()</span>
-<span class="go">(array([ -1.59778097e-05,  -1.14434779e-03]), 1.3097871509722648e-06)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">l</span><span class="o">.</span><span class="n">learn</span><span class="p">()</span>
+<span class="gp">...</span>
 </pre></div>
 </div>
-</div>
-<div class="section" id="general-optimization-using-evolvable">
-<h2>General optimization: using <tt class="xref docutils literal"><span class="pre">Evolvable</span></tt><a class="headerlink" href="#general-optimization-using-evolvable" title="Permalink to this headline">¶</a></h2>
+</section>
+<section id="general-optimization-using-evolvable">
+<h2>General optimization: using <code class="xref py py-class docutils literal notranslate"><span class="pre">Evolvable</span></code><a class="headerlink" href="#general-optimization-using-evolvable" title="Link to this heading">¶</a></h2>
 <p>Our approach to doing optimization in the most general setting (no assumptions about the variables) is
-to let the user define a subclass of <tt class="xref docutils literal"><span class="pre">Evolvable</span></tt> that implements:</p>
+to let the user define a subclass of <code class="xref py py-class docutils literal notranslate"><span class="pre">Evolvable</span></code> that implements:</p>
 <blockquote>
-<ul class="simple">
-<li>a <tt class="xref docutils literal"><span class="pre">copy()</span></tt> operator,</li>
-<li>a method for generating random other points: <tt class="xref docutils literal"><span class="pre">randomize()</span></tt>,</li>
-<li><tt class="xref docutils literal"><span class="pre">mutate()</span></tt>, an operator that does a small step in search space, according to <em>some</em> distance metric,</li>
-<li>(optionally) a <tt class="xref docutils literal"><span class="pre">crossover()</span></tt> operator that produces <em>some</em> combination with other evolvables of the same class.</li>
+<div><ul class="simple">
+<li><p>a <code class="xref py py-meth docutils literal notranslate"><span class="pre">copy()</span></code> operator,</p></li>
+<li><p>a method for generating random other points: <code class="xref py py-meth docutils literal notranslate"><span class="pre">randomize()</span></code>,</p></li>
+<li><p><code class="xref py py-meth docutils literal notranslate"><span class="pre">mutate()</span></code>, an operator that does a small step in search space, according to <em>some</em> distance metric,</p></li>
+<li><p>(optionally) a <code class="xref py py-meth docutils literal notranslate"><span class="pre">crossover()</span></code> operator that produces <em>some</em> combination with other evolvables of the same class.</p></li>
 </ul>
-</blockquote>
+</div></blockquote>
 <p>The optimization algorithm is then initialized with an instance of this class
 and an objective function that can evaluate such instances.</p>
-<p>Here&#8217;s a minimalistic example of such a subclass with a single constrained variable
+<p>Here’s a minimalistic example of such a subclass with a single constrained variable
 (and a bias to do mutation steps toward larger values):</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="k">from</span> <span class="nn">random</span> <span class="k">import</span> <span class="n">random</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">from</span> <span class="nn">pybrain.structure.evolvables.evolvable</span> <span class="k">import</span> <span class="n">Evolvable</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">class</span> <span class="nc">SimpleEvo</span><span class="p">(</span><span class="n">Evolvable</span><span class="p">):</span>
-<span class="gp">... </span>    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mf">10</span><span class="p">))</span>
-<span class="gp">... </span>    <span class="k">def</span> <span class="nf">mutate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>      <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">random</span><span class="p">()</span> <span class="o">-</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">10</span><span class="p">))</span>
-<span class="gp">... </span>    <span class="k">def</span> <span class="nf">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>        <span class="k">return</span> <span class="n">SimpleEvo</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
-<span class="gp">... </span>    <span class="k">def</span> <span class="nf">randomize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>   <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mf">10</span><span class="o">*</span><span class="n">random</span><span class="p">()</span>
-<span class="gp">... </span>    <span class="k">def</span> <span class="nf">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>    <span class="k">return</span> <span class="s">&#39;&lt;-</span><span class="si">%.2f</span><span class="s">-&gt;&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">random</span><span class="w"> </span><span class="kn">import</span> <span class="n">random</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pybrain.structure.evolvables.evolvable</span><span class="w"> </span><span class="kn">import</span> <span class="n">Evolvable</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">SimpleEvo</span><span class="p">(</span><span class="n">Evolvable</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">mutate</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>      <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">random</span><span class="p">()</span> <span class="o">-</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>        <span class="k">return</span> <span class="n">SimpleEvo</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="nf">randomize</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>   <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="mi">10</span><span class="o">*</span><span class="n">random</span><span class="p">()</span>
+<span class="gp">... </span>    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>    <span class="k">return</span> <span class="s1">&#39;&lt;-</span><span class="si">%.2f</span><span class="s1">-&gt;&#39;</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>which can be optimized using, for example, <tt class="xref docutils literal"><span class="pre">HillClimber</span></tt>:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="k">from</span> <span class="nn">pybrain.optimization</span> <span class="k">import</span> <span class="n">HillClimber</span>
+<p>which can be optimized using, for example, <a class="reference internal" href="../api/optimization/optimization.html#pybrain.optimization.HillClimber" title="pybrain.optimization.hillclimber.HillClimber"><code class="xref py py-class docutils literal notranslate"><span class="pre">HillClimber</span></code></a>:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pybrain.optimization</span><span class="w"> </span><span class="kn">import</span> <span class="n">HillClimber</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">x0</span> <span class="o">=</span> <span class="n">SimpleEvo</span><span class="p">(</span><span class="mf">1.2</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">l</span> <span class="o">=</span> <span class="n">HillClimber</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">maxEvaluations</span> <span class="o">=</span> <span class="mf">50</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">l</span><span class="o">.</span><span class="n">learn</span><span class="p">()</span>
-<span class="go">(&lt;-10.00-&gt;, 10)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">l</span> <span class="o">=</span> <span class="n">HillClimber</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">maxEvaluations</span> <span class="o">=</span> <span class="mi">50</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">l</span><span class="o">.</span><span class="n">learn</span><span class="p">()</span>
+<span class="gp">...</span>
 </pre></div>
 </div>
-</div>
-<div class="section" id="optimization-in-reinforcement-learning">
-<h2>Optimization in Reinforcement Learning<a class="headerlink" href="#optimization-in-reinforcement-learning" title="Permalink to this headline">¶</a></h2>
+</section>
+<section id="optimization-in-reinforcement-learning">
+<h2>Optimization in Reinforcement Learning<a class="headerlink" href="#optimization-in-reinforcement-learning" title="Link to this heading">¶</a></h2>
 <p>This section illustrates how to use optimization algorithms in the reinforcement learning framework.</p>
 <p>As our objective function we use any episodic task, e.g:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="k">from</span> <span class="nn">pybrain.rl.environments.cartpole.balancetask</span> <span class="k">import</span> <span class="n">BalanceTask</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pybrain.rl.environments.cartpole.balancetask</span><span class="w"> </span><span class="kn">import</span> <span class="n">BalanceTask</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">task</span> <span class="o">=</span> <span class="n">BalanceTask</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>Then we construct a module that can interact with the task,
 for example a neural network controller,</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="k">from</span> <span class="nn">pybrain.tools.shortcuts</span> <span class="k">import</span> <span class="n">buildNetwork</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">net</span> <span class="o">=</span> <span class="n">buildNetwork</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">outdim</span><span class="p">,</span> <span class="mf">3</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">indim</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pybrain.tools.shortcuts</span><span class="w"> </span><span class="kn">import</span> <span class="n">buildNetwork</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">net</span> <span class="o">=</span> <span class="n">buildNetwork</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">outdim</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">task</span><span class="o">.</span><span class="n">indim</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>and we choose any optimization algorithm, e.g. a simple <tt class="xref docutils literal"><span class="pre">HillClimber</span></tt>.</p>
+<p>and we choose any optimization algorithm, e.g. a simple <code class="xref py py-class docutils literal notranslate"><span class="pre">HillClimber</span></code>.</p>
 <p>Now, we have 2 (equivalent) ways for connecting those:</p>
 <blockquote>
-<ol class="arabic">
-<li><dl class="first docutils">
-<dt>using the same syntax as before, where the task plays the role of the objective function directly:</dt>
-<dd><div class="first last highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">HillClimber</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">net</span><span class="p">,</span> <span class="n">maxEvaluations</span> <span class="o">=</span> <span class="mf">100</span><span class="p">)</span><span class="o">.</span><span class="n">learn</span><span class="p">()</span>
+<div><ol class="arabic">
+<li><dl>
+<dt>using the same syntax as before, where the task plays the role of the objective function directly:</dt><dd><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">HillClimber</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">net</span><span class="p">,</span> <span class="n">maxEvaluations</span> <span class="o">=</span> <span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">learn</span><span class="p">()</span>
 </pre></div>
 </div>
 </dd>
 </dl>
 </li>
-<li><dl class="first docutils">
-<dt>or, using the agent-based framework:</dt>
-<dd><div class="first last highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="k">from</span> <span class="nn">pybrain.rl.agents</span> <span class="k">import</span> <span class="n">OptimizationAgent</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">from</span> <span class="nn">pybrain.rl.experiments</span> <span class="k">import</span> <span class="n">EpisodicExperiment</span>
+<li><dl>
+<dt>or, using the agent-based framework:</dt><dd><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pybrain.rl.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">OptimizationAgent</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pybrain.rl.experiments</span><span class="w"> </span><span class="kn">import</span> <span class="n">EpisodicExperiment</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">agent</span> <span class="o">=</span> <span class="n">OptimizationAgent</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">HillClimber</span><span class="p">())</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">exp</span> <span class="o">=</span> <span class="n">EpisodicExperiment</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">agent</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">exp</span><span class="o">.</span><span class="n">doEpisodes</span><span class="p">(</span><span class="mf">100</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">exp</span><span class="o">.</span><span class="n">doEpisodes</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd>
 </dl>
 </li>
 </ol>
-</blockquote>
+</div></blockquote>
 <div class="admonition note">
-<p class="first admonition-title">Note</p>
+<p class="admonition-title">Note</p>
 <p>This is very similar to the typical (non-optimization) reinforcement learning setup,
-the key difference being the use of a <tt class="xref docutils literal"><span class="pre">LearningAgent</span></tt> instead of an <tt class="xref docutils literal"><span class="pre">OptimizationAgent</span></tt>.</p>
-<div class="last highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="k">from</span> <span class="nn">pybrain.rl.learners</span> <span class="k">import</span> <span class="n">ENAC</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="k">from</span> <span class="nn">pybrain.rl.agents</span> <span class="k">import</span> <span class="n">LearningAgent</span>
+the key difference being the use of a <code class="xref py py-class docutils literal notranslate"><span class="pre">LearningAgent</span></code> instead of an <code class="xref py py-class docutils literal notranslate"><span class="pre">OptimizationAgent</span></code>.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pybrain.rl.learners</span><span class="w"> </span><span class="kn">import</span> <span class="n">ENAC</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pybrain.rl.agents</span><span class="w"> </span><span class="kn">import</span> <span class="n">LearningAgent</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">agent</span> <span class="o">=</span> <span class="n">LearningAgent</span><span class="p">(</span><span class="n">net</span><span class="p">,</span> <span class="n">ENAC</span><span class="p">())</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">exp</span> <span class="o">=</span> <span class="n">EpisodicExperiment</span><span class="p">(</span><span class="n">task</span><span class="p">,</span> <span class="n">agent</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">exp</span><span class="o">.</span><span class="n">doEpisodes</span><span class="p">(</span><span class="mf">100</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">exp</span><span class="o">.</span><span class="n">doEpisodes</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
-</div>
-</div>
+</section>
+</section>
 
 
           </div>
+          
         </div>
       </div>
-      <div class="sphinxsidebar">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../index.html">
-              <img class="logo" src="../_static/pybrain_logo.gif" alt="Logo"/>
+              <img class="logo" src="../_static/pybrain_logo.gif" alt="Logo of PyBrain"/>
             </a></p>
-            <h3><a href="../index.html">Table Of Contents</a></h3>
-            <ul>
-<li><a class="reference external" href="">Black-box Optimization</a><ul>
-<li><a class="reference external" href="#continuous-optimization">Continuous optimization</a></li>
-<li><a class="reference external" href="#general-optimization-using-evolvable">General optimization: using <tt class="docutils literal"><span class="pre">Evolvable</span></tt></a></li>
-<li><a class="reference external" href="#optimization-in-reinforcement-learning">Optimization in Reinforcement Learning</a></li>
+<h1 class="logo"><a href="../index.html">PyBrain</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart/network.html">Building a Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart/dataset.html">Building a DataSet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart/training.html">Training your Network on your Dataset</a></li>
+</ul>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="netmodcon.html">Building Networks with Modules and Connections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fnn.html">Classification with Feed-Forward Neural Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="datasets.html">Using Datasets</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Black-box Optimization</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#continuous-optimization">Continuous optimization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#general-optimization-using-evolvable">General optimization: using <code class="xref py py-class docutils literal notranslate"><span class="pre">Evolvable</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#optimization-in-reinforcement-learning">Optimization in Reinforcement Learning</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="trainers.html">Choosing a trainer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="recurrent-layers.html">The recurrent layers, and what each gate buys</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lstm-blocks.html">Memory blocks: one cell or several?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reinforcement-learning.html">Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extending-structure.html">Extending PyBrain’s structure</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/fast-pybrain.html">Making PyBrain faster</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/ode.html">Using the physics environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/gymnasium.html">Running on Gymnasium environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/status.html">State of this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/faq.html">Frequently asked questions</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/structure/connections.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">connections</span></code> – Structural Components: Connections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/structure/evolvables.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">evolvable</span></code> – Container Component: Evolvable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/structure/modules.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">modules</span></code> – Structural Components: Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/structure/networks.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">networks</span></code> – Structural Components: Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/rl/actionvalues.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">actionvalues</span></code> – RL Components: ActionValues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/rl/agents.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">agents</span></code> – RL Components: Agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/rl/experiments.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">experiments</span></code> – RL Components: Experiments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/rl/explorers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">explorers</span></code> – RL Components: Explorers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/rl/learners.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">learners</span></code> – RL Components: Learners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/rl/tasks.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tasks</span></code> – RL Components: Tasks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/optimization/optimization.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">optimization</span></code> – Black-box Optimization Algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/datasets/classificationdataset.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">classification</span></code> – Datasets for Supervised Classification Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/datasets/importancedatasets.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">importance</span></code> – Datasets for Weighted Supervised Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/datasets/sequentialdataset.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sequential</span></code> – Dataset for Supervised Sequences Regression Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/datasets/superviseddataset.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">supervised</span></code> – Dataset for Supervised Regression Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/supervised/svm.html">Support Vector Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/supervised/trainers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">trainers</span></code> – Supervised Training for Networks and other Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/tools.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tools</span></code> – Some Useful Tools and Macros</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utilities.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">utilities</span></code> – Simple but useful Utility Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/supervised/knn/lsh/nearoptimal.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">nearoptimal</span></code> – Near Optimal Locality Sensitive Hashing</a></li>
 </ul>
 
-            <h4>Previous topic</h4>
-            <p class="topless"><a href="datasets.html"
-                                  title="previous chapter">Using Datasets</a></p>
-            <h4>Next topic</h4>
-            <p class="topless"><a href="reinforcement-learning.html"
-                                  title="next chapter">Reinforcement Learning</a></p>
-            <h3>This Page</h3>
-            <ul class="this-page-menu">
-              <li><a href="../_sources/tutorial/optimization.txt"
-                     rel="nofollow">Show Source</a></li>
-            </ul>
-          <div id="searchbox" style="display: none">
-            <h3>Quick search</h3>
-              <form class="search" action="../search.html" method="get">
-                <input type="text" name="q" size="18" />
-                <input type="submit" value="Go" />
-                <input type="hidden" name="check_keywords" value="yes" />
-                <input type="hidden" name="area" value="default" />
-              </form>
-              <p class="searchtip" style="font-size: 90%">
-              Enter search terms or a module, class or function name.
-              </p>
-          </div>
-          <script type="text/javascript">$('#searchbox').show(0);</script>
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="datasets.html" title="previous chapter">Using Datasets</a></li>
+      <li>Next: <a href="trainers.html" title="next chapter">Choosing a trainer</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="../genindex.html" title="General Index"
-             >index</a></li>
-        <li class="right" >
-          <a href="../modindex.html" title="Global Module Index"
-             >modules</a> |</li>
-        <li class="right" >
-          <a href="reinforcement-learning.html" title="Reinforcement Learning"
-             >next</a> |</li>
-        <li class="right" >
-          <a href="datasets.html" title="Using Datasets"
-             >previous</a> |</li>
-        <li><a href="../index.html">PyBrain v0.3 documentation</a> &raquo;</li> 
-      </ul>
-    </div>
     <div class="footer">
-      &copy; Copyright 2009, CogBotLab &amp; Idsia.
-      Last updated on Nov 12, 2009.
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 0.6.3.
+      &#169;2009, CogBotLab & IDSIA; 2022-2026, Marcus Grum.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/tutorial/optimization.txt"
+          rel="nofollow">Page source</a>
     </div>
+
+    
+
+    
   </body>
 </html>

@@ -102,8 +102,8 @@ class PolicyGradientLearner(DirectSearchLearner, DataSetLearner, ExploringLearne
     def learn(self):
         """ calls the gradient calculation function and executes a step in direction
             of the gradient, scaled with a small learning rate alpha. """
-        assert self.dataset != None
-        assert self.module != None
+        assert self.dataset is not None
+        assert self.module is not None
 
         # calculate the gradient with the specific function from subclass
         gradient = self.calculateGradient()

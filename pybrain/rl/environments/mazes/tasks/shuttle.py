@@ -1,6 +1,6 @@
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
-from scipy import array, zeros
+from numpy import array, zeros
 from random import random
 
 from .maze import MazeTask

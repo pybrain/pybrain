@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -_*-
 
-__author__ = 'Justin Bayer, bayer.justin@googlemail.com'
+__author__ = 'Justin Bayer, bayer.justin@googlemail.com and Marcus Grum'
 __version__ = '$Id$'
 
 
-from scipy import array
+from numpy import array
 
 from pybrain.structure.connections.connection import Connection
 from pybrain.utilities import permute

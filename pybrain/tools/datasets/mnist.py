@@ -1,6 +1,7 @@
+__author__ = 'Marcus Grum'
 import itertools
 import os
-import scipy
+import numpy
 import struct
 
 from pybrain.datasets import SupervisedDataSet
@@ -24,11 +25,11 @@ def images(filename):
     for _ in range(length):
         imagestring = fp.read(imagesize)
         image = struct.unpack('B' * imagesize, imagestring)
-        yield scipy.array(image)
+        yield numpy.array(image)
 
 
 def flaggedArrayByIndex(idx, length):
-    arr = scipy.zeros(length)
+    arr = numpy.zeros(length)
     arr[idx] = 1.
     return arr
 

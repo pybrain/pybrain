@@ -1,7 +1,9 @@
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
-from scipy import randn, zeros
-from scipy import random as rd, array
+from numpy import zeros
+from numpy import random as rd
+from numpy.random import randn
+from numpy import array
 from random import choice, random, gauss, shuffle, sample
 from numpy import ndarray
 

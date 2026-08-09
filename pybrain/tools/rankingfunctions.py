@@ -1,10 +1,10 @@
 """ Ranking functions that are used in Black-box optimization, or for selection. """
 
-__author__ = 'Daan Wierstra and Tom Schaul'
+__author__ = 'Daan Wierstra and Tom Schaul and Marcus Grum'
 
 from pybrain.utilities import Named
 from random import randint
-from scipy import zeros, argmax, array, power, exp, sqrt, var, zeros_like, arange, mean, log
+from numpy import zeros, argmax, array, power, exp, sqrt, var, zeros_like, arange, mean, log
 
 
 def rankedFitness(R):

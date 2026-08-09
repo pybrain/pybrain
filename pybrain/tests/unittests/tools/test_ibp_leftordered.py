@@ -1,6 +1,7 @@
 """
     >>> from pybrain.tools.ibp import leftordered
-    >>> from scipy import rand, array
+    >>> from numpy import array
+    >>> from numpy.random import rand
 
 Build a random binary matrix
 
@@ -20,7 +21,7 @@ Reordering columns does not
 
 """
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from pybrain.tests import runModuleTestSuite
 

@@ -13,7 +13,7 @@ A customized DataSet
 
 The ``SupervisedDataSet`` class is used for standard supervised learning. It
 supports input and target values, whose size we have to specify on object
-creation::
+creation:
 
    >>> from pybrain.datasets import SupervisedDataSet
    >>> ds = SupervisedDataSet(2, 1)
@@ -38,22 +38,22 @@ Examining the dataset
 ---------------------
 
 We now have a dataset that has 4 samples in it. We can check that with python's
-idiomatic way of checking the size of something::
+idiomatic way of checking the size of something:
 
    >>> len(ds)
    4
 
-We can also iterate over it in the standard way::
+We can also iterate over it in the standard way:
 
    >>> for inpt, target in ds:
-   ...   print inpt, target
+   ...   print(inpt, target)
    ...
    [ 0.  0.] [ 0.]
    [ 0.  1.] [ 1.]
    [ 1.  0.] [ 1.]
    [ 1.  1.] [ 0.]
 
-We can access the input and target field directly as arrays::
+We can access the input and target field directly as arrays:
 
    >>> ds['input']
    array([[ 0.,  0.],

@@ -1,8 +1,9 @@
 __author__ = ('Thomas Rueckstiess, ruecksti@in.tum.de'
-              'Justin Bayer, bayer.justin@googlemail.com')
+              'Justin Bayer, bayer.justin@googlemail.com'
+              ' and Marcus Grum')
 
 
-from scipy import zeros, asarray, sign, array, cov, dot, clip, ndarray
+from numpy import zeros, asarray, sign, array, cov, dot, clip, ndarray, sqrt
 from scipy.linalg import inv
 
 
@@ -170,4 +171,60 @@ class IRpropPlus(object):
         self.step[:] = pos_step + neg_step
         self.values[:] = positive * pos_update + negative * neg_update
 
+        return self.values
+
+
+class AdaptiveMoments(object):
+    """Adam, and RMSProp as the special case that drops the first moment.
+
+    The library's existing descenders keep at most one running quantity per
+    parameter: a momentum vector, or RProp's per-parameter step width. Adam
+    keeps two, a running mean of the gradient and a running mean of its square,
+    and divides the first by the root of the second. A parameter whose gradient
+    is consistently small in magnitude therefore still gets a full-sized step,
+    which is what makes it robust to badly scaled problems.
+
+    Sign convention follows the rest of this module: PyBrain's derivatives point
+    in the direction of *decreasing* error, so the update adds rather than
+    subtracts.
+
+    Setting `beta1` to zero removes the first moment and leaves RMSProp.
+    """
+
+    def __init__(self, alpha=0.001, beta1=0.9, beta2=0.999, epsilon=1e-8):
+        """
+        :key alpha: step size
+        :key beta1: decay of the running gradient mean; 0 gives RMSProp
+        :key beta2: decay of the running mean of the squared gradient
+        :key epsilon: guards the division when the second moment is tiny
+        """
+        self.alpha = alpha
+        self.beta1 = beta1
+        self.beta2 = beta2
+        self.epsilon = epsilon
+        self.values = None
+
+    def init(self, values):
+        assert isinstance(values, ndarray)
+        self.values = values.copy()
+        self.first = zeros(len(values))
+        self.second = zeros(len(values))
+        self.steps = 0
+
+    def __call__(self, gradient, error=None):
+        assert len(gradient) == len(self.values)
+        gradient = asarray(gradient)
+        self.steps += 1
+
+        self.first = self.beta1 * self.first + (1 - self.beta1) * gradient
+        self.second = (self.beta2 * self.second
+                       + (1 - self.beta2) * gradient ** 2)
+
+        # Both moments start at zero and are therefore biased towards it for
+        # the first few steps; dividing by what remains of the decay corrects
+        # that, and matters most at the very start where it is largest.
+        firstHat = self.first / (1 - self.beta1 ** self.steps)
+        secondHat = self.second / (1 - self.beta2 ** self.steps)
+
+        self.values += self.alpha * firstHat / (sqrt(secondHat) + self.epsilon)
         return self.values

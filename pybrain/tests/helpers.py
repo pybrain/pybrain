@@ -1,6 +1,6 @@
 from __future__ import print_function
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from os import unlink, getcwd
 import os.path
@@ -8,7 +8,8 @@ import profile
 import pstats
 import tempfile
 
-from scipy import randn, zeros
+from numpy import zeros
+from numpy.random import randn
 
 from pybrain.structure.networks.network import Network
 from pybrain.datasets import SequentialDataSet, SupervisedDataSet

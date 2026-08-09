@@ -1,5 +1,5 @@
 """
-    >>> from scipy import array
+    >>> from numpy import array
     >>> from pybrain.tests import epsilonCheck
 
 Trying to build a network with shared connections:
@@ -21,7 +21,7 @@ second towards the first:
 
 """
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 
 from pybrain.structure.networks.feedforward import FeedForwardNetwork

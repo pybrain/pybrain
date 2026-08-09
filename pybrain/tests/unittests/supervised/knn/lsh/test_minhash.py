@@ -3,7 +3,7 @@
 """
 Internal Tests:
 
-    >>> from scipy import array
+    >>> from numpy import array
     >>> from pybrain.supervised.knn.lsh.minhash import arrayPermutation
     >>> permutation = array([4, 3, 2, 1, 0])
     >>> permute = arrayPermutation(permutation)
@@ -78,6 +78,8 @@ Let's make a hash that returns nothing
     []
 
 """
+
+__author__ = 'Marcus Grum'
 
 from pybrain.tests import runModuleTestSuite
 

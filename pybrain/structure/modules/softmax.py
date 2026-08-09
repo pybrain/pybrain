@@ -1,7 +1,7 @@
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 
-import scipy
+import numpy
 
 from pybrain.structure.modules.neuronlayer import NeuronLayer
 from pybrain.tools.functions import safeExp
@@ -30,7 +30,7 @@ class PartialSoftmaxLayer(NeuronLayer):
 
     def _forwardImplementation(self, inbuf, outbuf):
         outbuf[:] = safeExp(inbuf)
-        outbuf.shape = scipy.size(outbuf) / self.slicelength, self.slicelength
+        outbuf.shape = numpy.size(outbuf) // self.slicelength, self.slicelength
         s = outbuf.sum(axis=1)
         outbuf = (outbuf.T / s).T.flatten()
 

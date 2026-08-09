@@ -1,7 +1,8 @@
-__author__ = 'Frank Sehnke, sehnke@in.tum.de'
+__author__ = 'Frank Sehnke, sehnke@in.tum.de and Marcus Grum'
 
 
-from scipy import random, zeros, ones, sqrt, exp, sin, cos, log
+from numpy import zeros, ones, sqrt, exp, sin, cos, log
+from numpy import random
 
 stND = zeros(1000)
 for i in range(1000):

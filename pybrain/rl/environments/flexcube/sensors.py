@@ -1,4 +1,4 @@
-__author__ = 'Frank Sehnke, sehnke@in.tum.de'
+__author__ = 'Frank Sehnke, sehnke@in.tum.de and Marcus Grum'
 
 #########################################################################
 # The sensors that are available for the FlexCube Environment
@@ -17,7 +17,7 @@ __author__ = 'Frank Sehnke, sehnke@in.tum.de'
 #
 #########################################################################
 
-from scipy import sqrt, zeros, array, clip, sin
+from numpy import sqrt, zeros, array, clip, sin
 
 # Class that bundles the different sensors defined by their names in sensorList
 class Sensors:

@@ -7,7 +7,7 @@ It is based on the work of Andoni and Indyk, 'Near-Optimal Hashing Algorithms
 for Approximate Nearest Neighbor in High Dimensions'."""
 
 
-__author__ = 'Justin Bayer, bayer.justin@googlemail.com'
+__author__ = 'Justin Bayer, bayer.justin@googlemail.com and Marcus Grum'
 
 
 import logging
@@ -16,14 +16,8 @@ from collections import defaultdict
 from heapq import nlargest
 from math import sqrt, log, ceil
 
-from scipy import array, dot, random, ones
-
-try:
-    # Python 2
-    from scipy import weave
-except ImportError:
-    # Python 3
-    pass
+from numpy import array, dot, einsum, ones
+from numpy import random
 
 
 class MultiDimHash(object):
@@ -114,47 +108,22 @@ class MultiDimHash(object):
             relative_point.append(rest)
         return array(hypercube_indices, dtype=int), array(relative_point)
 
-    def _findLocalBall_noinline(self, point):
-        """Return the index of the ball that the point lies in."""
-        for i, ball in enumerate(self.gridBalls):
-            distance = point - ball
-            if dot(distance.T, distance) <= self.radiusSquared:
-                return i
+    def _findLocalBall(self, point):
+        """Return the index of the first ball that the point lies in.
 
-    def _findLocalBall_inline(self, point):
-        """Return the index of the ball that the point lies in."""
-        balls = self.gridBalls
-        nBalls, dim = balls.shape #@UnusedVariable
-        radiusSquared = self.radiusSquared #@UnusedVariable
+        Returns None if the point lies in no ball at all.
 
-        code = """
-            #line 121 "nearoptimal.py"
-            return_val = -1;
-            for (long i = 0; i < nBalls; i++)
-            {
-                double distance = 0.0;
-                for (long j = 0; j < dim; j++)
-                {
-                    double diff = balls(i, j) - point(j);
-                    distance += diff * diff;
-                }
-                if (distance <= radiusSquared) {
-                    return_val = i;
-                    break;
-                }
-            }
+        All grid balls are tested at once: the Python loop this replaces used
+        to have a scipy.weave counterpart for speed, which is why the caller
+        was bound to the slow variant by hand. weave has been gone since SciPy
+        1.0, and vectorising is both faster and needs no compiler.
         """
-
-        variables = 'point', 'balls', 'nBalls', 'dim', 'radiusSquared',
-        result = weave.inline(
-            code,
-            variables,
-            type_converters=weave.converters.blitz,
-            compiler='gcc')
-
-        return result if result != -1 else None
-
-    _findLocalBall = _findLocalBall_noinline
+        difference = self.gridBalls - point
+        # einsum sums the squares row-wise without materialising the products
+        withinRadius = einsum('ij,ij->i', difference, difference) <= self.radiusSquared
+        # argmax gives the first True, or 0 when there is none at all
+        first = withinRadius.argmax()
+        return int(first) if withinRadius[first] else None
 
     def findBall(self, point):
         hypercube_index, relative_point = self._findHypercube(point)

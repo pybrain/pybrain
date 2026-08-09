@@ -1,7 +1,7 @@
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from random import random, choice
-from scipy import zeros
+from numpy import zeros
 
 from pybrain.utilities import Named
 from pybrain.rl.environments.environment import Environment

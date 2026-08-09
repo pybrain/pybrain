@@ -3,6 +3,10 @@
 Building a Network
 ==================
 
+.. testsetup::
+
+   from pybrain.tools.shortcuts import buildNetwork
+
 To go through the quickstart interactively, just fire up Python and we will make everything in
 the interpreter::
 
@@ -22,7 +26,7 @@ The buildNetwork Shortcut
 -------------------------
 
 Thus, there is a simple way to create networks, which is the ``buildNetwork``
-shortcut::
+shortcut:
 
    >>> from pybrain.tools.shortcuts import buildNetwork
    >>> net = buildNetwork(2, 3, 1)
@@ -36,10 +40,10 @@ Activating a Network
 --------------------
 
 The net is already initialized with random values - we can already calculate its
-output::
+output:
 
    >>> net.activate([2, 1])
-   array([-0.98646726])
+   array([...])
 
 For this we use the ``.activate()`` method, which expects a list, tuple or an
 array as input.
@@ -50,7 +54,7 @@ Examining the structure
 
 How can we examine the structure of our network somewhat closer? In PyBrain,
 every part of a network has a name by which you can access it. When building
-networks with the ``buildNetwork`` shortcut, the parts are named automatically::
+networks with the ``buildNetwork`` shortcut, the parts are named automatically:
 
    >>> net['in']
    <LinearLayer 'in'>
@@ -68,7 +72,7 @@ More sophisticated Networks
 Of course, we want more flexibility when building up networks. For instance, the
 hidden layer is constructed with the sigmoid squashing function per default:
 but in a lot of cases, this is not what we want. We can also supply different
-types of layers::
+types of layers:
 
    >>> from pybrain.structure import TanhLayer
    >>> net = buildNetwork(2, 3, 1, hiddenclass=TanhLayer)
@@ -76,14 +80,14 @@ types of layers::
    <TanhLayer 'hidden0'>
 
 There is more we can do. For example, we can also set a different class for
-the output layer::
+the output layer:
 
    >>> from pybrain.structure import SoftmaxLayer
    >>> net = buildNetwork(2, 3, 2, hiddenclass=TanhLayer, outclass=SoftmaxLayer)
    >>> net.activate((2, 3))
-   array([ 0.6656323,  0.3343677])
+   array([...])
 
-We can also tell the network to use a bias::
+We can also tell the network to use a bias:
 
    >>> net = buildNetwork(2, 3, 1, bias=True)
    >>> net['bias']

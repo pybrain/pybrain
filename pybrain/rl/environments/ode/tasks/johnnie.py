@@ -1,8 +1,8 @@
-__author__ = 'Frank Sehnke, sehnke@in.tum.de'
+__author__ = 'Frank Sehnke, sehnke@in.tum.de and Marcus Grum'
 
 from pybrain.rl.environments import EpisodicTask
 from pybrain.rl.environments.ode.sensors import * #@UnusedWildImport
-from scipy import  ones, tanh, clip
+from numpy import ones, tanh, clip
 
 #Basic class for all Johnnie tasks
 class JohnnieTask(EpisodicTask):

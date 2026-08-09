@@ -1,7 +1,7 @@
 # $Id$
-__author__ = 'Martin Felder and Frank Sehnke'
+__author__ = 'Martin Felder and Frank Sehnke and Marcus Grum'
 
-import math, imp
+import math, os.path
 from matplotlib.lines import Line2D
 from pylab import clf, plot, axes, show, xlabel, ylabel, savefig, ioff, draw_if_interactive
 
@@ -194,7 +194,8 @@ class MultilinePlotter:
         ylabel(yLabel)
         title(Title)
         if imgfile == None:
-            imgfile = imp.find_module('pybrain')[1] + "/tools/plotting/plot.png"
+            import pybrain
+            imgfile = os.path.dirname(pybrain.__file__) + "/tools/plotting/plot.png"
         savefig(imgfile)
         if popup:
             ioff()

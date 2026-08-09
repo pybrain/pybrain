@@ -1,8 +1,9 @@
 from __future__ import print_function
 
-__author__ = 'Tom Schaul, tom@idsia.ch and Daan Wiertra, daan@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Daan Wiertra, daan@idsia.ch and Marcus Grum'
 
-from scipy import zeros, array, mean, randn, exp, dot, argmax
+from numpy import zeros, array, mean, exp, dot, argmax
+from numpy.random import randn
 
 from pybrain.datasets import ReinforcementDataSet, ImportanceDataSet, SequentialDataSet
 from pybrain.supervised import BackpropTrainer

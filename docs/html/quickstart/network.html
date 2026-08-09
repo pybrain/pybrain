@@ -1,208 +1,236 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html>
 
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en" data-content_root="../">
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    
-    <title>Building a Network &mdash; PyBrain v0.3 documentation</title>
-    <link rel="stylesheet" href="../_static/default.css" type="text/css" />
-    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
-    <script type="text/javascript">
-      var DOCUMENTATION_OPTIONS = {
-        URL_ROOT:    '../',
-        VERSION:     '0.3',
-        COLLAPSE_MODINDEX: false,
-        FILE_SUFFIX: '.html',
-        HAS_SOURCE:  true
-      };
-    </script>
-    <script type="text/javascript" src="../_static/jquery.js"></script>
-    <script type="text/javascript" src="../_static/doctools.js"></script>
-    <link rel="top" title="PyBrain v0.3 documentation" href="../index.html" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Building a Network &#8212; PyBrain 0.3.3 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
+    <script src="../_static/documentation_options.js?v=d5a15cff"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Building a DataSet" href="dataset.html" />
-    <link rel="prev" title="Welcome to PyBrain’s documentation!" href="../index.html" /> 
-  </head>
-  <body>
-    <div class="related">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="../genindex.html" title="General Index"
-             accesskey="I">index</a></li>
-        <li class="right" >
-          <a href="../modindex.html" title="Global Module Index"
-             accesskey="M">modules</a> |</li>
-        <li class="right" >
-          <a href="dataset.html" title="Building a DataSet"
-             accesskey="N">next</a> |</li>
-        <li class="right" >
-          <a href="../index.html" title="Welcome to PyBrain’s documentation!"
-             accesskey="P">previous</a> |</li>
-        <li><a href="../index.html">PyBrain v0.3 documentation</a> &raquo;</li> 
-      </ul>
-    </div>  
+    <link rel="prev" title="Welcome to PyBrain’s documentation!" href="../index.html" />
+   
+  <link rel="stylesheet" href="../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
 
     <div class="document">
       <div class="documentwrapper">
         <div class="bodywrapper">
-          <div class="body">
+          
+
+          <div class="body" role="main">
             
-  <div class="section" id="building-a-network">
-<h1>Building a Network<a class="headerlink" href="#building-a-network" title="Permalink to this headline">¶</a></h1>
+  <section id="building-a-network">
+<h1>Building a Network<a class="headerlink" href="#building-a-network" title="Link to this heading">¶</a></h1>
 <p>To go through the quickstart interactively, just fire up Python and we will make everything in
 the interpreter:</p>
-<div class="highlight-python"><pre>$ python
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ python
 Python 2.5.2 (r252:60911, Sep 17 2008, 11:21:23)
 [GCC 4.0.1 (Apple Inc. build 5465)] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
-&gt;&gt;&gt;</pre>
+Type &quot;help&quot;, &quot;copyright&quot;, &quot;credits&quot; or &quot;license&quot; for more information.
+&gt;&gt;&gt;
+</pre></div>
 </div>
 <p>In PyBrain, networks are composed of Modules which are connected with
 Connections. You can think of a network as a directed acyclic graph, where the
 nodes are Modules and the edges are Connections. This makes PyBrain very
 flexible but it is also not necessary in all cases.</p>
-<div class="section" id="the-buildnetwork-shortcut">
-<h2>The buildNetwork Shortcut<a class="headerlink" href="#the-buildnetwork-shortcut" title="Permalink to this headline">¶</a></h2>
-<p>Thus, there is a simple way to create networks, which is the <tt class="docutils literal"><span class="pre">buildNetwork</span></tt>
+<section id="the-buildnetwork-shortcut">
+<h2>The buildNetwork Shortcut<a class="headerlink" href="#the-buildnetwork-shortcut" title="Link to this heading">¶</a></h2>
+<p>Thus, there is a simple way to create networks, which is the <code class="docutils literal notranslate"><span class="pre">buildNetwork</span></code>
 shortcut:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="k">from</span> <span class="nn">pybrain.tools.shortcuts</span> <span class="k">import</span> <span class="n">buildNetwork</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">net</span> <span class="o">=</span> <span class="n">buildNetwork</span><span class="p">(</span><span class="mf">2</span><span class="p">,</span> <span class="mf">3</span><span class="p">,</span> <span class="mf">1</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pybrain.tools.shortcuts</span><span class="w"> </span><span class="kn">import</span> <span class="n">buildNetwork</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">net</span> <span class="o">=</span> <span class="n">buildNetwork</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>This call returns a network that has two inputs, three hidden and a single
-output neuron. In PyBrain, these layers are <tt class="xref docutils literal"><span class="pre">Module</span></tt> objects and they are
-already connected with <tt class="xref docutils literal"><span class="pre">FullConnection</span></tt> objects.</p>
-</div>
-<div class="section" id="activating-a-network">
-<h2>Activating a Network<a class="headerlink" href="#activating-a-network" title="Permalink to this headline">¶</a></h2>
+output neuron. In PyBrain, these layers are <code class="xref py py-class docutils literal notranslate"><span class="pre">Module</span></code> objects and they are
+already connected with <code class="xref py py-class docutils literal notranslate"><span class="pre">FullConnection</span></code> objects.</p>
+</section>
+<section id="activating-a-network">
+<h2>Activating a Network<a class="headerlink" href="#activating-a-network" title="Link to this heading">¶</a></h2>
 <p>The net is already initialized with random values - we can already calculate its
 output:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">net</span><span class="o">.</span><span class="n">activate</span><span class="p">([</span><span class="mf">2</span><span class="p">,</span> <span class="mf">1</span><span class="p">])</span>
-<span class="go">array([-0.98646726])</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">net</span><span class="o">.</span><span class="n">activate</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="go">array([...])</span>
 </pre></div>
 </div>
-<p>For this we use the <tt class="docutils literal"><span class="pre">.activate()</span></tt> method, which expects a list, tuple or an
+<p>For this we use the <code class="docutils literal notranslate"><span class="pre">.activate()</span></code> method, which expects a list, tuple or an
 array as input.</p>
-</div>
-<div class="section" id="examining-the-structure">
-<h2>Examining the structure<a class="headerlink" href="#examining-the-structure" title="Permalink to this headline">¶</a></h2>
+</section>
+<section id="examining-the-structure">
+<h2>Examining the structure<a class="headerlink" href="#examining-the-structure" title="Link to this heading">¶</a></h2>
 <p>How can we examine the structure of our network somewhat closer? In PyBrain,
 every part of a network has a name by which you can access it. When building
-networks with the <tt class="docutils literal"><span class="pre">buildNetwork</span></tt> shortcut, the parts are named automatically:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">net</span><span class="p">[</span><span class="s">&#39;in&#39;</span><span class="p">]</span>
+networks with the <code class="docutils literal notranslate"><span class="pre">buildNetwork</span></code> shortcut, the parts are named automatically:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">net</span><span class="p">[</span><span class="s1">&#39;in&#39;</span><span class="p">]</span>
 <span class="go">&lt;LinearLayer &#39;in&#39;&gt;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">net</span><span class="p">[</span><span class="s">&#39;hidden0&#39;</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">net</span><span class="p">[</span><span class="s1">&#39;hidden0&#39;</span><span class="p">]</span>
 <span class="go">&lt;SigmoidLayer &#39;hidden0&#39;&gt;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">net</span><span class="p">[</span><span class="s">&#39;out&#39;</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">net</span><span class="p">[</span><span class="s1">&#39;out&#39;</span><span class="p">]</span>
 <span class="go">&lt;LinearLayer &#39;out&#39;&gt;</span>
 </pre></div>
 </div>
 <p>The hidden layers have numbers at the end in order to distinguish between those.</p>
-</div>
-<div class="section" id="more-sophisticated-networks">
-<h2>More sophisticated Networks<a class="headerlink" href="#more-sophisticated-networks" title="Permalink to this headline">¶</a></h2>
+</section>
+<section id="more-sophisticated-networks">
+<h2>More sophisticated Networks<a class="headerlink" href="#more-sophisticated-networks" title="Link to this heading">¶</a></h2>
 <p>Of course, we want more flexibility when building up networks. For instance, the
 hidden layer is constructed with the sigmoid squashing function per default:
 but in a lot of cases, this is not what we want. We can also supply different
 types of layers:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="k">from</span> <span class="nn">pybrain.structure</span> <span class="k">import</span> <span class="n">TanhLayer</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">net</span> <span class="o">=</span> <span class="n">buildNetwork</span><span class="p">(</span><span class="mf">2</span><span class="p">,</span> <span class="mf">3</span><span class="p">,</span> <span class="mf">1</span><span class="p">,</span> <span class="n">hiddenclass</span><span class="o">=</span><span class="n">TanhLayer</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">net</span><span class="p">[</span><span class="s">&#39;hidden0&#39;</span><span class="p">]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pybrain.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">TanhLayer</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">net</span> <span class="o">=</span> <span class="n">buildNetwork</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">hiddenclass</span><span class="o">=</span><span class="n">TanhLayer</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">net</span><span class="p">[</span><span class="s1">&#39;hidden0&#39;</span><span class="p">]</span>
 <span class="go">&lt;TanhLayer &#39;hidden0&#39;&gt;</span>
 </pre></div>
 </div>
 <p>There is more we can do. For example, we can also set a different class for
 the output layer:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="k">from</span> <span class="nn">pybrain.structure</span> <span class="k">import</span> <span class="n">SoftmaxLayer</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">net</span> <span class="o">=</span> <span class="n">buildNetwork</span><span class="p">(</span><span class="mf">2</span><span class="p">,</span> <span class="mf">3</span><span class="p">,</span> <span class="mf">2</span><span class="p">,</span> <span class="n">hiddenclass</span><span class="o">=</span><span class="n">TanhLayer</span><span class="p">,</span> <span class="n">outclass</span><span class="o">=</span><span class="n">SoftmaxLayer</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">net</span><span class="o">.</span><span class="n">activate</span><span class="p">((</span><span class="mf">2</span><span class="p">,</span> <span class="mf">3</span><span class="p">))</span>
-<span class="go">array([ 0.6656323,  0.3343677])</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">pybrain.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">SoftmaxLayer</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">net</span> <span class="o">=</span> <span class="n">buildNetwork</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">hiddenclass</span><span class="o">=</span><span class="n">TanhLayer</span><span class="p">,</span> <span class="n">outclass</span><span class="o">=</span><span class="n">SoftmaxLayer</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">net</span><span class="o">.</span><span class="n">activate</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="go">array([...])</span>
 </pre></div>
 </div>
 <p>We can also tell the network to use a bias:</p>
-<div class="highlight-python"><div class="highlight"><pre><span class="gp">&gt;&gt;&gt; </span><span class="n">net</span> <span class="o">=</span> <span class="n">buildNetwork</span><span class="p">(</span><span class="mf">2</span><span class="p">,</span> <span class="mf">3</span><span class="p">,</span> <span class="mf">1</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="bp">True</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">net</span><span class="p">[</span><span class="s">&#39;bias&#39;</span><span class="p">]</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">net</span> <span class="o">=</span> <span class="n">buildNetwork</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">net</span><span class="p">[</span><span class="s1">&#39;bias&#39;</span><span class="p">]</span>
 <span class="go">&lt;BiasUnit &#39;bias&#39;&gt;</span>
 </pre></div>
 </div>
 <p>This approach has of course some restrictions: for example, we can only
 construct a feedforward topology. But it is possible to create very
-sophisticated architectures with PyBrain, and it is also one of the library&#8217;s
+sophisticated architectures with PyBrain, and it is also one of the library’s
 strength to do so.</p>
-</div>
-</div>
+</section>
+</section>
 
 
           </div>
+          
         </div>
       </div>
-      <div class="sphinxsidebar">
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
         <div class="sphinxsidebarwrapper">
             <p class="logo"><a href="../index.html">
-              <img class="logo" src="../_static/pybrain_logo.gif" alt="Logo"/>
+              <img class="logo" src="../_static/pybrain_logo.gif" alt="Logo of PyBrain"/>
             </a></p>
-            <h3><a href="../index.html">Table Of Contents</a></h3>
-            <ul>
-<li><a class="reference external" href="">Building a Network</a><ul>
-<li><a class="reference external" href="#the-buildnetwork-shortcut">The buildNetwork Shortcut</a></li>
-<li><a class="reference external" href="#activating-a-network">Activating a Network</a></li>
-<li><a class="reference external" href="#examining-the-structure">Examining the structure</a></li>
-<li><a class="reference external" href="#more-sophisticated-networks">More sophisticated Networks</a></li>
+<h1 class="logo"><a href="../index.html">PyBrain</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Building a Network</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dataset.html">Building a DataSet</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training.html">Training your Network on your Dataset</a></li>
 </ul>
-</li>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial/intro.html">Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial/netmodcon.html">Building Networks with Modules and Connections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial/fnn.html">Classification with Feed-Forward Neural Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial/datasets.html">Using Datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial/optimization.html">Black-box Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial/trainers.html">Choosing a trainer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial/recurrent-layers.html">The recurrent layers, and what each gate buys</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial/lstm-blocks.html">Memory blocks: one cell or several?</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial/reinforcement-learning.html">Reinforcement Learning</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tutorial/extending-structure.html">Extending PyBrain’s structure</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/fast-pybrain.html">Making PyBrain faster</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/ode.html">Using the physics environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/gymnasium.html">Running on Gymnasium environments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/status.html">State of this fork</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/faq.html">Frequently asked questions</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../api/structure/connections.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">connections</span></code> – Structural Components: Connections</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/structure/evolvables.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">evolvable</span></code> – Container Component: Evolvable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/structure/modules.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">modules</span></code> – Structural Components: Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/structure/networks.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">networks</span></code> – Structural Components: Networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/rl/actionvalues.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">actionvalues</span></code> – RL Components: ActionValues</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/rl/agents.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">agents</span></code> – RL Components: Agents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/rl/experiments.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">experiments</span></code> – RL Components: Experiments</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/rl/explorers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">explorers</span></code> – RL Components: Explorers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/rl/learners.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">learners</span></code> – RL Components: Learners</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/rl/tasks.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tasks</span></code> – RL Components: Tasks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/optimization/optimization.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">optimization</span></code> – Black-box Optimization Algorithms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/datasets/classificationdataset.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">classification</span></code> – Datasets for Supervised Classification Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/datasets/importancedatasets.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">importance</span></code> – Datasets for Weighted Supervised Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/datasets/sequentialdataset.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">sequential</span></code> – Dataset for Supervised Sequences Regression Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/datasets/superviseddataset.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">supervised</span></code> – Dataset for Supervised Regression Training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/supervised/svm.html">Support Vector Machines</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/supervised/trainers.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">trainers</span></code> – Supervised Training for Networks and other Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/tools.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">tools</span></code> – Some Useful Tools and Macros</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/utilities.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">utilities</span></code> – Simple but useful Utility Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../api/supervised/knn/lsh/nearoptimal.html"><code class="xref py py-mod docutils literal notranslate"><span class="pre">nearoptimal</span></code> – Near Optimal Locality Sensitive Hashing</a></li>
 </ul>
 
-            <h4>Previous topic</h4>
-            <p class="topless"><a href="../index.html"
-                                  title="previous chapter">Welcome to PyBrain&#8217;s documentation!</a></p>
-            <h4>Next topic</h4>
-            <p class="topless"><a href="dataset.html"
-                                  title="next chapter">Building a DataSet</a></p>
-            <h3>This Page</h3>
-            <ul class="this-page-menu">
-              <li><a href="../_sources/quickstart/network.txt"
-                     rel="nofollow">Show Source</a></li>
-            </ul>
-          <div id="searchbox" style="display: none">
-            <h3>Quick search</h3>
-              <form class="search" action="../search.html" method="get">
-                <input type="text" name="q" size="18" />
-                <input type="submit" value="Go" />
-                <input type="hidden" name="check_keywords" value="yes" />
-                <input type="hidden" name="area" value="default" />
-              </form>
-              <p class="searchtip" style="font-size: 90%">
-              Enter search terms or a module, class or function name.
-              </p>
-          </div>
-          <script type="text/javascript">$('#searchbox').show(0);</script>
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="../index.html" title="previous chapter">Welcome to PyBrain’s documentation!</a></li>
+      <li>Next: <a href="dataset.html" title="next chapter">Building a DataSet</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
         </div>
       </div>
       <div class="clearer"></div>
     </div>
-    <div class="related">
-      <h3>Navigation</h3>
-      <ul>
-        <li class="right" style="margin-right: 10px">
-          <a href="../genindex.html" title="General Index"
-             >index</a></li>
-        <li class="right" >
-          <a href="../modindex.html" title="Global Module Index"
-             >modules</a> |</li>
-        <li class="right" >
-          <a href="dataset.html" title="Building a DataSet"
-             >next</a> |</li>
-        <li class="right" >
-          <a href="../index.html" title="Welcome to PyBrain’s documentation!"
-             >previous</a> |</li>
-        <li><a href="../index.html">PyBrain v0.3 documentation</a> &raquo;</li> 
-      </ul>
-    </div>
     <div class="footer">
-      &copy; Copyright 2009, CogBotLab &amp; Idsia.
-      Last updated on Nov 12, 2009.
-      Created using <a href="http://sphinx.pocoo.org/">Sphinx</a> 0.6.3.
+      &#169;2009, CogBotLab & IDSIA; 2022-2026, Marcus Grum.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.1.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="../_sources/quickstart/network.txt"
+          rel="nofollow">Page source</a>
     </div>
+
+    
+
+    
   </body>
 </html>

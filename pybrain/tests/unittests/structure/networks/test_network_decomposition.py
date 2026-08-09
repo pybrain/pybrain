@@ -49,9 +49,9 @@ Try writing it to an xml file, reread it and determine if it looks the same:
 
 """
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
-from scipy import ones
+from numpy import ones
 
 from pybrain.structure.networks import NeuronDecomposableNetwork
 from pybrain.tools.shortcuts import buildNetwork

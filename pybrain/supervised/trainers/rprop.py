@@ -1,9 +1,9 @@
 from __future__ import print_function
 
 # $Id$
-__author__ = 'Martin Felder'
+__author__ = 'Martin Felder and Marcus Grum'
 
-from scipy import sqrt
+from numpy import sqrt
 
 from pybrain.supervised.trainers import BackpropTrainer
 

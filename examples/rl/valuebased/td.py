@@ -1,12 +1,12 @@
 #!/usr/bin/env python
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum'
 
 """ This example demonstrates how to use the discrete Temporal Difference
 Reinforcement Learning algorithms (SARSA, Q, Q(lambda)) in a classical
 fully observable MDP maze task. The goal point is the top right free
 field. """
 
-from scipy import * #@UnusedWildImport
+from numpy import array
 import pylab
 
 from pybrain.rl.environments.mazes import Maze, MDPMazeTask

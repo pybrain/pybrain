@@ -1,0 +1,172 @@
+.. _recurrent-layers:
+
+The recurrent layers, and what each gate buys
+=============================================
+
+PyBrain has nine ways of building a gated recurrent layer. They differ in how
+many gates they spend per unit and in what those gates are allowed to do, and
+the useful question is never "which is best" but "what is this gate buying on
+my problem".
+
+This page lays them out, measures them on one task, and says plainly where the
+measurement does and does not separate them.
+
+
+The layers
+----------
+
+:class:`~pybrain.structure.modules.lstm.LSTMLayer`
+    Four gates per cell: input, forget, output, and the cell input itself.
+    The default, and the thing every other entry here is a variation on.
+    ``LSTMLayer(n, forgetgate=False)`` gives the 1997 cell, whose state is a
+    pure accumulator that never decays.
+
+:class:`~pybrain.structure.modules.lstm_coupled.CoupledLSTMLayer`
+    Ties forgetting to writing as ``f = 1 - i``. One gate fewer, and the state
+    can no longer both stay unwritten and never be cleared.
+
+:class:`~pybrain.structure.modules.lstm_multi_cell.MultiCellLSTMLayer`
+    Blocks whose cells share one set of gates, as in the original formulation.
+    Gating is paid for once per block rather than once per cell, so a block of
+    S cells takes ``3 + S`` inputs instead of ``4S``. See
+    :ref:`lstm-blocks` for the full treatment.
+
+:class:`~pybrain.structure.modules.gru.GRULayer`
+    Two gates, no separate cell state. Update decides how much of the previous
+    output survives; reset decides how much of it the candidate may see.
+
+:class:`~pybrain.structure.modules.mgu.MGULayer`
+    One gate, doing both of the GRU's jobs. The lower end of the family.
+
+:class:`~pybrain.structure.modules.lstm_layernorm.LayerNormLSTMLayer`
+    Normalises the gate pre-activations and the cell state across the units of
+    the layer, with a learnt gain and bias for each.
+
+:class:`~pybrain.structure.modules.lstm_zoneout.ZoneoutLSTMLayer`
+    Regularisation: with some probability a unit keeps its previous value
+    instead of its new one. Unlike dropout it leaves the backward path intact.
+
+:class:`~pybrain.structure.modules.lstm_projected.ProjectedLSTMLayer`
+    Puts a linear projection between the cells and the recurrence, so memory
+    can grow without the recurrent matrix growing quadratically with it.
+
+:class:`~pybrain.structure.modules.lstm_phased.PhasedLSTMLayer`
+    Gives each cell a learnt rhythm and updates it only while its time gate is
+    open. Takes the current time as an extra input.
+
+:class:`~pybrain.structure.modules.lstm_mogrifier.MogrifierLSTMLayer`
+    Lets the input and the previous output modulate each other multiplicatively
+    before the gate weights see either.
+
+
+One task, all of them
+---------------------
+
+Three values arrive at the first timestep and must be reproduced over eight
+steps. Every layer gets four units, so the comparison is at equal memory and
+unequal parameter count. Twenty seeds, 80 epochs of RPROP, held-out error.
+
+Every layer is compared against ``LSTMLayer`` on the *same* seeds, so the
+differences can be taken seed by seed, and the eight comparisons are
+Holm-corrected together. That correction is not decoration: eight uncorrected
+tests at the 5 % level find at least one difference by chance about a third of
+the time, and this table exists because an earlier version of this page
+reported three seeds without one and got an answer wrong.
+
+================  ======  =================  =======  =============
+Layer             Params  Held-out error     Diff     Verdict
+================  ======  =================  =======  =============
+Coupled (CIFG)    108     0.0132 +/- 0.0177  -0.0147  better
+LSTM no forget    108     0.0187 +/- 0.0146  -0.0092  (better)
+LSTM (reference)  140     0.0278 +/- 0.0118  --       --
+GRU               156     0.0282 +/- 0.0256  +0.0004  no difference
+MGU               108     0.0286 +/- 0.0200  +0.0007  no difference
+Multi-cell block  68      0.0363 +/- 0.0200  +0.0084  no difference
+Projected 4->2    110     0.0502 +/- 0.0164  +0.0224  worse
+Layer-normalised  180     0.0545 +/- 0.0134  +0.0267  worse
+Zoneout           140     0.0677 +/- 0.0133  +0.0399  worse
+================  ======  =================  =======  =============
+
+"better" and "worse" mark differences that survive the correction. The bracketed
+one is nominally significant (*p* = 0.033) and does not survive it, so it should
+be read as a hint and not a result.
+
+**One layer genuinely beats the standard cell here.** Coupling the input and
+forget gates halves the error at 77 % of the parameters (*p* = 0.0019). Dropping
+the forget gate entirely points the same way without clearing the correction.
+
+**The multi-cell block uses 49 % of the parameters for no measurable
+difference** (*p* = 0.073) -- the cheapest row in the table, and level with the
+reference.
+
+**Three layers are genuinely worse, and all three for reasons that are about
+this task rather than about the layer.** Zoneout is regularisation on a task
+with nothing to overfit. Layer normalisation normalises across four units,
+which is far too coarse a statistic; it is meant for layers an order of
+magnitude wider. The projection throws away capacity that this task has no
+surplus of.
+
+.. note::
+
+   An earlier version of this page reported three seeds without a test and
+   claimed that MGU, with its single gate, was ahead of the full LSTM. Over
+   twenty paired seeds it is not: 0.0286 against 0.0278, *p* = 0.88. At three
+   seeds it had come out at 0.0051, which is what a small sample does when it
+   is allowed to pick the winner from nine candidates. The coupled-gate half
+   of that claim held up; the MGU half did not.
+
+The script is ``examples/supervised/recurrent_layer_comparison.py``.
+
+
+Choosing
+--------
+
+Start with :class:`LSTMLayer`. It assumes least and is what the rest of the
+world means by an LSTM.
+
+Reach past it for a reason you can state:
+
+* a parameter or energy budget -- :class:`MultiCellLSTMLayer` or
+  :class:`ProjectedLSTMLayer` buy memory more cheaply;
+* a model that overfits -- :class:`ZoneoutLSTMLayer`;
+* a wide layer whose activations drift -- :class:`LayerNormLSTMLayer`;
+* irregular or multi-rate sampling -- :class:`PhasedLSTMLayer`;
+* a suspicion that four gates per unit is more than the task needs --
+  :class:`CoupledLSTMLayer` first, since it is the only layer measured here
+  that beat the standard cell; :class:`GRULayer` and :class:`MGULayer` were
+  level with it, not ahead.
+
+Two of them do not follow the usual wiring, and both say so in their own
+documentation: :class:`MogrifierLSTMLayer` takes the raw input rather than gate
+inputs, and :class:`PhasedLSTMLayer` needs one extra input carrying the time.
+Neither can be built by :func:`~pybrain.tools.shortcuts.buildNetwork`.
+
+All the others can:
+
+.. doctest::
+
+	>>> from pybrain.tools.shortcuts import buildNetwork
+	>>> from pybrain.structure import GRULayer, MGULayer, CoupledLSTMLayer
+	>>> for cls in (GRULayer, MGULayer, CoupledLSTMLayer):
+	...     net = buildNetwork(2, 3, 1, hiddenclass=cls)
+	...     print(cls.__name__, net.activate([1.0, 2.0]).shape)
+	GRULayer (1,)
+	MGULayer (1,)
+	CoupledLSTMLayer (1,)
+
+
+Gradients
+---------
+
+Every layer here is checked against numerical gradients, and the tests report
+how many seeds pass rather than asserting a single run, because the checker
+trips its own tolerance on random data now and then. The standard
+:class:`LSTMLayer` sets the bar at 6 of 8 on that harness; the layers added
+since meet or beat it.
+
+:class:`PhasedLSTMLayer` is checked differently, and its test says why: with
+its gate shut for most of a cycle it attenuates nearly everything, so most
+parameters end up with true gradients around 1e-9 where the standard relative
+measure compares two rounding errors. Every gradient above a noise floor is
+checked instead, and the count of those is asserted so the check cannot pass by
+testing nothing.

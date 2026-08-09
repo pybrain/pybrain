@@ -23,7 +23,7 @@ Tests for Construction of Module and Trainer
     ...     initialWeightRange = ( -0.01 , 0.01 ),
     ...     backprojectionFactor = 0.001,
     ...     mutationAlpha = 0.001,
-    ...     nBurstMutationEpochs = numpy.Infinity,
+    ...     nBurstMutationEpochs = numpy.inf,
     ...     wtRatio = 1./3.,
     ...     verbosity = 0)
 
@@ -41,7 +41,7 @@ Tests for Training and Applying
 
 
 
-__author__ = 'Michael Isik, isikmichael@gmx.net'
+__author__ = 'Michael Isik, isikmichael@gmx.net and Marcus Grum'
 
 from pybrain.tests import runModuleTestSuite
 

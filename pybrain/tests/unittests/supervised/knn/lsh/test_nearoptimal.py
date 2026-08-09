@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 """
-    >>> from scipy import array
+    >>> from numpy import array
     >>> from math import sqrt
     >>> from pybrain.tests import epsilonCheck
 
@@ -114,6 +114,8 @@ Example Usage:
 
 
 """
+
+__author__ = 'Marcus Grum'
 
 from pybrain.tests import runModuleTestSuite
 from pybrain.supervised.knn.lsh import nearoptimal

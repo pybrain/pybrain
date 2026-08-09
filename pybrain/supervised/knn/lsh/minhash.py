@@ -5,12 +5,12 @@
 spaces."""
 
 
-__author__ = 'Justin Bayer, bayer.justin@googlemail.com'
+__author__ = 'Justin Bayer, bayer.justin@googlemail.com and Marcus Grum'
 __version__ = '$Id$'
 
 
 from collections import defaultdict
-from scipy import array
+from numpy import array
 from numpy.random import permutation
 
 

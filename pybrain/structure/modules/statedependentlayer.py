@@ -1,7 +1,7 @@
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum'
 
-from scipy import random, asarray, zeros, dot
-
+from numpy import asarray, zeros, dot
+from numpy import random
 from pybrain.structure.modules.neuronlayer import NeuronLayer
 from pybrain.tools.functions import expln, explnPrime
 from pybrain.structure.parametercontainer import ParameterContainer
@@ -39,7 +39,7 @@ class StateDependentLayer(NeuronLayer, ParameterContainer):
             random.normal(0, expln(self.params), self.module.paramdim))
 
     def _forwardImplementation(self, inbuf, outbuf):
-        assert self.exploration != None
+        assert self.exploration is not None
         if not self.enabled:
             outbuf[:] = inbuf
         else:

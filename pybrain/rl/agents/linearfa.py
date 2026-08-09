@@ -1,10 +1,10 @@
 from __future__ import print_function
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from pybrain.rl.agents.logging import LoggingAgent
 from pybrain.utilities import drawIndex
-from scipy import array
+from numpy import array
 
 
 class LinearFA_Agent(LoggingAgent):

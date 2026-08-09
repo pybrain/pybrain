@@ -1,11 +1,11 @@
-__author__ = 'Frank Sehnke, sehnke@in.tum.de'
+__author__ = 'Frank Sehnke, sehnke@in.tum.de and Marcus Grum'
 
 from . import sensors
 import threading
 from pybrain.utilities import threaded
 from pybrain.tools.networking.udpconnection import UDPServer
 from pybrain.rl.environments.environment import Environment
-from scipy import ones, zeros, array, clip, arange, sqrt
+from numpy import ones, zeros, array, clip, arange, sqrt
 from time import sleep
 
 class FlexCubeEnvironment(Environment):

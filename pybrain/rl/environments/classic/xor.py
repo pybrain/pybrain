@@ -1,7 +1,7 @@
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from pybrain.rl.environments.episodic import EpisodicTask
-from scipy import array
+from numpy import array
 from random import randint, random
 
 

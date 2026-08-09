@@ -1,12 +1,12 @@
 from __future__ import print_function
 
-__author__ = 'Julian Togelius, julian@idsia.ch'
+__author__ = 'Julian Togelius, julian@idsia.ch and Marcus Grum'
 
 from pybrain.rl.environments import Environment
 from math import sqrt
 import socket
 import string
-from scipy import zeros
+from numpy import zeros
 
 class SimpleraceEnvironment(Environment):
 

@@ -1,8 +1,9 @@
 from __future__ import print_function
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
-from scipy import array, randn, ndarray, isinf, isnan, isscalar
+from numpy import array, ndarray, isinf, isnan, isscalar
+from numpy.random import randn
 import logging
 
 from pybrain.utilities import setAllArgs, abstractMethod, DivergenceError

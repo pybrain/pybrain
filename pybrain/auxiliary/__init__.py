@@ -1,3 +1,3 @@
-from pybrain.auxiliary.gradientdescent import GradientDescent
+from pybrain.auxiliary.gradientdescent import GradientDescent, AdaptiveMoments
 from pybrain.auxiliary.gaussprocess import GaussianProcess
 from pybrain.auxiliary.importancemixing import importanceMixing

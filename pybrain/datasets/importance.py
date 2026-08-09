@@ -1,8 +1,8 @@
 from __future__ import print_function
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
-from scipy import ones, dot
+from numpy import ones, dot
 
 from pybrain.datasets.sequential import SequentialDataSet
 from pybrain.utilities import fListToString

@@ -1,12 +1,12 @@
 #!/usr/bin/env python
 # generates some simple example data sets
-__author__ = "Martin Felder"
+__author__ = "Martin Felder and Marcus Grum"
 __version__ = '$Id$'
 
 import numpy as np
 from numpy.random import multivariate_normal, rand
-from scipy import diag
-from pylab import show, hold, plot
+from numpy import diag
+from pylab import show, plot
 
 from pybrain.datasets import ClassificationDataSet, SequenceClassificationDataSet
 
@@ -63,7 +63,7 @@ def generateNoisySines( npoints, nseq, noise=0.3 ):
     return DS
 
 def plotData(ds):
-    hold(True)
+    # hold() was removed in matplotlib 3.0; overlaying is the default now
     for c in range(ds.nClasses):
         here, _ = np.where(ds['class']==c)
         plot(ds['input'][here,0],ds['input'][here,1],'o')

@@ -1,6 +1,6 @@
 """
 
-    >>> from scipy import array, matrix
+    >>> from numpy import array, matrix
 
     >>> from pybrain.auxiliary.pca import makeCentered
 
@@ -121,7 +121,7 @@ Tests for probabilistic PCA
 """
 
 
-__author__ = 'Justin Bayer, bayerj@in.tum.de'
+__author__ = 'Justin Bayer, bayerj@in.tum.de and Marcus Grum'
 
 from pybrain.tests import runModuleTestSuite
 

@@ -1,7 +1,7 @@
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from pylab import figure, savefig, imshow, axes, axis, cm, show
-from scipy import array, amin, amax
+from numpy import array, amin, amax
 
 
 class ColorMap:

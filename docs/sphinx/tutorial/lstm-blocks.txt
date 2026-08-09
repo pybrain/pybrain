@@ -1,0 +1,213 @@
+.. _lstm-blocks:
+
+Memory blocks: one cell or several?
+===================================
+
+PyBrain offers two long short-term memory layers, and the difference between
+them is what a *block* is.
+
+:class:`~pybrain.structure.modules.lstm.LSTMLayer` builds blocks of one cell
+each. :class:`~pybrain.structure.modules.lstm_multi_cell.MultiCellLSTMLayer`
+builds blocks of several cells that share their gates -- the memory block of
+the original formulation. Both hold the same number of cells; they differ in
+how those cells are gated.
+
+.. doctest::
+
+	>>> from pybrain.structure import LSTMLayer, MultiCellLSTMLayer
+	>>> LSTMLayer(3).indim, LSTMLayer(3).outdim
+	(12, 3)
+	>>> MultiCellLSTMLayer(3, 1).indim, MultiCellLSTMLayer(3, 1).outdim
+	(6, 3)
+
+Three cells either way. The single-cell version needs twelve inputs -- four per
+cell, being the cell input and its three gates. The multi-cell block needs six:
+three cell inputs plus one input gate, one forget gate and one output gate for
+all of them together.
+
+``cells=1`` makes the two coincide, which is worth knowing when comparing them:
+
+.. doctest::
+
+	>>> MultiCellLSTMLayer(1, 3).indim, MultiCellLSTMLayer(1, 3).outdim
+	(12, 3)
+
+
+What the sharing costs and buys
+-------------------------------
+
+A shared gate cannot be opened for one cell and closed for another. The cells
+of a block are written together, kept together and read together; only their
+cell inputs differ. That is a restriction, and how much it costs is a question
+for measurement rather than argument.
+
+Two tasks put it to the test. Both give the network *n* values to remember over
+eight timesteps, and both layers get *n* cells, so the comparison is at equal
+memory and unequal parameter count:
+
+**Jointly gated.** All values arrive at the first timestep and are asked for
+thereafter. One gating decision covers all of them -- exactly what a shared
+gate expresses.
+
+**Separately gated.** Value *i* arrives at timestep *i*. The cells now have to
+be written at different moments, which a shared input gate cannot do.
+
+Measured on *held-out* sequences over ten seeds, 120 epochs of RPROP:
+
+================  =====  ===========================  ===========================
+Task              Cells  Single-cell blocks           One multi-cell block
+================  =====  ===========================  ===========================
+Jointly gated     3      93 par., 0.0326 +/- 0.0125   51 par., 0.0393 +/- 0.0132
+Jointly gated     5      245 par., 0.0423 +/- 0.0098  113 par., 0.0530 +/- 0.0199
+Separately gated  3      93 par., 0.0413 +/- 0.0104   51 par., 0.0451 +/- 0.0113
+Separately gated  5      245 par., 0.0517 +/- 0.0069  113 par., 0.0586 +/- 0.0100
+================  =====  ===========================  ===========================
+
+Two things to read out of that table, and they are of different kinds.
+
+**The parameter saving is exact.** 55 % of the parameters at three cells, 46 %
+at five, and the advantage grows with the cell count, because gating is paid
+for once per block rather than once per cell. This holds by construction, for
+any task, and needs no experiment.
+
+**The error cost is small, real, and smaller than a single condition can
+measure.** Each spread above is wide enough to swallow the gap beside it, and
+on that basis one would call the four comparisons ties. They are not. The seeds
+are *paired* -- seed *k* gives both layers the same sequences -- so the
+difference can be taken seed by seed, which is far more sensitive. Done that
+way, the multi-cell block is behind in all four, and in one of them (separately
+gated, five cells) significantly so at *p* = 0.037, though that does not
+survive correcting for the number of comparisons made.
+
+The evidence is in the consistency rather than in any one result. Extending the
+comparison to a block-size sweep -- six cells arranged as 6x1, 3x2, 2x3 and
+1x6 -- gives ten paired comparisons in total, and sharing comes out worse in
+nine of them. A fair coin does that with probability 0.021.
+
+So: a small penalty for sharing, present everywhere, too small for ten seeds
+per condition to pin down, against a parameter count reduced by up to 56 %.
+That is a trade, not a free choice -- but a mild one.
+
+
+Spending the saving instead
+---------------------------
+
+The comparison above holds the *cell count* equal, which is what isolates the
+effect of sharing. It is not the comparison you usually face. A parameter or
+energy budget is the thing that is fixed in practice, and the cell count is
+what you choose.
+
+Asked that way the answer changes sign. ``LSTMLayer(5)`` costs 245 parameters
+here. A shared-gate block of nine cells costs 225 -- **8 % less for nearly
+twice the memory**, because gating is paid for once per block:
+
+================  ===============  =====  =============  ========  =======
+Task              Layer            Cells  Par. (budget)  Held-out  Diff
+================  ===============  =====  =============  ========  =======
+Jointly gated     LSTMLayer(5)     5      245 (100 %)    0.0423    --
+                  MultiCell(6, 1)  6      138 (56 %)     0.0380    -0.0043
+                  MultiCell(9, 1)  9      225 (92 %)     0.0234    -0.0188
+Separately gated  LSTMLayer(5)     5      245 (100 %)    0.0517    --
+                  MultiCell(6, 1)  6      138 (56 %)     0.0523    +0.0006
+                  MultiCell(9, 1)  9      225 (92 %)     0.0491    -0.0026
+================  ===============  =====  =============  ========  =======
+
+On the jointly gated task the nine-cell block reaches **45 % lower error on
+8 % fewer parameters**, and the paired confidence interval lies entirely below
+zero (*p* = 0.0008) -- this one is not a near miss. On the separately gated
+task it is ahead too, though there the margin stays within the noise.
+
+Turning it around: how few cells suffice? Sweeping a single block from three
+to nine cells, the point from which nothing larger is measurably behind the
+reference is **six cells at 138 parameters -- 56 % of the budget**, on both
+tasks. In other words, roughly **44 % of the parameters can be dropped**
+without this experiment being able to detect a difference.
+
+Two cautions, both important:
+
+* An interval containing zero means equality was not ruled out, not that it
+  holds. At ten seeds those intervals are wide, and 44 % is where this
+  experiment stops being able to tell -- not where a difference stops being.
+* Fewer parameters means less arithmetic per timestep, which is a *proxy* for
+  energy and not a measurement of it. An elementwise layer also vectorises
+  more readily than a block-structured one, which pushes the other way.
+
+The two sections do not contradict each other. At equal cells, sharing costs a
+little. At equal cost, sharing buys cells, and the cells are worth more than
+the sharing costs.
+
+.. note::
+
+   An earlier version of this page reported final *training* error over three
+   runs and concluded that the multi-cell block was slightly ahead on the
+   jointly gated task. That was measuring how well each network fitted data it
+   had already seen, which is a different question. On held-out sequences the
+   ordering reverses and the difference vanishes into the seed noise. The table
+   above replaces those figures.
+
+``examples/supervised/lstm_block_comparison.py`` runs a shortened version of
+this comparison -- three seeds and 80 epochs, a few minutes rather than an hour.
+It prints the spread alongside every mean and says outright when a gap is
+smaller than it, so its last digits will differ from the table while its
+conclusion does not.
+
+
+Choosing between them
+---------------------
+
+It depends on which of the two comparisons above matches your situation.
+
+**If the cell count is what you fix**, use :class:`LSTMLayer`. Independent
+gating is the safer default, it commits to nothing about which cells belong
+together, and it was ahead in nine of ten comparisons at equal capacity.
+
+**If a parameter, memory or energy budget is what you fix** -- which is the
+more common case -- :class:`MultiCellLSTMLayer` is worth trying, and give it
+the extra cells the saving pays for. Sizing it to match rather than undercut
+the budget is the whole point; a shared-gate block with the *same* cell count
+as the layer it replaces gives away its only advantage.
+
+The grouping argument -- that a block suits quantities gated as one, such as
+the components of a position or the fields of one observation -- is a plausible
+reason to reach for this layer, but these tasks did not confirm it: the
+advantage showed up regardless of whether the values were gated together, and
+was in fact larger where they were. Treat it as a hypothesis about your data
+rather than as something measured here.
+
+Two cautions on how far the table above carries. The networks in it have
+between 51 and 245 parameters and the sequences are eight steps long; nothing
+there speaks to larger models, where a wrong grouping has more room to hurt.
+And both tasks are constructed, differing in one property by design. Where a
+real task falls between them is not something these two can tell you.
+
+Both take ``peepholes=True``, which lets the gates see the cell states they
+control. In the multi-cell block each gate sees every state in its block and
+sums what it sees, so one peephole weight is learnt per cell per gate.
+
+.. doctest::
+
+	>>> layer = MultiCellLSTMLayer(3, 2, peepholes=True)
+	>>> layer.paramdim            # 3 gates x 2 blocks x 3 cells
+	18
+
+
+A note on where this comes from
+-------------------------------
+
+Multi-cell memory blocks are not a new architecture. They are the original one:
+Hochreiter and Schmidhuber describe blocks of *S* cells sharing gates in the
+1997 paper that introduced LSTM, and *S* = 1 is the special case. Most later
+work, and every current framework, uses *S* = 1 -- which is what PyBrain
+implemented and what :class:`LSTMLayer` still is.
+
+The result above is not new either. Table 1 of that same 1997 paper compares
+four blocks of one cell (264 weights) against three blocks of two cells
+(276 weights) on the embedded Reber grammar, and the multi-cell arrangement
+reaches the criterion in 21 730 sequence presentations against 39 740 -- about
+1.8 times faster, at nearly the same weight count. The measurements on this
+page agree with that, twenty-nine years later, on different tasks and with
+held-out error instead of training time.
+
+What :class:`MultiCellLSTMLayer` adds to this library is the general case that
+was missing from it -- not a new idea about recurrent networks, and not a new
+finding about them either.

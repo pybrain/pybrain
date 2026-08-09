@@ -1,9 +1,9 @@
 from __future__ import print_function
 
-__author__ = "Tom Schaul, tom@idsia.ch"
+__author__ = "Tom Schaul, tom@idsia.ch and Marcus Grum"
 
 
-from scipy import median
+from numpy import median
 
 class AdaptiveResampler(object):
     """ A simplified version of the uncertainty handling method described in
@@ -44,7 +44,7 @@ class AdaptiveResampler(object):
     
 def testnes():
     from pybrain.optimization.distributionbased.xnes import XNES
-    from scipy import ones
+    from numpy import ones
     from random import gauss    
     import pylab  
     noise = 0.1

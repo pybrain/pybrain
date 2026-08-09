@@ -1,10 +1,11 @@
 from __future__ import print_function
 
-__author__ = 'Frank Sehnke, sehnke@in.tum.de'
+__author__ = 'Frank Sehnke, sehnke@in.tum.de and Marcus Grum'
 
 from pybrain.rl.environments import EpisodicTask
 from pybrain.rl.environments.ode.sensors import SpecificBodyPositionSensor
-from scipy import tanh, zeros, array, random, sqrt, asarray
+from numpy import tanh, zeros, array, sqrt, asarray
+from numpy import random
 
 
 #Basic class for all ccrl tasks

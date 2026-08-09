@@ -1,0 +1,135 @@
+.. _trainers:
+
+Choosing a trainer
+==================
+
+Four trainers do supervised gradient learning in PyBrain. They differ only in
+how an accumulated gradient becomes a parameter update -- the forward pass,
+backpropagation through time and the dataset handling are the same code in all
+four.
+
+:class:`~pybrain.supervised.trainers.backprop.BackpropTrainer`
+    Stochastic gradient descent, with momentum, weight decay and a decaying
+    learning rate. Updates per pattern by default, or once per epoch with
+    ``batchlearning=True``.
+
+:class:`~pybrain.supervised.trainers.rprop.RPropMinusTrainer`
+    Ignores the gradient's magnitude and adapts a step width per parameter from
+    its sign alone. Very effective, and a full-batch method: the sign has to be
+    reliable, which it is not on small batches.
+
+:class:`~pybrain.supervised.trainers.adam.AdamTrainer`
+    Keeps a running mean of the gradient and a running mean of its square, and
+    steps proportionally to the first over the root of the second.
+
+:class:`~pybrain.supervised.trainers.adam.RMSPropTrainer`
+    Adam without the first moment. One running vector fewer, and without the
+    smoothing the gradient mean provides.
+
+
+Why Adam is not sensitive to scaling
+------------------------------------
+
+Both moments start at zero and are corrected for that bias, which has a
+consequence that is easy to check and explains most of what the method is for:
+
+.. doctest::
+
+	>>> from pybrain.auxiliary import AdaptiveMoments
+	>>> from numpy import array, zeros
+	>>> def firstStep(gradient, alpha=0.1):
+	...     descent = AdaptiveMoments(alpha=alpha)
+	...     descent.init(zeros(len(gradient)))
+	...     return descent(array(gradient)).round(6)
+	>>> firstStep([1.0, -1.0])
+	array([ 0.1, -0.1])
+	>>> firstStep([1e-2, -1e6])
+	array([ 0.1, -0.1])
+
+A gradient of a hundredth and one of a million move the same distance. Plain
+gradient descent would move by a hundredth of alpha and by a million times it,
+which is why its learning rate has to be chosen for the problem and Adam's
+mostly does not.
+
+The scale-freeness has a floor. Epsilon guards the division, so a gradient near
+epsilon is no longer large by comparison and the step shrinks:
+
+.. doctest::
+
+	>>> firstStep([1e-8])
+	array([ 0.05])
+
+At a gradient of epsilon the step is half of alpha. That is deliberate -- it
+keeps a parameter with no real gradient from being moved a full step by noise
+-- but epsilon has to sit below the gradients that matter.
+
+
+What to pick
+------------
+
+**No learning rate to tune:** :class:`RPropMinusTrainer`. That is its real
+advantage, and it is a large one. It is not, however, unbeatable even in the
+full-batch setting it assumes: on the recall task below Adam reaches 0.0040
+against its 0.0245, over twenty paired seeds with the interval well clear of
+zero (*p* < 0.0001).
+
+**Anything with sampling noise, or a model of any size:**
+:class:`AdamTrainer`. Note its default step size of 0.001 is meant for large
+problems. On a four-sample task like XOR it is too cautious to finish in a few
+hundred epochs, and 0.01 to 0.05 is the sensible range:
+
+.. doctest::
+
+	>>> import contextlib, io
+	>>> from numpy import random
+	>>> from pybrain.datasets import SupervisedDataSet
+	>>> from pybrain.tools.shortcuts import buildNetwork
+	>>> from pybrain.supervised import AdamTrainer
+	>>> data = SupervisedDataSet(2, 1)
+	>>> for a in (0.0, 1.0):
+	...     for b in (0.0, 1.0):
+	...         data.addSample([a, b], [float(a != b)])
+	>>> random.seed(0)
+	>>> net = buildNetwork(2, 4, 1, bias=True)
+	>>> trainer = AdamTrainer(net, alpha=0.05, dataset=data)
+	>>> with contextlib.redirect_stdout(io.StringIO()):
+	...     for _ in range(400):
+	...         error = trainer.train()
+	>>> bool(error < 1e-6)
+	True
+
+**A reason to avoid the extra running vector:** :class:`RMSPropTrainer`.
+It improves on plain gradient descent without matching Adam.
+
+**Teaching, or a baseline:** :class:`BackpropTrainer`, which is the only one
+here whose update fits in a line.
+
+Measured
+--------
+
+Twenty seeds, every trainer on the same starting networks so the comparisons
+can be paired, each compared against plain :class:`BackpropTrainer` and
+Holm-corrected together. Two tasks: XOR, and the eight-step recall task from
+:ref:`recurrent-layers` with an LSTM layer, because the update rule is
+independent of what produced the gradient and a library used mostly for
+sequences should be measured on one.
+
+====================  ================  ==================
+Trainer               XOR               Recall (held-out)
+====================  ================  ==================
+Adam (alpha 0.05)     **0.00000**       **0.00395**
+RPROP-                **0.00000**       0.02446
+RMSProp (alpha 0.01)  0.00439           0.01232
+Backprop (lr 0.1)     0.06169           0.03545
+Backprop (default)    0.12384           0.06971
+====================  ================  ==================
+
+All four beat plain backpropagation at its default rate on both tasks, and all
+four survive the correction. The ordering between them differs by task, which
+is the reason for showing two: on XOR RProp and Adam are exactly level, and on
+the recurrent task Adam is ahead of RProp by more than the seed-to-seed
+variation.
+
+One number is worth not over-reading. The two zeros on XOR are exact -- both
+trainers drive a four-sample problem to machine precision -- so the task has
+stopped discriminating between them rather than found them equal.

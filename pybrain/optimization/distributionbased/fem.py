@@ -1,8 +1,9 @@
 from __future__ import print_function
 
-__author__ = 'Daan Wierstra and Tom Schaul'
+__author__ = 'Daan Wierstra and Tom Schaul and Marcus Grum'
 
-from scipy import dot, rand, ones, eye, zeros, outer, isnan, multiply, argmax, product, log
+from numpy import dot, ones, eye, zeros, outer, isnan, multiply, argmax, prod, log
+from numpy.random import rand
 from numpy.random import normal, multivariate_normal
 from numpy import sort
 from scipy.stats import norm
@@ -123,7 +124,7 @@ class FEM(DistributionBasedOptimizer):
         densities = zeros(self.numberOfCenters)
         for c in range(self.numberOfCenters):
             if self.diagonalOnly:
-                pdf = product([norm.pdf(x, self.mus[c][i], self.sigmas[c][i]) for i, x in enumerate(sample)])
+                pdf = prod([norm.pdf(x, self.mus[c][i], self.sigmas[c][i]) for i, x in enumerate(sample)])
             else:
                 pdf = multivariateNormalPdf(sample, self.mus[c], self.sigmas[c])
             if pdf > 1e40:

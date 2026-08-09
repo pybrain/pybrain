@@ -1,8 +1,8 @@
 # some utility code for nicely plotting 3D images of function fitness landscapes.
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
-from scipy import zeros, r_, cos, sin, pi, array, dot, sqrt, diag
+from numpy import zeros, r_, cos, sin, pi, array, dot, sqrt, diag
 from scipy.linalg import svd
 from pylab import figure, plot, show, meshgrid, contour, savefig, colorbar
 from pybrain.rl.environments.functions import FunctionEnvironment

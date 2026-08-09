@@ -1,23 +1,23 @@
 # -*- coding: utf-8 -*-
 
 """
-    >>> from scipy import array
+    >>> from numpy import array
     >>> from pybrain import datasets
     >>> from copy import deepcopy
     >>> d = datasets.dataset.DataSet()
     >>> d.addField('input', 2)
     >>> type(d.data['input'])
-	<type 'numpy.ndarray'>
-	
+    <class 'numpy.ndarray'>
+
     >>> len(d.data['input'])
     0
-	
+
     >>> x, y = d.data['input'].shape
-	>>> str(x)
-	0
-	>>> str(y)
-    2
-	
+    >>> str(x)
+    '0'
+    >>> str(y)
+    '2'
+
 Build up a DataSet for testing:
 
     >>> d.append('input', (array((0, 0))))
@@ -58,8 +58,6 @@ Build up a DataSet for testing:
 
 Serialization
 =============
-
-    >>> from cStringIO import StringIO
 
 
 UnsupervisedDataSet
@@ -140,17 +138,17 @@ ReinforcementDataSet
 """
 
 
-__author__ = 'Justin Bayer, bayerj@in.tum.de'
+__author__ = 'Justin Bayer, bayerj@in.tum.de and Marcus Grum'
 
 
-from io import StringIO
+from io import BytesIO
 
 from pybrain.tests import runModuleTestSuite
 
 
 def saveInvariant(dataset):
     # Save and reconstruct
-    s = StringIO()
+    s = BytesIO()
     dataset.saveToFileLike(s)
     s.seek(0)
     reconstructed = dataset.__class__.loadFromFileLike(s)

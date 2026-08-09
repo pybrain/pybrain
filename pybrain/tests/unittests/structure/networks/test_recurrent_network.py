@@ -39,9 +39,9 @@ Set all the weights to one, and the recurrent one to 0.5, and then do some check
     0.0
 
 """
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
-from scipy import ones #@UnusedImport
+from numpy import ones #@UnusedImport
 from pybrain import FullConnection
 from pybrain.tools.shortcuts import buildNetwork
 from pybrain.structure import LinearLayer

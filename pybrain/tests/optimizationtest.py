@@ -19,10 +19,10 @@ Tests to be added:
  - reasonable results on the linear function
 """
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from inspect import isclass
-from scipy import sum, array, ndarray, log10
+from numpy import sum, array, ndarray, log10
 from random import random, choice
 
 import pybrain.optimization.optimizer as bbo

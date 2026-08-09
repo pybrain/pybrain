@@ -1,7 +1,7 @@
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from pybrain.optimization.optimizer import BlackBoxOptimizer
-from scipy import exp
+from numpy import exp
 from random import random
 
 

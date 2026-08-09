@@ -12,22 +12,26 @@ code.
 """
 
 
-__author__ = 'Justin Bayer, bayerj@in.tum.de'
+__author__ = 'Justin Bayer, bayerj@in.tum.de and Marcus Grum'
 
 
-import exceptions
 import logging
 import os
 
 from signal import SIGKILL #@UnresolvedImport
 from subprocess import Popen, PIPE
 
-from rlglue.agent.ClientAgent import ClientAgent #@UnresolvedImport
-from rlglue.network.Network import kRetryTimeout as CLIENT_TIMEOUT #@UnresolvedImport
-from rlglue.network.Network import kDefaultPort as DEFAULT_PORT #@UnresolvedImport
-from rlglue.network.Network import kLocalHost as DEFAULT_HOST #@UnresolvedImport
-from rlglue.types import Action as RLGlueAction #@UnresolvedImport
-from scipy import array
+try:
+    from rlglue.agent.ClientAgent import ClientAgent #@UnresolvedImport
+    from rlglue.network.Network import kRetryTimeout as CLIENT_TIMEOUT #@UnresolvedImport
+    from rlglue.network.Network import kDefaultPort as DEFAULT_PORT #@UnresolvedImport
+    from rlglue.network.Network import kLocalHost as DEFAULT_HOST #@UnresolvedImport
+    from rlglue.types import Action as RLGlueAction #@UnresolvedImport
+except ImportError:
+    raise ImportError('This module requires the RL-Glue Python codec, which is '
+                      'no longer distributed and has no Python 3 release.')
+
+from numpy import array
 
 from pybrain.structure.modules.module import Module
 from pybrain.rl.agents import LearningAgent
@@ -247,7 +251,7 @@ class RLCExperiment(object):
     def _killProcess(self, pid):
         try:
             os.kill(pid, SIGKILL) #@UndefinedVariable
-        except exceptions.OSError:
+        except OSError:
             # Explicitly silence if the process has already been killed
             pass
 

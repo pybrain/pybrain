@@ -1,8 +1,8 @@
 from __future__ import print_function
 
-__author__ = 'Julian Togelius, julian@idsia.ch'
+__author__ = 'Julian Togelius, julian@idsia.ch and Marcus Grum'
 
-from scipy import array
+from numpy import array
 
 from pybrain.rl.agents.agent import Agent
 

@@ -1,12 +1,12 @@
 
 
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum'
 
 import random
 import pickle
 from itertools import chain
-from scipy import zeros, resize, ravel, asarray
-import scipy
+from numpy import zeros, resize, ravel, asarray
+import numpy
 
 from pybrain.utilities import Serializable
 
@@ -297,8 +297,9 @@ class DataSet(Serializable):
         """Read an incomplete data set (option arraysonly) into the given one. """
         # FIXME: Obsolete! Kept here because of some old files...
         obj = cls(1, 1)
-        for key, val in pickle.load(file(filename)).items():
-            obj.setField(key, val)
+        with open(filename, 'rb') as fp:
+            for key, val in pickle.load(fp).items():
+                obj.setField(key, val)
         return obj
 
     def save_pickle(self, flo, protocol=0, compact=False):
@@ -366,8 +367,8 @@ class DataSet(Serializable):
         """Replace all not-a-number entries in the dataset by the means of the
         corresponding column."""
         for d in self.data.values():
-            means = scipy.nansum(d[:self.getLength()], axis=0) / self.getLength()
+            means = numpy.nansum(d[:self.getLength()], axis=0) / self.getLength()
             for i in range(self.getLength()):
                 for j in range(d.dim):
-                    if not scipy.isfinite(d[i, j]):
+                    if not numpy.isfinite(d[i, j]):
                         d[i, j] = means[j]

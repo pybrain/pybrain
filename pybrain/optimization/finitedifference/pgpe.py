@@ -1,6 +1,7 @@
-__author__ = 'Frank Sehnke, sehnke@in.tum.de, Tom Schaul'
+__author__ = 'Frank Sehnke, sehnke@in.tum.de, Tom Schaul and Marcus Grum'
 
-from scipy import ones, random
+from numpy import ones
+from numpy import random
 
 from pybrain.auxiliary import GradientDescent
 from .fd import FiniteDifferences

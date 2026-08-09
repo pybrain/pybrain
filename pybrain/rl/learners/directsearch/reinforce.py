@@ -1,7 +1,7 @@
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum'
 
 from pybrain.rl.learners.directsearch.policygradient import PolicyGradientLearner
-from scipy import mean, ravel, array
+from numpy import mean, ravel, array
 
 
 class Reinforce(PolicyGradientLearner):

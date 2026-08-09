@@ -1,6 +1,6 @@
-__author__ = 'Daan Wierstra and Tom Schaul'
+__author__ = 'Daan Wierstra and Tom Schaul and Marcus Grum'
 
-from scipy import append, zeros
+from numpy import append, zeros
 
 from pybrain.utilities import abstractMethod, Named
 

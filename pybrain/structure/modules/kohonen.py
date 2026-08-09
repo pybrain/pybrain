@@ -1,8 +1,8 @@
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum'
 
-from scipy import random
+from numpy import random
 from scipy.ndimage import minimum_position
-from scipy import mgrid, zeros, tile, array, floor, sum
+from numpy import mgrid, zeros, tile, array, floor, sum
 
 from pybrain.structure.modules.module import Module
 

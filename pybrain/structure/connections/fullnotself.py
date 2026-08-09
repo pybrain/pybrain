@@ -1,6 +1,6 @@
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum'
 
-from scipy import reshape, dot, outer, eye
+from numpy import reshape, dot, outer, eye
 from pybrain.structure.connections import FullConnection
 
 

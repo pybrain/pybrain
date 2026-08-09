@@ -1,9 +1,9 @@
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from pybrain.structure.networks.swiping import SwipingNetwork
 from pybrain import MDLSTMLayer, IdentityConnection
 from pybrain import ModuleMesh, LinearLayer, TanhLayer, SigmoidLayer
-from scipy import product
+from numpy import prod
 
 
 class MultiDimensionalRNN(SwipingNetwork):
@@ -20,7 +20,7 @@ class MultiDimensionalRNN(SwipingNetwork):
 
         SwipingNetwork.__init__(self, dims = dims, **args)
 
-        pdims = product(dims)
+        pdims = prod(dims)
         # the input is a 2D-mesh (as a view on a flat input layer)
         inmod = LinearLayer(self.insize*pdims, name = 'input')
         inmesh = ModuleMesh.viewOnFlatLayer(inmod, dims, 'inmesh')

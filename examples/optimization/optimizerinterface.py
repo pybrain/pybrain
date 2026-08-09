@@ -12,9 +12,9 @@ Illustrating the interface of black-box optimizers on a few simple problems:
 - how to access the information gathered during learning
 """
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
-from scipy import array
+from numpy import array
 
 from pybrain.optimization import * #@UnusedWildImport
 from pybrain.structure.parametercontainer import ParameterContainer

@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 
 
-__author__ = 'Justin Bayer, bayer.justin@googlemail.com'
+__author__ = 'Justin Bayer, bayer.justin@googlemail.com and Marcus Grum'
 
 
 import logging
@@ -9,9 +9,9 @@ from random import shuffle
 
 from pylab import show, plot, clf
 from pybrain.supervised.knn.lsh.nearoptimal import MultiDimHash
-from scipy import random, array, dot, zeros
+from numpy import array, dot, zeros
 from scipy.linalg import orth
-
+from numpy import random
 
 def randomRotation(dim):
     """Return a random rotation matrix of rank dim."""

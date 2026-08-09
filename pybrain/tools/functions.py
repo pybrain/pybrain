@@ -1,6 +1,7 @@
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
-from scipy import array, exp, tanh, clip, log, dot, sqrt, power, pi, tan, diag, rand, real_if_close
+from numpy import array, exp, tanh, clip, log, dot, sqrt, power, pi, tan, diag, real_if_close
+from numpy.random import rand
 from scipy.linalg import inv, det, svd, logm, expm
 
 
@@ -70,8 +71,10 @@ def tanhPrime(x):
 
 def ranking(R):
     """ Produces a linear ranking of the values in R. """
-    l = sorted(list(enumerate(R)), cmp=lambda a, b: cmp(a[1], b[1]))
-    l = sorted(list(enumerate(l)), cmp=lambda a, b: cmp(a[1], b[1]))
+    # Python 3 dropped both the cmp= argument and the cmp builtin; sorting by
+    # the second element is the same ordering
+    l = sorted(list(enumerate(R)), key=lambda kv: kv[1])
+    l = sorted(list(enumerate(l)), key=lambda kv: kv[1])
     return array([kv[0] for kv in l])
 
 

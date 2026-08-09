@@ -1,7 +1,7 @@
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum'
 
 from pybrain.rl.environments import EpisodicTask
-from scipy import pi
+from numpy import pi
 
 class GradualRewardTask(EpisodicTask):
     ''' task gives more reward, the higher the bar is.'''

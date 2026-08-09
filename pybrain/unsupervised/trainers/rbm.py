@@ -1,9 +1,10 @@
 __author__ = ('Christian Osendorfer, osendorf@in.tum.de;'
               'Justin S Bayer, bayerj@in.tum.de'
-              'SUN Yi, yi@idsia.ch')
+              'SUN Yi, yi@idsia.ch'
+              ' and Marcus Grum')
 
-from scipy import random, outer, zeros, ones
-
+from numpy import outer, zeros, ones
+from numpy import random
 from pybrain.datasets import SupervisedDataSet, UnsupervisedDataSet
 from pybrain.supervised.trainers import Trainer
 from pybrain.utilities import abstractMethod

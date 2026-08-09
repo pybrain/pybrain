@@ -10,7 +10,7 @@ from __future__ import print_function
 #   shipbenchm.py [<True|False> [logfile]]
 #       (first argument is graphics flag)
 #########################################################################
-__author__ = "Martin Felder, Thomas Rueckstiess"
+__author__ = "Martin Felder, Thomas Rueckstiess and Marcus Grum"
 __version__ = '$Id$'
 
 #---
@@ -29,7 +29,7 @@ from pybrain.tools.shortcuts import buildNetwork
 from pybrain.tools.plotting import MultilinePlotter
 
 from pylab import figure, ion
-from scipy import mean
+from numpy import mean
 import sys
 
 if len(sys.argv) > 1:

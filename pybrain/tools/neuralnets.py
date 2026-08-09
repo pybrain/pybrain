@@ -1,12 +1,12 @@
 # Neural network data analysis tool collection. Makes heavy use of the logging module.
 # Can generate training curves during the run (from properly setup IPython and/or with
 # TkAgg backend and interactive mode - see matplotlib documentation).
-__author__ = "Martin Felder"
+__author__ = "Martin Felder and Marcus Grum"
 __version__ = "$Id$"
 
 from pylab import ion, figure, draw
 import csv
-from numpy import Infinity
+from numpy import inf
 import logging
 
 from pybrain.datasets                  import ClassificationDataSet, SequentialDataSet
@@ -106,7 +106,7 @@ class NNregression(NNtools):
             self.Graph.setLegend(['training', 'test'], loc='upper right')
         epoch = 0
         inc = self.epoinc
-        best_error = Infinity
+        best_error = inf
         best_epoch = 0
         learncurve_x = [0]
         learncurve_y = [0.0]

@@ -1,4 +1,4 @@
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 """ 
 Doing RL when an environment model (transition matrices and rewards) are available.
@@ -31,7 +31,8 @@ Note: a task model combined with a policy is again a transition matrix ("collaps
 # TODO: optimize some of this code with vectorization
     
 
-from scipy import dot, zeros, zeros_like, ones, mean, array, ravel, rand
+from numpy import dot, zeros, zeros_like, ones, mean, array, ravel
+from numpy.random import rand
 from numpy.matlib import repmat
 
 from pybrain.utilities import all_argmax

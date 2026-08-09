@@ -1,12 +1,13 @@
 from __future__ import print_function
 
-__author__ = 'Tom Schaul, Sun Yi, Tobias Glasmachers'
+__author__ = 'Tom Schaul, Sun Yi, Tobias Glasmachers and Marcus Grum'
 
 from pybrain.tools.rankingfunctions import HansenRanking
 from pybrain.optimization.distributionbased.distributionbased import DistributionBasedOptimizer
 from pybrain.auxiliary.importancemixing import importanceMixing
 from scipy.linalg import expm
-from scipy import dot, array, randn, eye, outer, exp, trace, floor, log, sqrt
+from numpy import dot, array, eye, outer, exp, trace, floor, log, sqrt
+from numpy.random import randn
 
 
 class XNES(DistributionBasedOptimizer):
@@ -137,7 +138,7 @@ class XNES(DistributionBasedOptimizer):
 
 if __name__ == '__main__':
     from pybrain.rl.environments.functions.unimodal import RosenbrockFunction
-    from scipy import ones
+    from numpy import ones
     dim = 10
     f = RosenbrockFunction(dim)
     l = XNES(f, -ones(dim))

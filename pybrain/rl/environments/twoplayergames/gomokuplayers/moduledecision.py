@@ -1,9 +1,9 @@
 from __future__ import print_function
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 
-from scipy import zeros, ones
+from numpy import zeros, ones
 
 from pybrain.rl.environments.twoplayergames import GomokuGame
 from .randomplayer import RandomGomokuPlayer

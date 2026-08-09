@@ -96,7 +96,7 @@ if __name__ == '__main__':
     p.subplot(224)
     p.scatter(x.flatten(), y.flatten(), 
               marker='o', edgecolor='g', facecolors='none')
-    p.hold(True)
+    # hold() was removed in matplotlib 3.0; overlaying is the default now
     cmode = dens.argmax(axis=0)
     p.plot(newx, newx[cmode], "or", markersize=3)
     p.xlim(0, 1)

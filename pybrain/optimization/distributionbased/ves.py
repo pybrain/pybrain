@@ -1,8 +1,9 @@
 from __future__ import print_function
 
-__author__ = 'Daan Wierstra and Tom Schaul'
+__author__ = 'Daan Wierstra and Tom Schaul and Marcus Grum'
 
-from scipy import eye, multiply, ones, dot, array, outer, rand, zeros, diag, randn, exp
+from numpy import eye, multiply, ones, dot, array, outer, zeros, diag, exp
+from numpy.random import rand, randn
 from scipy.linalg import cholesky, inv, det
 
 from pybrain.optimization.distributionbased.distributionbased import DistributionBasedOptimizer
@@ -47,7 +48,7 @@ class VanillaGradientEvolutionStrategies(DistributionBasedOptimizer):
     def _additionalInit(self):
         xdim = self.numParameters
         assert not self.diagonalOnly, 'Diagonal-only not yet supported'
-        self.numDistrParams = xdim + xdim * (xdim + 1) / 2
+        self.numDistrParams = xdim + xdim * (xdim + 1) // 2
 
         if self.momentum != None:
             self.momentumVector = zeros(self.numDistrParams)

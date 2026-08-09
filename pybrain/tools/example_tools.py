@@ -1,4 +1,5 @@
 from __future__ import print_function
+__author__ = 'Marcus Grum'
 
 #########################################################################
 # Reinforcement Tools for printing, saving and loading for RL examples 
@@ -9,7 +10,7 @@ from __future__ import print_function
 #########################################################################
 
 from pickle import load, dump
-from scipy import array, sqrt
+from numpy import array, sqrt
 from pylab import errorbar, show
 
 

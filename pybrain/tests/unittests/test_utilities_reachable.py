@@ -7,13 +7,13 @@ The reachable-search can only get to 3 of the points.
     >>> sorted(reachable(decrementAny, [(3,3)], dests).items())
     [((1, 3), 2), ((2, 2), 2), ((3, 2), 1)]
 
-    >>> d2 = map(lambda i: (i,), range(10))
+    >>> d2 = [(i,) for i in range(10)]
     >>> reachable(decrementAny, [(12,), (29,)], d2)
     {(9,): 3}
 
 """
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from pybrain.tests import runModuleTestSuite
 

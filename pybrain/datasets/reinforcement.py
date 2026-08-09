@@ -1,8 +1,8 @@
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum'
 
 from pybrain.datasets.sequential import SequentialDataSet
 from pybrain.datasets.dataset import DataSet
-from scipy import zeros
+from numpy import zeros
 
 
 class ReinforcementDataSet(SequentialDataSet):

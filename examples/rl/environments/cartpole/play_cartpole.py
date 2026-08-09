@@ -9,13 +9,13 @@ from __future__ import print_function
 # the variable "episodes" is changed to a bigger number, the task is executed
 # faster and the mean return of all episodes is printed.
 ###########################################################################
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum'
 
 from pybrain.tools.shortcuts import buildNetwork
 from pybrain.rl.environments.cartpole import CartPoleEnvironment, CartPoleRenderer, BalanceTask
 from pybrain.rl.agents.learning import LearningAgent
 from pybrain.rl.experiments import EpisodicExperiment
-from scipy import mean
+from numpy import mean
 import sys
 
 episodes = 1

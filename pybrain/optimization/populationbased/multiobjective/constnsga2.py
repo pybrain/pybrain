@@ -1,7 +1,7 @@
-__author__ = 'proposed by Jean Pierre Queau , jeanpierre.queau"sbmoffshore.com'
+__author__ = 'proposed by Jean Pierre Queau , jeanpierre.queau"sbmoffshore.com and Marcus Grum'
 
 
-from scipy import array
+from numpy import array
 
 from pybrain.optimization.optimizer import BlackBoxOptimizer
 from pybrain.optimization.populationbased.ga import GA

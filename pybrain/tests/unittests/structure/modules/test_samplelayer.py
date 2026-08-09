@@ -1,7 +1,7 @@
 """
 
     >>> from pybrain.structure.modules.samplelayer import BernoulliLayer
-    >>> from scipy import random, array, empty
+    >>> from numpy import random, array, empty
 
 Set the random seed so we can predict the random variables.
 
@@ -29,7 +29,7 @@ Now test some forwards:
 
 """
 
-__author__ = 'Justin Bayer, bayerj@in.tum.de'
+__author__ = 'Justin Bayer, bayerj@in.tum.de and Marcus Grum'
 
 from pybrain.tests import runModuleTestSuite
 

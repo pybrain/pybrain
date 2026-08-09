@@ -1,7 +1,21 @@
-PyBrain was developed originally as a joint project between 
+PyBrain was developed originally as a joint project between
 PhD students at IDSIA and at the CogBotLab at the TU Munich.
 
-Part of the development was supported by the Swiss National Science Foundation 
-grants 200020-122124, 200021-111968/1 and 200021-113364/1, through the 
+Part of the development was supported by the Swiss National Science Foundation
+grants 200020-122124, 200021-111968/1 and 200021-113364/1, through the
 German Excellence Cluster Cognition for Technical Systems (CoTeSys), as well as
 by the National Research Fund Luxembourg through AFR grant number 2915104.
+
+This fork is updated, further developed and maintained by the 
+Junior Chair of Business Information Systems, especially AI-Based Application Systems, 
+Prof. Dr.-Ing. Marcus Grum, at the
+University of Potsdam.
+
+Work carried out here includes, among other things: 
+the Python 3 compatibility fixes of 2022, and the
+subsequent modernisation of the library for the current scientific Python
+stack -- moving off the numpy aliases SciPy 1.12 removed, off the APIs numpy 2
+dropped, and onto Python 3.10 through 3.14. The ODE physics environments were
+ported to MuJoCo after both py-ode and the xode scene parser ceased to be
+distributed, and the C++ cart-pole extension was made buildable again with
+Cython.

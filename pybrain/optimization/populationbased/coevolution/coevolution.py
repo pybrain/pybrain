@@ -1,8 +1,8 @@
 from __future__ import print_function
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
-from scipy import argmax, array
+from numpy import argmax, array
 from random import sample, choice, shuffle
 
 from pybrain.utilities import fListToString, Named

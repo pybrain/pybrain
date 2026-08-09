@@ -2,11 +2,12 @@ from __future__ import print_function
 
 #!/usr/bin/env python
 # Example script for recurrent network usage in PyBrain.
-__author__ = "Martin Felder"
+__author__ = "Martin Felder and Marcus Grum"
 __version__ = '$Id$'
 
-from pylab import plot, hold, show
-from scipy import sin, rand, arange
+from pylab import plot, show
+from numpy import sin, arange
+from numpy.random import rand
 from pybrain.datasets            import SequenceClassificationDataSet
 from pybrain.structure.modules   import LSTMLayer, SoftmaxLayer
 from pybrain.supervised          import RPropMinusTrainer
@@ -38,7 +39,7 @@ for i in range(100):
 
 # just for reference, plot the first 5 timeseries
 plot(trndata['input'][0:250,:],'-o')
-hold(True)
+# hold() was removed in matplotlib 3.0; overlaying is the default now
 plot(trndata['target'][0:250,0])
 show()
 

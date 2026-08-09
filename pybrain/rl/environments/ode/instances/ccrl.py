@@ -1,13 +1,13 @@
 from __future__ import print_function
 
-__author__ = 'Frank Sehnke, sehnke@in.tum.de'
+__author__ = 'Frank Sehnke, sehnke@in.tum.de and Marcus Grum'
 
 from pybrain.rl.environments.ode import ODEEnvironment, sensors, actuators
 import imp
 import xode #@UnresolvedImport
 import ode #@UnresolvedImport
 import sys
-from scipy import array, asarray
+from numpy import array, asarray
 
 class CCRLEnvironment(ODEEnvironment):
     def __init__(self, xodeFile="ccrlGlas.xode", renderer=True, realtime=False, ip="127.0.0.1", port="21590", buf='16384'):

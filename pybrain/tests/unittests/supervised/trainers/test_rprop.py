@@ -2,7 +2,7 @@
     >>> from pybrain.tools.shortcuts     import buildNetwork
     >>> from pybrain.supervised.trainers import BackpropTrainer, RPropMinusTrainer
     >>> from pybrain.datasets import SupervisedDataSet, ImportanceDataSet
-    >>> from scipy import random, array
+    >>> from numpy import random, array
 
 Initialize random number generator
 
@@ -41,7 +41,7 @@ Now the same for RPROP
 
 """
 
-__author__ = 'Martin Felder, felder@in.tum.de'
+__author__ = 'Martin Felder, felder@in.tum.de and Marcus Grum'
 
 
 from pybrain.tests import runModuleTestSuite

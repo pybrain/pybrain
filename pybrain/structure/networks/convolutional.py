@@ -7,7 +7,7 @@ from pybrain.structure.networks.feedforward import FeedForwardNetwork
 from pybrain.structure.connections.shared import MotherConnection, SharedFullConnection
 from pybrain.structure.modules.sigmoidlayer import SigmoidLayer
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 # TODO: code up a more general version
 # TODO: use modulemash.viewonflatlayer()
@@ -55,7 +55,7 @@ class SimpleConvolutionalNetwork(FeedForwardNetwork):
 
 
 if __name__ == '__main__':
-    from scipy import array, ravel
+    from numpy import array, ravel
     from .custom.convboard import ConvolutionalBoardNetwork
     from pybrain.rl.environments.twoplayergames.tasks import CaptureGameTask
 

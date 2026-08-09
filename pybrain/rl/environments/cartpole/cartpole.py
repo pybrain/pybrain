@@ -1,9 +1,10 @@
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum'
 
-from matplotlib.mlab import rk4
+from pybrain.utilities import rk4, asScalar
 from math import sin, cos
 import time
-from scipy import eye, matrix, random, asarray
+from numpy import eye, matrix, asarray
+from numpy import random
 
 from pybrain.rl.environments.graphical import GraphicalEnvironment
 
@@ -76,7 +77,10 @@ class CartPoleEnvironment(GraphicalEnvironment):
             derivatives of the state variables given in x. for each variable in x, it returns the first order
             derivative at time t.
         """
-        F = self.action
+        # asScalar: the action arrives as a one-element array, which would make
+        # u_ and v_ arrays while u and v stay scalars -- numpy refuses to build
+        # an array from that mix since 1.24
+        F = asScalar(self.action)
         (theta, theta_, _s, s_) = x
         u = theta_
         sin_theta = sin(theta)

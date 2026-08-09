@@ -6,7 +6,7 @@ from __future__ import print_function
 # Author: Tom Schaul, tom@idsia.ch
 ############################################################################
 
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 """ A script that attempts to illustrate a large variety of 
 use-cases for different kinds of black-box learning algorithms. 
@@ -25,7 +25,7 @@ parameters that affect the fitness. """
 if False:
     """ Simple function optimization:
     here the parameters are learned directly. """    
-    from scipy import randn
+    from numpy.random import randn
     from pybrain.rl.environments.functions import SphereFunction
     thetask = SphereFunction(3)
     theparams = randn(3)

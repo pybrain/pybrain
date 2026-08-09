@@ -97,10 +97,10 @@ rlglue.
 
 """
 
-__author__ = 'Justin Bayer, bayerj@in.tum.de'
+__author__ = 'Justin Bayer, bayerj@in.tum.de and Marcus Grum'
 _dependencies = ['rlglue']
 
-from scipy import array
+from numpy import array
 
 from pybrain.rl.agents import LearningAgent
 from pybrain.tests import runModuleTestSuite

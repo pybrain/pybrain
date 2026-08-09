@@ -1,5 +1,6 @@
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum'
 
+from pybrain.utilities import asScalar
 from pybrain.rl.learners.valuebased.valuebased import ValueBasedLearner
 
 
@@ -43,8 +44,9 @@ class Q(ValueBasedLearner):
 
             for state, action, reward in seq:
 
-                state = int(state)
-                action = int(action)
+                state = int(asScalar(state))
+                action = int(asScalar(action))
+                reward = asScalar(reward)
 
                 # first learning call has no last state: skip
                 if self.laststate == None:

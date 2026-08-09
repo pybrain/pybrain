@@ -1,7 +1,8 @@
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 
-from scipy import rand, dot, power, diag, eye, sqrt, sin, log, exp, ravel, clip, arange
+from numpy import dot, power, diag, eye, sqrt, sin, log, exp, ravel, clip, arange
+from numpy.random import rand
 from scipy.linalg import orth, norm, inv
 from random import shuffle, random, gauss
 

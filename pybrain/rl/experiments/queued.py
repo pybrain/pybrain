@@ -1,7 +1,7 @@
-__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de'
+__author__ = 'Thomas Rueckstiess, ruecksti@in.tum.de and Marcus Grum'
 
 from .episodic import EpisodicExperiment
-from scipy import arange
+from numpy import arange
 
 
 class QueuedExperiment(EpisodicExperiment):

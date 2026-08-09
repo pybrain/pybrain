@@ -1,4 +1,4 @@
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
 from inspect import isclass
 
@@ -108,4 +108,7 @@ class NetworkWriter(XMLHandling):
     def writeParams(self, node, params):
         # TODO: might be insufficient precision
         pnode = self.newChild(node, 'Parameters')
-        self.addTextNode(pnode, str(list(params)))
+        # tolist() rather than list(): the latter keeps numpy scalars, which
+        # numpy 2 reprs as "np.float64(1.5)" -- unreadable for NetworkReader,
+        # which evaluates this text
+        self.addTextNode(pnode, str(params.tolist()))

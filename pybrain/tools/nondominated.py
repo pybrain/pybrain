@@ -1,8 +1,8 @@
-__author__ = 'Justin Bayer, Tom Schaul, {justin,tom}@idsia.ch'
+__author__ = 'Justin Bayer, Tom Schaul, {justin,tom}@idsia.ch and Marcus Grum'
 
 
 import collections
-from scipy import array, tile, sum
+from numpy import array, tile, sum
 
 
 def crowding_distance(individuals, fitnesses):
@@ -150,8 +150,8 @@ def _non_dominated_front_merge_arr(iterable, key=lambda x: x, allowequality=True
     items = list(iterable)
     l = len(items)
     if l > 100:
-        part1 = list(_non_dominated_front_merge_arr(items[:l / 2], key, allowequality))
-        part2 = list(_non_dominated_front_merge_arr(items[l / 2:], key, allowequality))
+        part1 = list(_non_dominated_front_merge_arr(items[:l // 2], key, allowequality))
+        part2 = list(_non_dominated_front_merge_arr(items[l // 2:], key, allowequality))
         if len(part1) >= l / 3 or len(part2) >= l / 3:
             return _non_dominated_front_arr(part1 + part2, key, allowequality)
         else:

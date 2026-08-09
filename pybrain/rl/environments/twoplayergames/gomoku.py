@@ -1,6 +1,6 @@
-__author__ = 'Tom Schaul, tom@idsia.ch'
+__author__ = 'Tom Schaul, tom@idsia.ch and Marcus Grum'
 
-from scipy import zeros
+from numpy import zeros
 
 from .twoplayergame import TwoPlayerGame
 

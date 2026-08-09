@@ -5,10 +5,10 @@
 of a dataset."""
 
 
-__author__ = 'Justin S Bayer, bayerj@in.tum.de'
+__author__ = 'Justin S Bayer, bayerj@in.tum.de and Marcus Grum'
 
 
-from scipy import asmatrix, cov
+from numpy import asmatrix, cov
 from scipy.linalg import inv, eig
 from numpy.random import standard_normal
 
