@@ -272,7 +272,11 @@ should bring with it.
 
 ## License and credits
 
-BSD 3-Clause, see [LICENSE](LICENSE). PyBrain was developed originally as a
+BSD 3-Clause, see [LICENSE](LICENSE). 
+This fork is updated, further developed and maintained by the 
+Junior Chair of Business Information Systems, especially AI-Based Application Systems, 
+Prof. Dr.-Ing. Marcus Grum, at the University of Potsdam.
+PyBrain was developed originally as a
 joint project between PhD students at IDSIA and at the CogBotLab of TU Munich;
 [acknowledgements.txt](acknowledgements.txt) records the original credits, the
 funding behind them, and the maintenance of this fork.
